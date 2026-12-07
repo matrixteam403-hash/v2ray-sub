@@ -1,0 +1,22 @@
+name: Suggest a public subscription / پیشنهاد لینک عمومی
+description: Suggest a public subscription and credit its source
+body:
+  - type: markdown
+    attributes:
+      value: Public links only. Do not include private subscription URLs, tokens, passwords, or individual credentials.
+  - type: input
+    id: url
+    attributes:
+      label: Public subscription URL / آدرس عمومی ساب
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Original source repository / منبع اصلی
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Format or client compatibility / فرمت یا کلاینت سازگار

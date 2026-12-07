@@ -1,0 +1,23 @@
+name: Bug report / گزارش مشکل
+description: Report a website or checker issue
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove private links, tokens and personal data before submitting.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / چه مشکلی پیش آمد؟
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / مراحل بازتولید
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device / مرورگر و دستگاه

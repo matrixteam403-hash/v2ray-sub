@@ -17,11 +17,24 @@ Paste a subscription link into your client and import many **VLESS, VMess, Troja
 
 > Note: This list is a compilation of other repositories. All developers' rights are preserved, and the links are fully specified with the original username in the URL.
 
-**Online checker:** [Open the dashboard](https://matrixteam403-hash.github.io/v2ray-sub/sub-checker/) · [گزارش بهینه‌سازی](OPTIMIZATION_REPORT.md)
+**[Open Matrix Sub](https://matrixteam403-hash.github.io/v2ray-sub/)** · [راهنمای فارسی](#راهنمای-فارسی) · [Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/matrixteam403-hash/v2ray-sub/issues) · [گزارش بهینه‌سازی](OPTIMIZATION_REPORT.md)
+
+## درباره ماتریکس ساب
+
+ماتریکس ساب فهرستی از لینک‌های سابسکریپشن عمومی است؛ می‌توانید آن‌ها را جست‌وجو، بررسی و در کلاینت سازگار وارد کنید. وب‌سایت فارسی و انگلیسی، حالت روشن و تیره، فیلتر، مرتب‌سازی و کپی لینک دارد. برای شروع، [سایت را باز کنید](https://matrixteam403-hash.github.io/v2ray-sub/)، یک لینک را کپی کنید و در بخش Subscription کلاینت خود وارد و به‌روزرسانی کنید.
+
+> **امنیت:** سرورها متعلق به اشخاص ثالث هستند. دریافت پاسخ یا نمایش کانفیگ به معنی امنیت یا اتصال موفق نیست. برای اطلاعات بانکی، رمزها و حساب‌های حساس از پراکسی عمومی استفاده نکنید. محدودیت‌های شبکه و CORS نیز ممکن است روی نتیجه بررسی اثر بگذارند.
+
+## Features
+
+- Search, filter, sort, copy and inspect public subscription links.
+- Persian / English interface, responsive layout, and dark / light mode.
+- Daily automated link-content checks with conservative removal thresholds.
+- Maintainer report and source attribution; no guarantee of proxy connectivity, speed, or privacy.
 
 ## Table of Contents
 
-- [Free V2Ray Subscription Links: VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and Clash](#free-v2ray-subscription-links-vless-vmess-trojan-shadowsocks-hysteria2-and-clash)
+- [Matrix Sub — Free V2Ray Subscription Links](#matrix-sub--free-v2ray-subscription-links-vless-vmess-trojan-shadowsocks-hysteria2-and-clash)
   - [Table of Contents](#table-of-contents)
   - [How to Use These Subscription Links](#how-to-use-these-subscription-links)
   - [Supported Protocols](#supported-protocols)
