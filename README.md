@@ -1,17 +1,23 @@
-# Free V2Ray Subscription Links: VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and Clash
+<p align="center"><img src="docs/screenshot.png" alt="Subscription checker dashboard" width="100%"></p>
 
-[![GitHub stars](https://img.shields.io/github/stars/mehdirzfx/v2ray-sub?style=flat-square)](https://github.com/mehdirzfx/v2ray-sub/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/mehdirzfx/v2ray-sub?style=flat-square)](https://github.com/mehdirzfx/v2ray-sub/forks)
-[![Last commit](https://img.shields.io/github/last-commit/mehdirzfx/v2ray-sub?style=flat-square)](https://github.com/mehdirzfx/v2ray-sub/commits/main)
-[![License](https://img.shields.io/github/license/mehdirzfx/v2ray-sub?style=flat-square)](LICENSE)
+# Matrix Sub — Free V2Ray Subscription Links: VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and Clash
 
-A curated collection of **875 free public V2Ray / Xray / sing-box subscription links** aggregated from **112 open-source GitHub repositories**. Every link was checked for availability when this list was updated (the URL responds and returns configs), and each source is credited by its GitHub username directly in the link.
+[![GitHub stars](https://img.shields.io/github/stars/matrixteam403-hash/v2ray-sub?style=flat-square)](https://github.com/matrixteam403-hash/v2ray-sub/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/matrixteam403-hash/v2ray-sub?style=flat-square)](https://github.com/matrixteam403-hash/v2ray-sub/forks)
+[![Last commit](https://img.shields.io/github/last-commit/matrixteam403-hash/v2ray-sub?style=flat-square)](https://github.com/matrixteam403-hash/v2ray-sub/commits/main)
+[![License](https://img.shields.io/github/license/matrixteam403-hash/v2ray-sub?style=flat-square)](LICENSE)
+
+A curated collection of **887 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
 
 Paste a subscription link into your client and import many **VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC** configs at once. Works with v2rayNG, Hiddify, Husi, NekoBox, Streisand, V2Box, v2rayN, NekoRay, Clash Verge and more.
 
-**Last update on: 2026/11/30**
+**Original snapshot: 2026/11/30.** On 2026/12/07, 872 of 887 links responded with recognizable content and 15 were empty. This was not a proxy connectivity or safety test.
+
+> Maintained by **Matrix Team**. Based on [mehdirzfx/v2ray-sub](https://github.com/mehdirzfx/v2ray-sub); the original Apache-2.0 license and upstream credits are retained.
 
 > Note: This list is a compilation of other repositories. All developers' rights are preserved, and the links are fully specified with the original username in the URL.
+
+**Online checker:** [Open the dashboard](https://matrixteam403-hash.github.io/v2ray-sub/sub-checker/) · [گزارش بهینه‌سازی](OPTIMIZATION_REPORT.md)
 
 ## Table of Contents
 
@@ -74,9 +80,21 @@ Paste a subscription link into your client and import many **VLESS, VMess, Troja
 
 ## Mixed Subscription Links
 
-All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **584 links.**
+All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **596 links.**
 
 ```
+https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt
+https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/iran.txt
+https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/lite.txt
+https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/tcp-cloudzy.txt
+https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/tcp-shatel.txt
+https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/tcp-andishe.txt
+https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/url-cloudzy.txt
+https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/url-shatel.txt
+https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/url-andishe.txt
+https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/speed-cloudzy.txt
+https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/speed-shatel.txt
+https://raw.githubusercontent.com/sorenadev-dev/v2rayCollector/main/sub/speed-andishe.txt
 https://raw.githubusercontent.com/miladtahanian/V2RayCFGDumper/refs/heads/main/sub.txt
 https://raw.githubusercontent.com/ByeWhiteLists/ByeWhiteLists2/refs/heads/main/ByeWhiteLists2.txt
 https://raw.githubusercontent.com/sakha1370/OpenRay/refs/heads/main/output/all_valid_proxies.txt
@@ -1008,8 +1026,10 @@ https://raw.githubusercontent.com/NiREvil/vless/main/edge/waste/All%20Guest%20SI
 These lists are collected from the public repositories below. Huge thanks to all of their maintainers. Please star their projects.
 
 <details>
-<summary>Show all 112 source repositories</summary>
+<summary>Show all 114 source repositories</summary>
 
+- [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config)
+- [sorenadev-dev/v2rayCollector](https://github.com/sorenadev-dev/v2rayCollector)
 - [0xRadikal/Free-v2ray-Configs](https://github.com/0xRadikal/Free-v2ray-Configs)
 - [10Dream/sub-mod](https://github.com/10Dream/sub-mod)
 - [10ium/base64-encoder](https://github.com/10ium/base64-encoder)
@@ -1159,7 +1179,7 @@ Treat them as untrusted. The server operators are unknown, so avoid logging in t
 
 ## Contributing
 
-Know a working subscription link, or found a dead one? Open an [issue](https://github.com/mehdirzfx/v2ray-sub/issues) or a pull request and it will be added or removed in the next update. If this list helps you, give the repo a star.
+Know a working subscription link, or found a dead one? Open an [issue](https://github.com/matrixteam403-hash/v2ray-sub/issues) or a pull request and it will be added or removed in the next update. If this list helps you, give the repo a star.
 
 ## Disclaimer
 
@@ -1187,6 +1207,6 @@ This repository only aggregates links that are publicly available on the interne
 
 - اگر کلاینت با لیست‌های خیلی بزرگ کند شد، از لیست‌های جداگانه هر پروتکل (VLESS، Trojan، Shadowsocks) استفاده کنید.
 - کانفیگ‌های رایگان عمومی هستند و سرور آن‌ها دست افراد ناشناس است. برای حساب‌های بانکی و کارهای حساس از آن‌ها استفاده نکنید.
-- اگر لینکی خراب بود یا لینک سالم جدیدی دارید، از طریق [Issues](https://github.com/mehdirzfx/v2ray-sub/issues) خبر بدهید.
+- اگر لینکی خراب بود یا لینک سالم جدیدی دارید، از طریق [Issues](https://github.com/matrixteam403-hash/v2ray-sub/issues) خبر بدهید.
 
 </div>
