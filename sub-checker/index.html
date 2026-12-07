@@ -236,6 +236,19 @@ main{max-width:85.5rem;padding:1rem 1.5rem 4rem}header{min-height:3.8rem;border-
 .chip.on,.chip.active{background:var(--accent);color:#052e16}.stat{box-shadow:none}.bar i{background:linear-gradient(90deg,#16a34a,#4ade80)}
 .trust-note{border-inline-start-color:#eab308}.row{border-radius:.7rem}.tools{background:color-mix(in srgb,var(--bg) 90%,transparent)}
 @media(max-width:600px){main{padding-inline:1rem}header{margin-bottom:1rem}.hero{border-radius:1rem}}
+
+/* TempMail Kit visual system, adapted to the Matrix Sub checker. */
+:root[data-theme=dark]{--bg:#111214;--panel:#18191d;--panel2:#1f2025;--ink:#f2f3f5;--muted:#8c9099;--line:#25262c;--accent:#22c55e;--accent2:#4ade80}
+main{max-width:1368px;padding:0 24px 64px}header{min-height:70px;margin:0;gap:12px}
+.hero{min-height:360px;margin:30px 0 0;padding:0;overflow:visible;border:0;border-radius:20px;background:radial-gradient(90% 120% at 100% 0%,rgba(74,222,128,.55),transparent 55%),radial-gradient(70% 90% at 0% 100%,rgba(0,0,0,.55),transparent 60%),linear-gradient(110deg,#07150d 0%,#0b2a18 35%,#0f5a30 70%,#16a34a 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;opacity:.55;border-radius:inherit;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(100deg,#000,transparent 70%);pointer-events:none}
+.hero-copy{padding:48px 52px;max-width:600px}.hero-tags{direction:inherit;justify-content:flex-start;margin-bottom:18px;gap:8px}.hero-tags span{height:30px;display:inline-flex;align-items:center;padding:0 11px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);color:#e7f9ee;font-size:12px;font-weight:700}
+.hero h2{margin:0 0 12px;font-weight:900;line-height:1.35;letter-spacing:-.01em;font-size:clamp(1.65rem,3.3vw,2.55rem)}.hero p{margin:0 0 26px;color:rgba(255,255,255,.82);font-size:15px;font-weight:500}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:transform .2s,background .2s}.hero-button:hover{transform:translateY(-2px)}.hero-primary{background:#fff;color:#0d0e10;border:1px solid #fff}.hero-glass{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28)}.hero-glass:hover{background:rgba(255,255,255,.16)}
+.hero-art{position:absolute;inset-inline-end:4%;top:-30px;bottom:-14px;width:min(42%,470px);height:auto;display:block;pointer-events:none}.art-tile{position:absolute;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-radius:24%;background:#fff;color:#13884a;box-shadow:0 24px 46px -18px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.04);transform:rotate(var(--rot,0deg));animation:matrix-float 7s ease-in-out infinite;animation-delay:var(--d,0s)}.art-tile svg{width:56%;height:56%;stroke:#15803d;stroke-width:3}.art-tile span{font:bold clamp(14px,3vw,42px)/1 system-ui,sans-serif;letter-spacing:-.06em}.art-tile small{font:800 clamp(6px,.8vw,10px)/1.2 system-ui,sans-serif;letter-spacing:.04em}.tile-main{width:31%;inset-inline-end:35%;top:27%;--rot:-7deg;z-index:3}.tile-vless{width:22%;inset-inline-end:69%;top:9%;--rot:9deg;--d:-1.5s}.tile-vmess{width:24%;inset-inline-end:7%;top:4%;--rot:6deg;--d:-3s}.tile-trojan{width:20%;inset-inline-end:8%;top:58%;--rot:-11deg;--d:-4.5s}.tile-clash{width:19%;inset-inline-end:72%;top:59%;--rot:-4deg;--d:-2s}.tile-ss{width:15%;inset-inline-end:45%;top:79%;--rot:12deg;--d:-5.5s;z-index:4}.tile-hy{width:14%;inset-inline-end:40%;top:-2%;--rot:-14deg;--d:-3.7s}@keyframes matrix-float{0%,100%{transform:translateY(0) rotate(var(--rot))}50%{transform:translateY(-10px) rotate(var(--rot))}}
+.trust-note{margin:28px 0 16px}.stats{margin-bottom:12px}.tools{border-radius:12px}.btn{border-radius:10px}.chip{border-radius:10px}
+@media(max-width:800px){.hero-copy{padding:40px 34px;max-width:57%}.hero-art{width:41%}.hero h2{font-size:clamp(1.5rem,3.4vw,2.2rem)}}
+@media(max-width:600px){main{padding:0 16px 48px}.hero{min-height:0;margin-top:18px;overflow:hidden}.hero-copy{max-width:none;width:100%;padding:28px 22px 25px}.hero h2{font-size:1.6rem}.hero p{font-size:14px;margin-bottom:20px}.hero-art{display:none}.hero-tags{margin-bottom:14px}.hero-tags span{height:26px;font-size:11px}.hero-button{min-height:42px;padding:0 14px}.trust-note{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.art-tile{animation:none}.hero-button{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -253,11 +266,21 @@ main{max-width:85.5rem;padding:1rem 1.5rem 4rem}header{min-height:3.8rem;border-
 </header>
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy"><span class="hero-eyebrow"><span class="hero-dot"></span> MATRIX TEAM · V2RAY / XRAY</span>
-  <h2 id="hero-title" data-i18n="hero_title">Your subscription toolkit.</h2>
-  <p data-i18n="hero_desc">Explore, search and check public subscription links in one place.</p>
-  <div class="hero-tags"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Clash</span></div></div>
-  <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-shield"><svg viewBox="0 0 64 64"><path d="M32 6 52 14v14c0 13-8 24-20 29C20 52 12 41 12 28V14z"/><path d="m22 31 7 7 14-15"/></svg></div><i class="orb orb-a"></i><i class="orb orb-b"></i></div>
+  <div class="hero-copy">
+    <div class="hero-tags" aria-label="Protocols"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Clash</span></div>
+    <h2 id="hero-title" data-i18n="hero_title">Your subscription toolkit.</h2>
+    <p data-i18n="hero_desc">Explore, search and check public subscription links in one place.</p>
+    <div class="hero-actions"><a href="#list" class="hero-button hero-primary" data-i18n="hero_browse">Browse subscriptions</a><button type="button" class="hero-button hero-glass" id="hero-run" data-i18n="hero_check">Start checking</button></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-tile tile-main"><svg viewBox="0 0 64 64"><path d="M32 6 52 14v14c0 13-8 24-20 29C20 52 12 41 12 28V14z"/><path d="m22 31 7 7 14-15"/></svg></div>
+    <div class="art-tile tile-vless"><span>V</span><small>VLESS</small></div>
+    <div class="art-tile tile-vmess"><span>V</span><small>VMESS</small></div>
+    <div class="art-tile tile-trojan"><svg viewBox="0 0 64 64"><rect x="13" y="27" width="38" height="26" rx="6"/><path d="M21 27v-7a11 11 0 0 1 22 0v7M32 37v7"/></svg></div>
+    <div class="art-tile tile-clash"><span>✦</span><small>CLASH</small></div>
+    <div class="art-tile tile-ss"><span>SS</span></div>
+    <div class="art-tile tile-hy"><span>H2</span></div>
+  </div>
 </section>
 <div class="trust-note" data-i18n="trust_note">A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.</div>
 <section id="list">
@@ -640,7 +663,7 @@ const $=id=>document.getElementById(id);
 const REPO='https://github.com/matrixteam403-hash/v2ray-sub';
 let lang=(()=>{try{return localStorage.getItem('sc_lang')==='fa'?'fa':'en'}catch(e){return'en'}})();
 const I18N={
-en:{hero_title:'Your subscription toolkit.',hero_desc:'Explore, search and check public subscription links in one place.',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',
+en:{hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_title:'Your subscription toolkit.',hero_desc:'Explore, search and check public subscription links in one place.',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',
  search:'Search',sort:'Sort',sort_default:'Default',sort_cfg:'Most configs',sort_ms:'Fastest',sort_st:'Problems first',
  dns_title:'Check config domains via DNS',loading:'Loading…',back:'Back',open_link:'Open link',recheck:'Check again',check_domains:'Check domains',
  copy:'Copy',protocol:'Protocol',add_title:'Add links',extra_ph:'One link per line',add_ok:'Add',close:'Close',rem_title:'Removed links',
@@ -670,7 +693,7 @@ en:{hero_title:'Your subscription toolkit.',hero_desc:'Explore, search and check
  why_timeout:'Timeout',why_refused:'Refused',why_dns:'No DNS',why_tls:'TLS failed',why_network:'Network error',why_other:'Failed',
  api_title:'Checker server',api_hint:'A real ping needs a TCP/TLS connection, which browsers cannot make. Run checker-server.js on your computer (node checker-server.js) and keep this address. The test then runs from your own network.',api_save:'Save',api_err:'Test failed',t_done:'{a} alive, {d} dead',
  test_note:'This checks whether the browser observes an HTTPS response from the host and port. It does not test TCP, UDP, proxy authentication, or traffic through the proxy. A failure may be caused by CORS, TLS, blocking, or browser restrictions. Test connections in a real client.'},
-fa:{hero_title:'دنیای سابسکریپشن، یک‌جا.',hero_desc:'لینک‌های عمومی را جستجو و بررسی کنید؛ ساده و در یک صفحه.',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',
+fa:{hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_title:'دنیای سابسکریپشن، یک‌جا.',hero_desc:'لینک‌های عمومی را جستجو و بررسی کنید؛ ساده و در یک صفحه.',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',
  search:'جستجو',sort:'مرتب‌سازی',sort_default:'پیش‌فرض',sort_cfg:'بیشترین کانفیگ',sort_ms:'سریع‌ترین',sort_st:'مشکل‌دار اول',
  dns_title:'بررسی دامنه‌ی کانفیگ‌ها با DNS',loading:'در حال خواندن',back:'بازگشت',open_link:'باز کردن لینک',recheck:'بررسی دوباره',check_domains:'بررسی دامنه‌ها',
  copy:'کپی',protocol:'پروتکل',add_title:'افزودن لینک',extra_ph:'هر خط یک لینک',add_ok:'افزودن',close:'بستن',rem_title:'حذف‌شده‌ها',
@@ -778,6 +801,7 @@ const call=m=>new Promise(res=>{m.id=++mid;pend.set(m.id,res);wk.postMessage(m)}
 let items=[],byUrl=new Map(),vis=[],removed=new Set(ls.get('sc_removed',[])),extras=ls.get('sc_extra',[]);
 let T=null,loadState='loading',running=false,stopReq=false,filter='all',dnsOn=ls.get('sc_dns',false),listY=0,D=null;
 $('dnsOn').checked=dnsOn;
+$('hero-run').addEventListener('click',()=>{document.getElementById('list').scrollIntoView({behavior:'smooth'});document.getElementById('run').click()});
 
 /* helpers */
 let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
