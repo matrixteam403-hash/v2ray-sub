@@ -7,7 +7,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/matrixteam403-hash/v2ray-sub?style=flat-square)](https://github.com/matrixteam403-hash/v2ray-sub/commits/main)
 [![License](https://img.shields.io/github/license/matrixteam403-hash/v2ray-sub?style=flat-square)](LICENSE)
 
-A curated collection of **887 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
+A curated collection of **875 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
 
 Paste a subscription link into your client and import many **VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC** configs at once. Works with v2rayNG, Hiddify, Husi, NekoBox, Streisand, V2Box, v2rayN, NekoRay, Clash Verge and more.
 
@@ -93,7 +93,7 @@ Paste a subscription link into your client and import many **VLESS, VMess, Troja
 
 ## Mixed Subscription Links
 
-All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **596 links.**
+All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **584 links.**
 
 ```
 https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt
@@ -678,18 +678,6 @@ https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub5.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub6.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub7.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub8.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub9.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub10.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub11.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub12.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub13.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub14.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub15.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub16.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub17.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub18.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub19.txt
-https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub20.txt
 https://raw.githubusercontent.com/sinavm/SVM/main/docs/subscriptions/alive-stable
 https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/subscriptions/reachable-fast.txt
 ```
@@ -1206,7 +1194,7 @@ This repository only aggregates links that are publicly available on the interne
 
 این مخزن مجموعه‌ای از **لینک‌های سابسکریپشن رایگان V2Ray** شامل **VLESS، VMess، Trojan، Shadowsocks، Hysteria2 و TUIC** و پروفایل‌های Clash و sing-box است که از ریپوهای عمومی گیت‌هاب جمع‌آوری شده. هر لینک هنگام به‌روزرسانی از نظر در دسترس بودن بررسی شده و نام سازنده در خود لینک مشخصه.
 
-**آخرین به‌روزرسانی: 2026/11/30**
+**آخرین به‌روزرسانی: 2026/12/10**
 
 ### طرز استفاده از لینک ساب (کانفیگ رایگان V2Ray)
 

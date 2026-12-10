@@ -1,163 +1,65 @@
 {
  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/Delta-Kronecker_ss": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-09",
   "kind": "hard",
-  "last": "2026-12-09",
+  "last": "2026-12-10",
   "reason": "HTTP 404"
  },
  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/Delta-Kronecker_trojan": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-09",
   "kind": "hard",
-  "last": "2026-12-09",
+  "last": "2026-12-10",
   "reason": "HTTP 404"
  },
  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/Delta-Kronecker_vmess": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-09",
   "kind": "hard",
-  "last": "2026-12-09",
+  "last": "2026-12-10",
   "reason": "HTTP 404"
  },
  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/Delta_Kronecker_vless": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-09",
   "kind": "hard",
-  "last": "2026-12-09",
+  "last": "2026-12-10",
   "reason": "HTTP 404"
  },
  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/clash/Delta-Kronecker_ss.yaml": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-09",
   "kind": "hard",
-  "last": "2026-12-09",
+  "last": "2026-12-10",
   "reason": "HTTP 404"
  },
  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/Delta-Kronecker_ss": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-09",
   "kind": "hard",
-  "last": "2026-12-09",
+  "last": "2026-12-10",
   "reason": "HTTP 404"
  },
  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/Delta-Kronecker_trojan": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-09",
   "kind": "hard",
-  "last": "2026-12-09",
+  "last": "2026-12-10",
   "reason": "HTTP 404"
  },
  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/Delta-Kronecker_vmess": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-09",
   "kind": "hard",
-  "last": "2026-12-09",
+  "last": "2026-12-10",
   "reason": "HTTP 404"
  },
  "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/Delta_Kronecker_vless": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-09",
   "kind": "hard",
-  "last": "2026-12-09",
+  "last": "2026-12-10",
   "reason": "HTTP 404"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub10.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub11.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub12.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub13.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub14.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub15.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub16.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub17.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub18.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub19.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub20.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub8.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub9.txt": {
-  "count": 2,
-  "first": "2026-12-08",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-checked.txt": {
-  "count": 1,
-  "first": "2026-12-09",
-  "kind": "hard",
-  "last": "2026-12-09",
-  "reason": "noconfigs"
  }
 }
