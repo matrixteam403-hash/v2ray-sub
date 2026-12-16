@@ -7,7 +7,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/matrixteam403-hash/v2ray-sub?style=flat-square)](https://github.com/matrixteam403-hash/v2ray-sub/commits/main)
 [![License](https://img.shields.io/github/license/matrixteam403-hash/v2ray-sub?style=flat-square)](LICENSE)
 
-A curated collection of **866 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
+A curated collection of **853 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
 
 Paste a subscription link into your client and import many **VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC** configs at once. Works with v2rayNG, Hiddify, Husi, NekoBox, Streisand, V2Box, v2rayN, NekoRay, Clash Verge and more.
 
@@ -93,7 +93,7 @@ Paste a subscription link into your client and import many **VLESS, VMess, Troja
 
 ## Mixed Subscription Links
 
-All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **584 links.**
+All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **575 links.**
 
 ```
 https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt
@@ -564,7 +564,6 @@ https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-c
 https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/snapshots/reachable/20260820T084248Z-e97179324ef0/all.txt
 https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/Config_jo.txt
 https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/subs/sub39.txt
-https://raw.githubusercontent.com/sinavm/SVM/main/lite/config.txt
 https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/26.txt
 https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/country/HK.txt
 https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/port_2087.txt
@@ -572,9 +571,6 @@ https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/po
 https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/Config_no_cf.txt
 https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/channels/PSG.txt
 https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/snapshots/reachable/20260820T083428Z-47d80ef69d15/all.txt
-https://raw.githubusercontent.com/sinavm/SVM/main/config.txt
-https://raw.githubusercontent.com/sinavm/SVM/main/subscriptions/xray/base64/mix
-https://raw.githubusercontent.com/sinavm/SVM/main/subscriptions/xray/normal/mix
 https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Base64/Sub22_base64.txt
 https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY.txt
 https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/6.txt
@@ -591,9 +587,7 @@ https://raw.githubusercontent.com/mohamadfg-dev/telegram-v2ray-configs-collector
 https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/Countries/Germany.txt
 https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/main/alive_bs.txt
 https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/main/alive_plain_bs.txt
-https://raw.githubusercontent.com/sinavm/SVM/main/lite/docs/subscriptions/mix
 https://raw.githubusercontent.com/NiREvil/vless/main/sub/v2rayng-wg.txt
-https://raw.githubusercontent.com/sinavm/SVM/main/docs/subscriptions/mix
 https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/snapshots/reachable/20260820T054133Z-019235eae81a/all.txt
 https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light.txt
 https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light-base64.txt
@@ -652,8 +646,6 @@ https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-c
 https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Base64/Sub29_base64.txt
 https://raw.githubusercontent.com/NiREvil/vless/main/edge/waste/All%20%20Warp%20Windscribe%20Poroton%20Hysteria
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Countrys/Canada.txt
-https://raw.githubusercontent.com/sinavm/SVM/main/subscriptions/location/base64/US
-https://raw.githubusercontent.com/sinavm/SVM/main/subscriptions/location/normal/US
 https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/23.txt
 https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/port_2086.txt
 https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/Countries/Germany.txt
@@ -678,13 +670,12 @@ https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub5.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub6.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub7.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub8.txt
-https://raw.githubusercontent.com/sinavm/SVM/main/docs/subscriptions/alive-stable
 https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/subscriptions/reachable-fast.txt
 ```
 
 ## VLESS Subscription Links
 
-VLESS configs, including VLESS + Reality and VLESS + XHTTP/WS/gRPC where available. **62 links.**
+VLESS configs, including VLESS + Reality and VLESS + XHTTP/WS/gRPC where available. **60 links.**
 
 ```
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS.txt
@@ -740,8 +731,6 @@ https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/configs/vless_s
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/zieng2-wl-vless_lite.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/v2rayN_PC/BLACK_VLESS_RUS_mobile_v2rayN.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Base64/PROXIES_ONLY/BLACK_VLESS_RUS_mobile_base64.txt
-https://raw.githubusercontent.com/sinavm/SVM/main/subscriptions/xray/base64/vless
-https://raw.githubusercontent.com/sinavm/SVM/main/subscriptions/xray/normal/vless
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/sinavm-SVM-vless.txt
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/sinavm-SVM-vless.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Base64/PROXIES_ONLY/BLACK_VLESS_RUS_base64.txt
@@ -965,7 +954,7 @@ https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Cla
 
 ## Sing-box and JSON Links
 
-JSON profiles for sing-box, Xray and NekoBox style clients. **43 links.**
+JSON profiles for sing-box, Xray and NekoBox style clients. **41 links.**
 
 ```
 https://raw.githubusercontent.com/Shayanthn/V2ray-Tester-Pro/main/working_telegram_proxies.json
@@ -1004,10 +993,8 @@ https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/
 https://raw.githubusercontent.com/Shayanthn/V2ray-Tester-Pro/main/subscriptions/hiddify.json
 https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/Config_jo.json
 https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/source/config/storage.json
-https://raw.githubusercontent.com/sinavm/SVM/main/subscriptions/singbox/mix.json
 https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/no_cf_history.json
 https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light-singbox.json
-https://raw.githubusercontent.com/sinavm/SVM/main/subscriptions/singbox/vless.json
 https://raw.githubusercontent.com/sakha1370/OpenRay/main/output_iran/converted/mci_top100_singbox_config.json
 https://raw.githubusercontent.com/TelegaVPN/free-vpn-keys/main/sub/singbox/all.json
 https://raw.githubusercontent.com/NiREvil/vless/main/edge/waste/All%20Guest%20SINGBOX
@@ -1185,7 +1172,7 @@ This repository only aggregates links that are publicly available on the interne
 
 این مخزن مجموعه‌ای از **لینک‌های سابسکریپشن رایگان V2Ray** شامل **VLESS، VMess، Trojan، Shadowsocks، Hysteria2 و TUIC** و پروفایل‌های Clash و sing-box است که از ریپوهای عمومی گیت‌هاب جمع‌آوری شده. هر لینک هنگام به‌روزرسانی از نظر در دسترس بودن بررسی شده و نام سازنده در خود لینک مشخصه.
 
-**آخرین به‌روزرسانی: 2026/12/11**
+**آخرین به‌روزرسانی: 2026/12/16**
 
 ### طرز استفاده از لینک ساب (کانفیگ رایگان V2Ray)
 
