@@ -198,6 +198,7 @@ COUNT_TOT = re.compile(r"(\*\*)\d[\d,]*( free public)")
 def update_counts(lines):
     """Refresh '**N links.**' above each code block and the total in the intro."""
     out, total, changed = list(lines), 0, 0
+    updated = set()
     i = 0
     while i < len(out):
         if out[i].strip().startswith(("```", "~~~")):
@@ -210,10 +211,13 @@ def update_counts(lines):
                 j += 1
             total += n
             for k in range(i - 1, max(i - 6, -1), -1):
+                if not COUNT_SEC.search(out[k]):
+                    continue
                 new = COUNT_SEC.sub(lambda m: f"{m.group(1)}{n}{m.group(2)}", out[k])
                 if new != out[k]:
                     out[k], changed = new, changed + 1
-                    break
+                updated.add(k)
+                break
             i = j + 1
         else:
             i += 1
@@ -223,6 +227,8 @@ def update_counts(lines):
             inc = not inc
         elif not inc:
             new = COUNT_TOT.sub(lambda m: f"{m.group(1)}{total}{m.group(2)}", l)
+            if k not in updated:
+                new = COUNT_SEC.sub(lambda m: f"{m.group(1)}0{m.group(2)}", new)
             if new != l:
                 out[k], changed = new, changed + 1
     return out, changed

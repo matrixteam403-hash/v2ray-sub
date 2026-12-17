@@ -249,6 +249,15 @@ main{max-width:1368px;padding:0 24px 64px}header{min-height:70px;margin:0;gap:12
 @media(max-width:800px){.hero-copy{padding:40px 34px;max-width:57%}.hero-art{width:41%}.hero h2{font-size:clamp(1.5rem,3.4vw,2.2rem)}}
 @media(max-width:600px){main{padding:0 16px 48px}.hero{min-height:0;margin-top:18px;overflow:hidden}.hero-copy{max-width:none;width:100%;padding:28px 22px 25px}.hero h2{font-size:1.6rem}.hero p{font-size:14px;margin-bottom:20px}.hero-art{display:none}.hero-tags{margin-bottom:14px}.hero-tags span{height:26px;font-size:11px}.hero-button{min-height:42px;padding:0 14px}.trust-note{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.art-tile{animation:none}.hero-button{transition:none}html{scroll-behavior:auto}}
+
+/* Accessibility, focus and narrow-screen layout fixes */
+.mirow{display:flex;align-items:center;gap:.2rem}
+.mirow .mi{flex:1;min-width:0}
+.tag .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.c .tag{flex:0 1 auto;min-width:0}
+.c .cn{min-width:4rem}
+@media(max-width:480px){.c .tag{max-width:7rem}}
+@media(max-width:360px){.row .ropen{display:none}}
 </style>
 </head>
 <body>
@@ -257,17 +266,17 @@ main{max-width:1368px;padding:0 24px 64px}header{min-height:70px;margin:0;gap:12
 <header>
   <div class="brand"><div class="logo" id="logo"></div><h1 data-i18n="title">Matrix Sub</h1></div>
   <div class="hd">
-    <a class="btn star" id="gh" href="https://github.com/matrixteam403-hash/v2ray-sub" target="_blank" rel="noopener" data-i18n-title="star_title" title="Star on GitHub"></a>
-    <button class="btn" id="contrib" data-menu="1" data-i18n-title="contribute" title="Contribute"></button>
-    <button class="btn lg" id="lang" title="فارسی"></button>
-    <a class="btn ic" id="home" href="../" data-i18n-title="home" title="Home"></a>
-    <button class="btn ic" id="theme" data-i18n-title="theme" title="Theme"></button>
+    <a class="btn star" id="gh" href="https://github.com/matrixteam403-hash/v2ray-sub" target="_blank" rel="noopener" data-i18n-title="star_title" data-i18n-aria="star_title" title="Star on GitHub"></a>
+    <button type="button" class="btn" id="contrib" data-menu="1" data-i18n-title="contribute" data-i18n-aria="contribute" title="Contribute"></button>
+    <button type="button" class="btn lg" id="lang" title="فارسی"></button>
+    <a class="btn ic" id="home" href="../" data-i18n-title="home" data-i18n-aria="home" title="Home"></a>
+    <button type="button" class="btn ic" id="theme" data-i18n-title="theme" data-i18n-aria="theme" title="Theme"></button>
   </div>
 </header>
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <div class="hero-tags" aria-label="Protocols"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Clash</span></div>
+    <div class="hero-tags" aria-label="Protocols" data-i18n-aria="protocols"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Clash</span></div>
     <h2 id="hero-title" data-i18n="hero_title">Your subscription toolkit.</h2>
     <p data-i18n="hero_desc">Explore, search and check public subscription links in one place.</p>
     <div class="hero-actions"><a href="#list" class="hero-button hero-primary" data-i18n="hero_browse">Browse subscriptions</a><button type="button" class="hero-button hero-glass" id="hero-run" data-i18n="hero_check">Start checking</button></div>
@@ -287,39 +296,39 @@ main{max-width:1368px;padding:0 24px 64px}header{min-height:70px;margin:0;gap:12
   <section class="stats" id="stats"></section>
   <div class="bar"><i id="prog"></i></div>
   <div class="tools">
-    <button class="btn pri" id="run"></button>
+    <button type="button" class="btn pri" id="run"></button>
     <div class="search"><span id="sico"></span><input type="search" id="q" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"></div>
     <select id="sort" aria-label="Sort" data-i18n-aria="sort">
       <option value="" data-i18n="sort_default">Default</option><option value="cfg" data-i18n="sort_cfg">Most configs</option><option value="ms" data-i18n="sort_ms">Fastest</option><option value="st" data-i18n="sort_st">Problems first</option>
     </select>
     <label class="sw" title="Check config domains via DNS" data-i18n-title="dns_title"><input type="checkbox" id="dnsOn">DNS</label>
     <span class="sp"></span>
-    <button class="btn danger" id="purge"></button>
-    <button class="btn" id="copy"></button>
-    <button class="btn" id="add"></button>
-    <button class="btn" id="rem"></button>
+    <button type="button" class="btn danger" id="purge" data-i18n-title="b_purge" data-i18n-aria="b_purge"></button>
+    <button type="button" class="btn" id="copy" data-i18n-title="b_copy" data-i18n-aria="b_copy"></button>
+    <button type="button" class="btn" id="add" data-i18n-title="b_add" data-i18n-aria="b_add"></button>
+    <button type="button" class="btn" id="rem" data-i18n-title="b_removed" data-i18n-aria="b_removed"></button>
     <div class="chips" id="chips"></div>
   </div>
   <div class="vl" id="vl"><div class="win" id="win"></div></div>
-  <div class="msg" id="msg">Loading…</div>
+  <div class="msg" id="msg" aria-live="polite">Loading…</div>
 </section>
 
 <section id="detail" hidden>
   <div class="dh">
-    <a class="btn ic" id="back" href="#" title="Back" data-i18n-title="back"></a>
+    <a class="btn ic" id="back" href="#" title="Back" data-i18n-title="back" data-i18n-aria="back"></a>
     <div class="dt"><b id="dhost"></b><small id="dpath"></small></div>
     <span class="st" id="dst"></span>
     <div class="act">
-      <a class="btn ic" id="dopen" target="_blank" rel="noopener" title="Open link" data-i18n-title="open_link"></a>
-      <button class="btn ic" id="dre" title="Check again" data-i18n-title="recheck"></button>
-      <button class="btn ic" id="ddns" title="Check domains" data-i18n-title="check_domains"></button>
-      <button class="btn ic" id="dcopy" title="Copy" data-i18n-title="copy"></button>
+      <a class="btn ic" id="dopen" target="_blank" rel="noopener" title="Open link" data-i18n-title="open_link" data-i18n-aria="open_link"></a>
+      <button type="button" class="btn ic" id="dre" title="Check again" data-i18n-title="recheck" data-i18n-aria="recheck"></button>
+      <button type="button" class="btn ic" id="ddns" title="Check domains" data-i18n-title="check_domains" data-i18n-aria="check_domains"></button>
+      <button type="button" class="btn ic" id="dcopy" title="Copy" data-i18n-title="copy" data-i18n-aria="copy"></button>
     </div>
   </div>
   <section class="stats" id="dstats"></section>
   <div class="bar"><i id="dprog"></i></div>
   <div class="tools">
-    <button class="btn pri" id="dtest"></button>
+    <button type="button" class="btn pri" id="dtest"></button>
     <div class="chips" id="dchips" style="flex:0 1 auto"></div>
     <div class="search"><span id="dsico"></span><input type="search" id="dq" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"></div>
     <select id="dp" aria-label="Protocol" data-i18n-aria="protocol"></select>
@@ -334,13 +343,13 @@ main{max-width:1368px;padding:0 24px 64px}header{min-height:70px;margin:0;gap:12
 </main>
 
 <div class="menu" id="menu" hidden></div>
-<dialog id="dAdd">
-  <h2 data-i18n="add_title">Add links</h2>
+<dialog id="dAdd" aria-labelledby="addT">
+  <h2 id="addT" data-i18n="add_title">Add links</h2>
   <textarea id="extra" placeholder="One link per line" data-i18n-ph="extra_ph"></textarea>
   <div class="df"><button class="btn pri" id="addOk" data-i18n="add_ok">Add</button><button class="btn" data-close data-i18n="close">Close</button></div>
 </dialog>
-<dialog id="dRem">
-  <h2 data-i18n="rem_title">Removed links</h2>
+<dialog id="dRem" aria-labelledby="remT">
+  <h2 id="remT" data-i18n="rem_title">Removed links</h2>
   <div class="note" id="remInfo" style="color:var(--muted);font-size:.82rem;padding-bottom:.5rem"></div>
   <div class="rl" id="remList"></div>
   <div class="df">
@@ -367,9 +376,9 @@ main{max-width:1368px;padding:0 24px 64px}header{min-height:70px;margin:0;gap:12
   <span class="ns" id="nsico"></span>
   <span data-i18n="nudge">If this helped you, give it a star</span>
   <a class="btn sm pri" id="nstar" href="https://github.com/matrixteam403-hash/v2ray-sub" target="_blank" rel="noopener"></a>
-  <button class="btn sm ic" id="nclose" title="Close" data-i18n-title="close"></button>
+  <button type="button" class="btn sm ic" id="nclose" title="Close" data-i18n-title="close" data-i18n-aria="close"></button>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ================= Worker: fetch + parse + DNS (off main thread) ================= */
@@ -379,6 +388,17 @@ function workerMain(){
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const DOMAIN=/^(?=.{1,253}$)([a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?\.)+[a-z0-9-]{2,}$/i;
+  const NORM_D='۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩';
+  function norm(s){
+    return String(s??'').toLowerCase()
+      .replace(/[\u064A\u0649\u0626]/g,'ی').replace(/\u0643/g,'ک')
+      .replace(/[\u0629\u06C0]/g,'ه').replace(/[\u0622\u0623\u0625\u0671]/g,'ا')
+      .replace(/\u0624/g,'و').replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+      .replace(/\u200c/g,' ')
+      .replace(/[\u200B\u200D-\u200F\u202A-\u202E\u2066-\u2069]/g,'')
+      .replace(/[۰-۹٠-٩]/g,d=>String(NORM_D.indexOf(d)%10))
+      .replace(/\s+/g,' ').trim();
+  }
   const KNOWN=new Set(['vmess','vless','trojan','ss','ssr','hysteria','hysteria2','tuic','wireguard','socks','socks5','anytls','juicity','snell','mieru','naive']);
   const UDP=new Set(['hysteria2','hysteria','tuic','wireguard','juicity']);
   const SS_CIPHERS=new Set(['none','table','rc4','rc4-md5','aes-128-cfb','aes-192-cfb','aes-256-cfb','aes-128-ctr','aes-192-ctr','aes-256-ctr','bf-cfb','camellia-128-cfb','camellia-192-cfb','camellia-256-cfb','cast5-cfb','des-cfb','idea-cfb','rc2-cfb','seed-cfb','salsa20','chacha20','chacha20-ietf','chacha20-ietf-poly1305','xchacha20-ietf-poly1305','aes-128-gcm','aes-192-gcm','aes-256-gcm','2022-blake3-aes-128-gcm','2022-blake3-aes-256-gcm','2022-blake3-chacha20-poly1305']);
@@ -602,11 +622,11 @@ function workerMain(){
     const it=store.get(m.url);if(!it)return[];
     const key=m.url+'|'+m.filter+'|'+(m.q||'')+'|'+(m.proto||'');
     let a=cache.get(key);if(a)return a;
-    const q=(m.q||'').toLowerCase();a=[];
+    const q=norm(m.q||'');a=[];
     it.configs.forEach((c,i)=>{
       if(m.proto&&c.proto!==m.proto)return;
       if(m.filter&&m.filter!=='all'&&stOf(c)!==m.filter)return;
-      if(q&&!(c.name+' '+c.host).toLowerCase().includes(q))return;
+      if(q){const hay=norm(c.name+' '+c.host+' '+c.proto);if(!hay.includes(q)&&!q.split(' ').every(t=>hay.includes(t)))return}
       a.push(i);
     });
     if(it.tq)a.sort((x,y)=>rk(it.configs[x])-rk(it.configs[y]));
@@ -663,7 +683,7 @@ const $=id=>document.getElementById(id);
 const REPO='https://github.com/matrixteam403-hash/v2ray-sub';
 let lang=(()=>{try{return localStorage.getItem('sc_lang')==='fa'?'fa':'en'}catch(e){return'en'}})();
 const I18N={
-en:{hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_title:'Your subscription toolkit.',hero_desc:'Explore, search and check public subscription links in one place.',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',
+en:{protocols:'Protocols',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_title:'Your subscription toolkit.',hero_desc:'Explore, search and check public subscription links in one place.',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',
  search:'Search',sort:'Sort',sort_default:'Default',sort_cfg:'Most configs',sort_ms:'Fastest',sort_st:'Problems first',
  dns_title:'Check config domains via DNS',loading:'Loading…',back:'Back',open_link:'Open link',recheck:'Check again',check_domains:'Check domains',
  copy:'Copy',protocol:'Protocol',add_title:'Add links',extra_ph:'One link per line',add_ok:'Add',close:'Close',rem_title:'Removed links',
@@ -693,9 +713,9 @@ en:{hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_title:'Y
  why_timeout:'Timeout',why_refused:'Refused',why_dns:'No DNS',why_tls:'TLS failed',why_network:'Network error',why_other:'Failed',
  api_title:'Checker server',api_hint:'A real ping needs a TCP/TLS connection, which browsers cannot make. Run checker-server.js on your computer (node checker-server.js) and keep this address. The test then runs from your own network.',api_save:'Save',api_err:'Test failed',t_done:'{a} alive, {d} dead',
  test_note:'This checks whether the browser observes an HTTPS response from the host and port. It does not test TCP, UDP, proxy authentication, or traffic through the proxy. A failure may be caused by CORS, TLS, blocking, or browser restrictions. Test connections in a real client.'},
-fa:{hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_title:'دنیای سابسکریپشن، یک‌جا.',hero_desc:'لینک‌های عمومی را جستجو و بررسی کنید؛ ساده و در یک صفحه.',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',
+fa:{protocols:'پروتکل‌ها',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_title:'دنیای سابسکریپشن، یک‌جا.',hero_desc:'لینک‌های عمومی را جستجو و بررسی کنید؛ ساده و در یک صفحه.',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',
  search:'جستجو',sort:'مرتب‌سازی',sort_default:'پیش‌فرض',sort_cfg:'بیشترین کانفیگ',sort_ms:'سریع‌ترین',sort_st:'مشکل‌دار اول',
- dns_title:'بررسی دامنه‌ی کانفیگ‌ها با DNS',loading:'در حال خواندن',back:'بازگشت',open_link:'باز کردن لینک',recheck:'بررسی دوباره',check_domains:'بررسی دامنه‌ها',
+ dns_title:'بررسی دامنه‌ی کانفیگ‌ها با DNS',loading:'در حال بارگذاری…',back:'بازگشت',open_link:'باز کردن لینک',recheck:'بررسی دوباره',check_domains:'بررسی دامنه‌ها',
  copy:'کپی',protocol:'پروتکل',add_title:'افزودن لینک',extra_ph:'هر خط یک لینک',add_ok:'افزودن',close:'بستن',rem_title:'حذف‌شده‌ها',
  nudge:'اگه به دردت خورد، یه ستاره بزن',download:'دانلود',copied:'کپی شد',copy_prompt:'کپی کنید:',cancel:'انصراف',purge_title:'حذف لینک‌های خراب',purge_ok:'حذف کن',clear_title:'پاک کردن لیست حذف‌شده‌ها',clear_ok:'پاک کن',copy_title:'کپی دستی',select_all:'انتخاب و کپی',doc_title:'ماتریکس ساب – بررسی لینک‌های سابسکریپشن',worker_err:'خطا در پردازشگر',
  st_alive:'سالم',st_weak:'ضعیف',st_empty:'خالی',st_invalid:'نامعتبر',st_opaque:'غیرقابل خواندن',st_dead:'خراب',st_skip:'ردشده',st_pending:'در انتظار',st_checking:'در حال بررسی',
@@ -730,6 +750,17 @@ const noteText=n=>{if(!n)return'';if(n==='unknown')return tr('n_unknown');if(n==
 const issueText=c=>tr('i_'+c);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const NORM_D='۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩';
+const norm=s=>String(s??'').toLowerCase()
+  .replace(/[\u064A\u0649\u0626]/g,'ی').replace(/\u0643/g,'ک')
+  .replace(/[\u0629\u06C0]/g,'ه').replace(/[\u0622\u0623\u0625\u0671]/g,'ا')
+  .replace(/\u0624/g,'و').replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+  .replace(/\u200c/g,' ')
+  .replace(/[\u200B\u200D-\u200F\u202A-\u202E\u2066-\u2069]/g,'')
+  .replace(/[۰-۹٠-٩]/g,d=>String(NORM_D.indexOf(d)%10))
+  .replace(/\s+/g,' ').trim();
+const decUrl=u=>{try{return decodeURIComponent(u)}catch(e){return u}};
+const qMatch=(hay,q)=>{if(!q)return true;const h=norm(hay);return h.includes(q)||q.split(' ').every(t=>h.includes(t))};
 
 const P=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
 const IC={
@@ -837,27 +868,28 @@ async function pool(list,n,fn,stop=()=>false){
 }
 
 /* generic popup menu */
-let menuItems=[];
+let menuItems=[],menuBtn=null;
 function openMenu(btn,its){
-  menuItems=its;const m=$('menu');
+  menuItems=its;menuBtn=btn;const m=$('menu');
   m.innerHTML=its.map((x,i)=>x.href
     ?`<a class="mi" data-mi="${i}" href="${esc(x.href)}" target="_blank" rel="noopener"><span class="ml">${x.icon||''}${x.label}</span></a>`
     :x.get
-    ?`<div class="mi" data-mi="${i}" style="cursor:pointer"><span class="ml">${x.icon||''}${x.label}</span><em>${x.count!=null?nf(x.count):''}</em><button class="btn sm ic" data-dl="${i}" title="${tr('download')}">${IC.dl}</button></div>`
-    :`<button class="mi ${x.danger?'dg':''}" data-mi="${i}"><span class="ml">${x.icon||''}${x.label}</span></button>`).join('');
+    ?`<div class="mirow"><button type="button" class="mi" data-mi="${i}"><span class="ml">${x.icon||''}${x.label}</span><em>${x.count!=null?nf(x.count):''}</em></button><button type="button" class="btn sm ic" data-dl="${i}" title="${tr('download')}" aria-label="${tr('download')}">${IC.dl}</button></div>`
+    :`<button type="button" class="mi ${x.danger?'dg':''}" data-mi="${i}"><span class="ml">${x.icon||''}${x.label}</span></button>`).join('');
   m.hidden=false;
-  const r=btn.getBoundingClientRect(),w=m.offsetWidth;
-  m.style.top=Math.min(r.bottom+6,innerHeight-m.offsetHeight-8)+'px';
+  const r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
+  m.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-h-8))+'px';
   m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
+  const f=m.querySelector('button,a');if(f)f.focus();
 }
-const closeMenu=()=>{$('menu').hidden=true};
+const closeMenu=(refocus=false)=>{const m=$('menu');if(m.hidden)return;m.hidden=true;if(refocus&&menuBtn&&document.contains(menuBtn))menuBtn.focus()};
 $('menu').onclick=async e=>{
   const dl=e.target.closest('[data-dl]'),row=e.target.closest('[data-mi]');
-  if(dl){const x=menuItems[+dl.dataset.dl];closeMenu();download(await x.get(),x.file||'list.txt');return}
-  if(row){const x=menuItems[+row.dataset.mi];closeMenu();if(x.href)return;if(x.get)copyText(await x.get());else x.fn()}
+  if(dl){const x=menuItems[+dl.dataset.dl];closeMenu(true);download(await x.get(),x.file||'list.txt');return}
+  if(row){const x=menuItems[+row.dataset.mi];if(x.href){closeMenu();return}closeMenu(true);if(x.get)copyText(await x.get());else x.fn()}
 };
 document.addEventListener('click',e=>{if(!$('menu').hidden&&!e.target.closest('#menu')&&!e.target.closest('[data-menu]'))closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});
 
 /* items */
 function toFetchUrl(u){
@@ -873,8 +905,16 @@ function addLinks(list){
   }
 }
 function parseReadme(md){
-  const out=[];
-  for(const m of md.matchAll(/```[^\n]*\n([\s\S]*?)```/g))out.push(...m[1].split('\n'));
+  const out=[];let fence=null;
+  for(const line of md.split(/\r?\n/)){
+    const t=line.trim();
+    if(t.startsWith('```')||t.startsWith('~~~')){
+      const c=t.slice(0,3);
+      if(!fence)fence=c;else if(c===fence)fence=null;
+      continue;
+    }
+    if(fence)out.push(t);
+  }
   return out;
 }
 async function checkItem(it){
@@ -903,11 +943,11 @@ let rt=0;
 function sched(){if(rt)return;rt=setTimeout(()=>{rt=0;render()},running?150:16)}
 let praf=0;const paintSched=()=>{cancelAnimationFrame(praf);praf=requestAnimationFrame(paint)};
 function computeVis(){
-  const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
+  const q=norm($('q').value),s=$('sort').value;
   let v=items.filter(i=>{
     if(filter==='problem'&&!PROBLEM.has(i.status))return false;
     if(filter!=='all'&&filter!=='problem'&&i.status!==filter)return false;
-    return !q||i.url.toLowerCase().includes(q);
+    return qMatch(i.url+' '+decUrl(i.url),q);
   });
   if(s==='cfg')v.sort((a,b)=>b.valid-a.valid);
   else if(s==='ms')v.sort((a,b)=>(a.ms??1e9)-(b.ms??1e9));
@@ -926,7 +966,7 @@ function rowHtml(i){
     <div class="act">
       <a class="btn sm ic" data-view href="#v=${encodeURIComponent(i.url)}" title="${tr('configs')}">${IC.list}</a>
       <button class="btn sm ic" data-a="check" title="${tr('recheck')}">${IC.refresh}</button>
-      <a class="btn sm ic" href="${esc(i.url)}" target="_blank" rel="noopener" title="${tr('open')}">${IC.open}</a>
+      <a class="btn sm ic ropen" href="${esc(i.url)}" target="_blank" rel="noopener" title="${tr('open')}">${IC.open}</a>
       <button class="btn sm ic" data-a="more" data-menu title="${tr('more')}">${IC.more}</button>
     </div></article>`;
 }
@@ -955,7 +995,9 @@ function render(){
   $('add').innerHTML=IC.plus+'<span class="lb">'+tr('b_add')+'</span>';
   $('rem').innerHTML=IC.archive+'<span class="lb">'+tr('b_removed')+'</span>'+(removed.size?`<span>${nf(removed.size)}</span>`:'');
   const chips=[['all',tr('f_all'),n],['alive',tr('f_alive'),c('alive')],['problem',tr('f_problem'),prob],['weak',tr('f_weak'),c('weak')],['opaque',tr('f_opaque'),c('opaque')]];
-  $('chips').innerHTML=chips.map(([k,l,x])=>`<button class="chip ${filter===k?'on':''}" data-f="${k}">${l}<em>${nf(x)}</em></button>`).join('');
+  const ac=document.activeElement,af=ac&&ac.dataset?ac.dataset.f:null;
+  $('chips').innerHTML=chips.map(([k,l,x])=>`<button type="button" class="chip ${filter===k?'on':''}" data-f="${k}" aria-pressed="${filter===k}">${l}<em>${nf(x)}</em></button>`).join('');
+  if(af){const nb=$('chips').querySelector(`[data-f="${af}"]`);if(nb)nb.focus()}
   computeVis();
   $('vl').style.height=vis.length*RH+'px';
   $('msg').hidden=vis.length>0;
@@ -1003,15 +1045,110 @@ $('addOk').onclick=()=>{
   $('extra').value='';$('dAdd').close();render();
 };
 let readmeText='';
+const URL_LINE=/^https?:\/\/\S+$/;
+const FA_DIG='۰۱۲۳۴۵۶۷۸۹';
+const toAsciiDigits=s=>String(s??'').replace(/[۰-۹٠-٩]/g,d=>String(NORM_D.indexOf(d)%10));
+const toFaDigits=s=>String(s).replace(/\d/g,d=>FA_DIG[+d]);
+function dropEmptyFences(lines){
+  const out=[],pos=[];let i=0;
+  while(i<lines.length){
+    const s=lines[i].trim();
+    if(s.startsWith('```')||s.startsWith('~~~')){
+      const fence=s.slice(0,3);let j=i+1;
+      while(j<lines.length&&!lines[j].trim().startsWith(fence))j++;
+      if(j<lines.length&&lines.slice(i+1,j).every(x=>!x.trim())){pos.push(out.length);i=j+1;continue}
+    }
+    out.push(lines[i]);i++;
+  }
+  for(const p of [...new Set(pos)].sort((a,b)=>b-a)){
+    let h=p-1;while(h>=0&&!out[h].trim())h--;
+    let n=p;while(n<out.length&&!out[n].trim())n++;
+    const m=h>=0?out[h].match(/^(#{1,6})\s/):null;
+    const nxt=n<out.length?out[n].match(/^(#{1,6})\s/):null;
+    if(m&&(n>=out.length||(nxt&&nxt[1].length<=m[1].length)))out.splice(h,n-h);
+    else if(p>0&&p<out.length&&!out[p-1].trim()&&!out[p].trim())out.splice(p,1);
+  }
+  return out;
+}
+function syncReadmeCounts(lines){
+  let total=0;const updated=new Set();
+  for(let i=0;i<lines.length;i++){
+    const s=lines[i].trim();
+    if(!(s.startsWith('```')||s.startsWith('~~~')))continue;
+    const fence=s.slice(0,3);let j=i+1,n=0;
+    while(j<lines.length&&!lines[j].trim().startsWith(fence)){
+      if(URL_LINE.test(lines[j].trim()))n++;
+      j++;
+    }
+    total+=n;
+    for(let k=i-1;k>=Math.max(0,i-6);k--){
+      if(!/(\*\*)\d[\d,]*( links\.\*\*)/.test(lines[k]))continue;
+      lines[k]=lines[k].replace(/(\*\*)\d[\d,]*( links\.\*\*)/,(m,a,b)=>a+n+b);
+      updated.add(k);break;
+    }
+    i=j;
+  }
+  let inc=false;
+  for(let k=0;k<lines.length;k++){
+    const t=lines[k].trim();
+    if(t.startsWith('```')||t.startsWith('~~~')){inc=!inc;continue}
+    if(inc)continue;
+    let nv=lines[k].replace(/(\*\*)\d[\d,]*( free public)/,(m,a,b)=>a+total+b);
+    if(!updated.has(k))nv=nv.replace(/(\*\*)\d[\d,]*( links\.\*\*)/,(m,a,b)=>a+'0'+b);
+    lines[k]=nv;
+  }
+  return lines;
+}
+function syncReadmeDates(lines){
+  const now=new Date(),teh=new Date(now.getTime()+3.5*3600*1000);
+  const key=/(updat|آخرین|بروز|به‌?روز|آپدیت|تاریخ|last|modified|refresh)/i;
+  const dateRe=/(?<!\d)(\d{4})([-/.])(\d{1,2})\2(\d{1,2})(?:([ T]+)(\d{1,2}):(\d{2})(?::(\d{2}))?)?(?!\d)/;
+  const gdm=[0,31,59,90,120,151,181,212,243,273,304,334];
+  for(let k=0;k<lines.length;k++){
+    const line=lines[k];
+    if(!key.test(line))continue;
+    const ascii=toAsciiDigits(line);
+    const m=ascii.match(dateRe);if(!m)continue;
+    const y=+m[1],jal=y>=1300&&y<=1500;
+    if(!jal&&(y<2000||y>2100))continue;
+    let Y,M,D,h,mi,se;
+    if(jal){
+      const gy=teh.getUTCFullYear(),gm=teh.getUTCMonth()+1,gd=teh.getUTCDate();
+      const gy2=gm>2?gy+1:gy;
+      let days=355666+365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd+gdm[gm-1];
+      Y=-1595+33*Math.floor(days/12053);days%=12053;Y+=4*Math.floor(days/1461);days%=1461;
+      if(days>365){Y+=Math.floor((days-1)/365);days=(days-1)%365}
+      if(days<186){M=1+Math.floor(days/31);D=1+days%31}else{M=7+Math.floor((days-186)/30);D=1+(days-186)%30}
+      h=teh.getUTCHours();mi=teh.getUTCMinutes();se=teh.getUTCSeconds();
+    }else{
+      Y=now.getUTCFullYear();M=now.getUTCMonth()+1;D=now.getUTCDate();
+      h=now.getUTCHours();mi=now.getUTCMinutes();se=now.getUTCSeconds();
+    }
+    const mo=String(M).padStart(m[3].length,'0'),da=String(D).padStart(m[4].length,'0');
+    let s=`${Y}${m[2]}${mo}${m[2]}${da}`;
+    if(m[6]!=null){s+=`${m[5]}${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')}`;if(m[8]!=null)s+=`:${String(se).padStart(2,'0')}`}
+    const orig=line.slice(m.index,m.index+m[0].length);
+    const out=/[^\x00-\x7F]/.test(orig)?toFaDigits(s):s;
+    lines[k]=line.slice(0,m.index)+out+line.slice(m.index+m[0].length);
+  }
+  return lines;
+}
 function cleanReadme(){
-  let inCode=false,dropped=0;
-  const text=readmeText.split('\n').filter(line=>{
-    if(/^\s*```/.test(line)){inCode=!inCode;return true}
-    if(!inCode)return true;
-    if(removed.has(line.trim().split('#')[0])){dropped++;return false}
-    return true;
-  }).join('\n');
-  return{text,dropped};
+  const lines=readmeText.split('\n');let fence=null,dropped=0;const kept=[];
+  for(const line of lines){
+    const t=line.trim();
+    if(t.startsWith('```')||t.startsWith('~~~')){
+      const c=t.slice(0,3);
+      if(!fence)fence=c;else if(c===fence)fence=null;
+      kept.push(line);continue;
+    }
+    if(fence&&removed.has(t.split('#')[0])){dropped++;continue}
+    kept.push(line);
+  }
+  let out=dropEmptyFences(kept);
+  out=syncReadmeCounts(out);
+  if(dropped)out=syncReadmeDates(out);
+  return{text:out.join('\n'),dropped};
 }
 function remRender(){
   $('remInfo').textContent=!removed.size?'':readmeText?tr('rem_info',{n:nf(cleanReadme().dropped)}):tr('rem_noreadme');
@@ -1036,7 +1173,7 @@ function cRow(r){
     :r.d==='ok'||r.d==='ip'?tag('ok',IC.globe,'DNS')
     :r.d==='err'?tag('wn',IC.alert+tr('d_failed'))
     :r.d==='pending'?tag('mu',IC.spin):'';
-  const iss=r.issues.length?tag('bad',IC.alert+esc(issueText(r.issues[0])),r.issues.map(issueText).join(lang==='fa'?'، ':', ')):'';
+  const iss=r.issues.length?tag('bad',IC.alert+'<span class="tt">'+esc(issueText(r.issues[0]))+'</span>',r.issues.map(issueText).join(lang==='fa'?'، ':', ')):'';
   const L=r.l;
   const lv=L?(L.s==='ok'?tag(L.ms<250?'ok':L.ms<700?'wn':'bad',IC.okc+nf(L.ms)+'ms',tr('t_alive')):
     L.s==='dead'?tag('bad',IC.xc+tr('why_'+(L.why||'other')),tr('t_dead')):
@@ -1083,7 +1220,9 @@ function detHeader(){
   $('dstats').innerHTML=[['',nf(it.total),tr('d_total')],['ok',nf(it.alive||0),tr('d_alive')],['bad',nf(it.dead||0),tr('d_dead')],['mute',nf(it.none||0),tr('d_none')]]
     .map(([k,v,l])=>`<div class="stat ${k}"><b>${v||'&nbsp;'}</b><span>${l}</span></div>`).join('');
   $('dchips').innerHTML=[['all',tr('f_all'),it.total],['alive',tr('d_alive'),it.alive||0],['dead',tr('d_dead'),it.dead||0],['none',tr('d_none'),it.none||0]]
-    .map(([k,l,x])=>`<button class="chip ${D.filter===k?'on':''}" data-df="${k}">${l}<em>${nf(x)}</em></button>`).join('');
+    .map(([k,l,x])=>`<button type="button" class="chip ${D.filter===k?'on':''}" data-df="${k}" aria-pressed="${D.filter===k}">${l}<em>${nf(x)}</em></button>`).join('');
+  const acd=document.activeElement,df=acd&&acd.dataset?acd.dataset.df:null;
+  if(df){const nb=$('dchips').querySelector(`[data-df="${df}"]`);if(nb)nb.focus()}
   const ps=Object.entries(it.protos||{});
   const cur=D.proto;
   $('dp').innerHTML=`<option value="">${tr('all_protos')}</option>`+ps.map(([k,x])=>`<option value="${esc(k)}" ${k===cur?'selected':''}>${esc(k)} (${nf(x)})</option>`).join('');

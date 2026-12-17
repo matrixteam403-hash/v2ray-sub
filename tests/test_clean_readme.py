@@ -26,5 +26,30 @@ class CleanerTests(unittest.TestCase):
         self.assertIn('**1 links.**', ''.join(out))
     def test_json_with_server(self):
         self.assertEqual(clean.content_verdict(b'{"outbounds":[{"server":"example.com","port":443}]}'), 'ok')
+    def test_counts_after_section_emptied(self):
+        lines = ['**2 links.**\n','```\n','https://example.com/a\n','```\n','\n','**1 links.**\n','\n','**2 free public links**\n']
+        out, changed = clean.update_counts(lines)
+        self.assertEqual(changed, 3)
+        text = ''.join(out)
+        self.assertIn('**1 links.**', text)
+        self.assertIn('**0 links.**\n', text.split('\n\n', 1)[1])
+        self.assertIn('**1 free public links**', text)
+    def test_correct_counts_stay_unchanged(self):
+        lines = ['**1 links.**\n','```\n','https://example.com/a\n','```\n','**1 free public links**\n']
+        out, changed = clean.update_counts(lines)
+        self.assertEqual(changed, 0)
+        self.assertEqual(''.join(out), ''.join(lines))
+    def test_empty_block_and_heading_removed(self):
+        lines = ['# T\n','\n','## Sec\n','\n','```\n','```\n','\n','## Other\n','\ntext\n']
+        out, count = clean.drop_empty_blocks(lines)
+        self.assertEqual(count, 1)
+        self.assertNotIn('## Sec', ''.join(out))
+        self.assertIn('## Other', ''.join(out))
+    def test_repo_count_updates(self):
+        lines = ['**2 open-source GitHub repositories**\n','Show all 2 source repositories\n','\n','## Sources and Credits\n','- [A](https://github.com/a/b)\n','- [B](https://github.com/c/d)\n','- [C](https://github.com/e/f)\n']
+        out, changed = clean.update_repo_count(lines)
+        self.assertEqual(changed, 2)
+        self.assertIn('**3 open-source GitHub repositories**', ''.join(out))
+        self.assertIn('Show all 3 source repositories', ''.join(out))
 
 if __name__ == '__main__': unittest.main()
