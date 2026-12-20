@@ -321,7 +321,7 @@ dialog.cp textarea{height:6.5rem}
 .footer-brand b{font:800 11.5px Arial,sans-serif;letter-spacing:1px;color:var(--soft)}
 .site-footer p{flex:1;margin:0;min-width:200px;line-height:1.9}
 .footer-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.footer-links a{display:inline-flex;align-items:center;gap:5px;color:var(--soft);transition:color var(--dur-fast)}
+.footer-links a{display:inline-flex;align-items:center;gap:5px;min-height:32px;color:var(--soft);transition:color var(--dur-fast)}
 .footer-links a:hover{color:var(--accent)}
 .footer-links a strong{color:var(--accent);font-weight:700}
 
@@ -436,6 +436,8 @@ dialog.cp textarea{height:6.5rem}
 .row:focus-within,.c:focus-within{border-color:var(--accent)}
 .chip:focus-visible,.btn:focus-visible,.header-link:focus-visible,.hero-action:focus-visible{outline-offset:2px}
 .stat b i svg{width:.95em;height:.95em}
+.hero-hint{margin:12px 0 0!important;font-size:11.5px!important;line-height:1.7!important;color:rgba(255,255,255,.62)!important;max-width:none!important}
+.hero-hint:before{content:"/";display:inline-grid;place-items:center;width:1.35em;height:1.35em;margin-inline-end:6px;border:1px solid rgba(255,255,255,.35);border-radius:5px;font:700 10px ui-monospace,monospace;vertical-align:-2px}
 .hero-feats li{align-items:flex-start}
 .hero-feats svg{margin-top:4px}
 @media(max-width:600px){
@@ -443,7 +445,7 @@ dialog.cp textarea{height:6.5rem}
   .hero-stats span{font-size:10px;padding:4px 9px}
 }
 @media(max-width:380px){.hero-stats{display:none}}
-.totop{position:fixed;inset-inline-end:18px;bottom:18px;z-index:45;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);background:var(--panel);color:var(--soft);box-shadow:var(--shadow);opacity:0;transform:translateY(.6rem);pointer-events:none;transition:opacity var(--dur-base),transform var(--dur-base),border-color var(--dur-fast),color var(--dur-fast)}
+.totop{position:fixed;inset-inline-start:18px;bottom:18px;z-index:45;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);background:var(--panel);color:var(--soft);box-shadow:var(--shadow);opacity:0;transform:translateY(.6rem);pointer-events:none;transition:opacity var(--dur-base),transform var(--dur-base),border-color var(--dur-fast),color var(--dur-fast)}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{border-color:var(--accent);color:var(--accent)}
 .totop.up svg{transform:rotate(90deg)}
@@ -485,6 +487,22 @@ mark{background:color-mix(in srgb,var(--accent) 32%,transparent);color:inherit;b
 .stat:nth-child(2){animation-delay:.04s}.stat:nth-child(3){animation-delay:.08s}.stat:nth-child(4){animation-delay:.12s}.stat:nth-child(5){animation-delay:.16s}
 .stat b{transition:color var(--dur-base)}
 .row{animation:fadeUp .24s var(--ease-out) both}
+.row:hover{transform:translateY(-1px)}
+@media(hover:none){.row:hover{transform:none}}
+.btn,.chip,select,.sw{min-height:40px}
+.btn.sm,.btn.sm.ic,.chip{min-height:34px}
+@media(max-width:600px){.btn.sm,.btn.sm.ic{min-height:38px;height:38px}.btn.sm.ic{width:38px}.chip{min-height:38px}}
+@media(min-width:1440px){.shell{width:min(1400px,calc(100% - 64px))}}
+@media(min-width:1920px){.shell{width:min(1520px,calc(100% - 96px))}.catalog .row,.catalog .c{height:52px}}
+@media(max-width:360px){
+  .row{gap:6px;padding:0 6px}
+  .row [data-a=check]{display:none}
+  .act{gap:2px}
+}
+.lang-switch button{min-height:34px}
+.sw{min-height:40px;padding:0 4px;margin:0 -4px}
+.sw input{width:18px;height:18px}
+@media(max-width:600px){.lang-switch button{min-height:36px;padding:6px 11px}.header-link{width:40px;height:40px;min-height:40px}}
 .row:hover{transform:translateY(-1px);box-shadow:0 8px 22px -16px rgba(0,0,0,.6)}
 .row,.c{transition:border-color var(--dur-fast),background var(--dur-fast),transform var(--dur-fast),box-shadow var(--dur-fast)}
 .st.pending,.st.checking{--c:var(--mute)}
@@ -537,6 +555,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
     <div class="hero-tags" aria-label="Protocols" data-i18n-aria="protocols"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Clash</span></div>
     <ul class="hero-feats" id="heroFeats" aria-label="Features" data-i18n-aria="features_label"></ul>
     <div class="hero-actions"><a href="#list" class="hero-action primary" data-i18n="hero_browse">مرور فهرست</a><button type="button" class="hero-action secondary" id="hero-run" data-i18n="hero_check">شروع بررسی</button></div>
+    <p class="hero-hint" data-i18n="hero_hint">Press / to search, and open any link to see its configs.</p>
   </div>
   <div class="hero-art" aria-hidden="true">
     <div class="art-orbit outer"></div>
@@ -963,7 +982,7 @@ const $=id=>document.getElementById(id);
 const REPO='https://github.com/matrixteam403-hash/v2ray-sub';
 let lang=(()=>{try{return localStorage.getItem('sc_lang')==='en'?'en':'fa'}catch(e){return'fa'}})();
 const I18N={
-en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_title_a:'Your subscription',hero_title_b:'toolkit.',hero_desc:'Explore, search and check public subscription links in one place. Every link is read in your browser: see which ones answer, how many configs they carry and what is inside each one.',list_title:'Subscription link directory',list_sub:'Search public links, check their health and inspect every config inside.',features_label:'What the checker does',feat_read:'Reads VLESS, VMess, Trojan, SS, Hysteria2 and Clash',feat_local:'Runs in your browser, nothing is uploaded',feat_filter:'Search, filter and sort every link',feat_detail:'Opens each link to inspect its configs',foot_note:'Free, open-source tools, configs and guides from Matrix Team.',foot_repo:'GitHub repository',foot_dir:'VPN directory',foot_team:'Team site',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',back_top:'Back to top',status_label:'Status: {s}',shown_of:'{v} of {n}',link_gone:'That link is not in the list any more',
+en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_hint:'Press / to search, and open any link to see its configs.',hero_title_a:'Your subscription',hero_title_b:'toolkit.',hero_desc:'Explore, search and check public subscription links in one place. Every link is read in your browser: see which ones answer, how many configs they carry and what is inside each one.',list_title:'Subscription link directory',list_sub:'Search public links, check their health and inspect every config inside.',features_label:'What the checker does',feat_read:'Reads VLESS, VMess, Trojan, SS, Hysteria2 and Clash',feat_local:'Runs in your browser, nothing is uploaded',feat_filter:'Search, filter and sort every link',feat_detail:'Opens each link to inspect its configs',foot_note:'Free, open-source tools, configs and guides from Matrix Team.',foot_repo:'GitHub repository',foot_dir:'VPN directory',foot_team:'Team site',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',back_top:'Back to top',status_label:'Status: {s}',shown_of:'{v} of {n}',link_gone:'That link is not in the list any more',
  search:'Search',sort:'Sort',sort_default:'Default',sort_cfg:'Most configs',sort_ms:'Fastest',sort_st:'Problems first',
  dns_title:'Check config domains via DNS',loading:'Loading…',back:'Back',open_link:'Open link',recheck:'Check again',check_domains:'Check domains',
  copy:'Copy',protocol:'Protocol',add_title:'Add links',extra_ph:'One link per line',add_ok:'Add',close:'Close',rem_title:'Removed links',
@@ -972,7 +991,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  s_total:'Total links',s_alive:'Alive',s_problem:'Problems',s_opaque:'Unreadable',s_valid:'Valid configs',
  b_stop:'Stop',b_start:'Start check',b_again:'Check again',b_purge:'Remove broken',b_copy:'Copy list',b_add:'Add',b_removed:'Removed',
  f_all:'All',f_alive:'Alive',f_problem:'Problems',f_weak:'Weak',f_opaque:'Unreadable',
- none_found:'Nothing found',no_links:'No links loaded',readme_fail:'Could not read the README. Add links manually.',
+ none_found:'Nothing found',none_found_q:'No link matches “{q}”',none_filter:'No link has this status yet. Start a check first, or choose All.',reset_view:'Clear search and filter',no_links:'No links loaded',readme_fail:'Could not read the README. Add links manually.',
  valid:'Valid',total_cfg:'Total configs',configs:'Configs',open:'Open',more:'More',
  copy_link:'Copy link',remove_item:'Remove from list',removed_t:'Removed',
  m_alive:'Healthy ones',m_bad:'Problematic ones',m_all:'All',m_view:'Current view',
@@ -983,7 +1002,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  rem_copy:'Copy links',rem_all:'Restore all',rem_clear:'Clear list',rd_copy:'Copy new README',rd_dl:'Download README',rd_edit:'Edit on GitHub',
  readme_copied:'New README copied, {n} links removed',clear_confirm:'Clear the removed list? Do this after updating the README, otherwise README links will show up again.',
  d_missing:'Domain not found',d_failed:'DNS failed',d_total:'Total configs',d_valid:'Valid',d_invalid:'Invalid',d_resp:'Response',
- all_protos:'All protocols',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
+ all_protos:'All protocols',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
  n_unknown:'Unknown format',n_allbad:'All configs are invalid',n_invalid:'{n} invalid',n_html:'Returned an HTML page (not a subscription)',
  i_addr_empty:'Empty address',i_addr_local:'Local address',i_addr_private:'Private address',i_addr_bad:'Invalid address',i_port_bad:'Invalid port',i_uuid_bad:'Invalid UUID',i_pass_empty:'Empty password',
  i_struct_partial:'Incomplete structure',i_ss_method:'Invalid cipher method',i_struct_bad:'Invalid structure',i_proto_unknown:'Unknown protocol',i_vmess_net:'Invalid network type',
@@ -993,7 +1012,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  why_timeout:'Timeout',why_refused:'Refused',why_dns:'No DNS',why_tls:'TLS failed',why_network:'Network error',why_other:'Failed',
  api_title:'Checker server',api_hint:'A real ping needs a TCP/TLS connection, which browsers cannot make. Run checker-server.js on your computer (node checker-server.js) and keep this address. The test then runs from your own network.',api_save:'Save',api_err:'Test failed',t_done:'{a} alive, {d} dead',
  test_note:'This checks whether the browser observes an HTTPS response from the host and port. It does not test TCP, UDP, proxy authentication, or traffic through the proxy. A failure may be caused by CORS, TLS, blocking, or browser restrictions. Test connections in a real client.'},
-fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_label:'انتخاب زبان',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_title_a:'دنیای سابسکریپشن،',hero_title_b:'یک‌جا.',hero_desc:'لینک‌های عمومی سابسکریپشن را در یک صفحه جست‌وجو و بررسی کنید. هر لینک در مرورگر خودتان خوانده می‌شود: کدام‌ها پاسخ می‌دهند، چند کانفیگ دارند و داخل هر کدام چیست.',list_title:'فهرست لینک‌های ساب',list_sub:'لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.',features_label:'این ابزار چه می‌کند',feat_read:'خواندن VLESS، VMess، Trojan، SS، Hysteria2 و Clash',feat_local:'اجرا در مرورگر شما؛ چیزی آپلود نمی‌شود',feat_filter:'جست‌وجو، فیلتر و مرتب‌سازی همه لینک‌ها',feat_detail:'باز کردن هر لینک برای دیدن کانفیگ‌ها',foot_note:'ابزارها، کانفیگ‌ها و راهنماهای رایگان و متن‌باز تیم ماتریکس.',foot_repo:'مخزن گیت‌هاب',foot_dir:'دایرکتوری VPN',foot_team:'سایت تیم',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',back_top:'بازگشت به بالا',status_label:'وضعیت: {s}',shown_of:'{v} از {n}',link_gone:'این لینک دیگر در فهرست نیست',
+fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_label:'انتخاب زبان',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_hint:'با / جست‌وجو کنید و هر لینک را باز کنید تا کانفیگ‌هایش را ببینید.',hero_title_a:'دنیای سابسکریپشن،',hero_title_b:'یک‌جا.',hero_desc:'لینک‌های عمومی سابسکریپشن را در یک صفحه جست‌وجو و بررسی کنید. هر لینک در مرورگر خودتان خوانده می‌شود: کدام‌ها پاسخ می‌دهند، چند کانفیگ دارند و داخل هر کدام چیست.',list_title:'فهرست لینک‌های ساب',list_sub:'لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.',features_label:'این ابزار چه می‌کند',feat_read:'خواندن VLESS، VMess، Trojan، SS، Hysteria2 و Clash',feat_local:'اجرا در مرورگر شما؛ چیزی آپلود نمی‌شود',feat_filter:'جست‌وجو، فیلتر و مرتب‌سازی همه لینک‌ها',feat_detail:'باز کردن هر لینک برای دیدن کانفیگ‌ها',foot_note:'ابزارها، کانفیگ‌ها و راهنماهای رایگان و متن‌باز تیم ماتریکس.',foot_repo:'مخزن گیت‌هاب',foot_dir:'دایرکتوری VPN',foot_team:'سایت تیم',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',back_top:'بازگشت به بالا',status_label:'وضعیت: {s}',shown_of:'{v} از {n}',link_gone:'این لینک دیگر در فهرست نیست',
  search:'جست‌وجو',sort:'مرتب‌سازی',sort_default:'پیش‌فرض',sort_cfg:'بیشترین کانفیگ',sort_ms:'سریع‌ترین',sort_st:'مشکل‌دار اول',
  dns_title:'بررسی دامنه‌ی کانفیگ‌ها با DNS',loading:'در حال بارگذاری…',back:'بازگشت',open_link:'باز کردن لینک',recheck:'بررسی دوباره',check_domains:'بررسی دامنه‌ها',
  copy:'کپی',protocol:'پروتکل',add_title:'افزودن لینک',extra_ph:'هر خط یک لینک',add_ok:'افزودن',close:'بستن',rem_title:'حذف‌شده‌ها',
@@ -1002,7 +1021,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  s_total:'کل لینک‌ها',s_alive:'سالم',s_problem:'مشکل‌دار',s_opaque:'غیرقابل خواندن',s_valid:'کانفیگ معتبر',
  b_stop:'توقف',b_start:'شروع بررسی',b_again:'بررسی دوباره',b_purge:'حذف مشکل‌دارها',b_copy:'کپی لیست',b_add:'افزودن',b_removed:'حذف‌شده‌ها',
  f_all:'همه',f_alive:'سالم',f_problem:'مشکل‌دار',f_weak:'ضعیف',f_opaque:'غیرقابل خواندن',
- none_found:'موردی پیدا نشد',no_links:'لینکی بارگذاری نشد',readme_fail:'خواندن README ناموفق بود؛ لینک‌ها را دستی اضافه کنید',
+ none_found:'موردی پیدا نشد',none_found_q:'هیچ لینکی با «{q}» جور نیست',none_filter:'هیچ لینکی هنوز این وضعیت را ندارد. اول بررسی را شروع کنید یا «همه» را بزنید.',reset_view:'پاک کردن جست‌وجو و فیلتر',no_links:'لینکی بارگذاری نشد',readme_fail:'خواندن README ناموفق بود؛ لینک‌ها را دستی اضافه کنید',
  valid:'معتبر',total_cfg:'کل کانفیگ‌ها',configs:'کانفیگ‌ها',open:'باز کردن',more:'بیشتر',
  copy_link:'کپی لینک',remove_item:'حذف از لیست',removed_t:'حذف شد',
  m_alive:'سالم‌ها',m_bad:'مشکل‌دارها',m_all:'همه',m_view:'نمایش فعلی',
@@ -1013,7 +1032,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  rem_copy:'کپی لینک‌ها',rem_all:'بازگردانی همه',rem_clear:'پاک‌کردن لیست',rd_copy:'کپی README جدید',rd_dl:'دانلود README',rd_edit:'ویرایش در GitHub',
  readme_copied:'README جدید کپی شد، {n} لینک حذف شد',clear_confirm:'لیست حذف‌شده‌ها پاک شود؟ این کار را بعد از آپدیت README انجام دهید، وگرنه لینک‌های README دوباره در لیست ظاهر می‌شوند.',
  d_missing:'دامنه ناموجود',d_failed:'DNS ناموفق',d_total:'کل کانفیگ‌ها',d_valid:'معتبر',d_invalid:'نامعتبر',d_resp:'پاسخ',
- all_protos:'همه پروتکل‌ها',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
+ all_protos:'همه پروتکل‌ها',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
  n_unknown:'فرمت ناشناخته',n_allbad:'همه کانفیگ‌ها نامعتبر',n_invalid:'{n} نامعتبر',n_html:'یک صفحه‌ی HTML برگرداند (نه سابسکریپشن)',
  i_addr_empty:'آدرس خالی',i_addr_local:'آدرس محلی',i_addr_private:'آدرس خصوصی',i_addr_bad:'آدرس نامعتبر',i_port_bad:'پورت نامعتبر',i_uuid_bad:'UUID نامعتبر',i_pass_empty:'رمز خالی',
  i_struct_partial:'ساختار ناقص',i_ss_method:'روش رمزنگاری نامعتبر',i_struct_bad:'ساختار نامعتبر',i_proto_unknown:'پروتکل نامشخص',i_vmess_net:'نوع شبکه نامعتبر',
@@ -1116,8 +1135,9 @@ const call=m=>new Promise(res=>{m.id=++mid;pend.set(m.id,res);wk.postMessage(m)}
 
 /* state */
 let items=[],byUrl=new Map(),vis=[],removed=new Set(ls.get('sc_removed',[])),extras=ls.get('sc_extra',[]);
-let T=null,loadState='loading',running=false,stopReq=false,filter='all',dnsOn=ls.get('sc_dns',false),listY=0,D=null;
+let T=null,loadState='loading',running=false,stopReq=false,filter=(['all','alive','problem','weak','opaque'].includes(ls.get('sc_filter',''))?ls.get('sc_filter'):'all'),dnsOn=ls.get('sc_dns',false),listY=0,D=null;
 $('dnsOn').checked=dnsOn;
+(()=>{const s=ls.get('sc_sort','');if(['cfg','ms','st'].includes(s))$('sort').value=s})();
 const REDUCE=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('hero-run').addEventListener('click',()=>{document.getElementById('list').scrollIntoView({behavior:REDUCE()?'auto':'smooth'});document.getElementById('run').click()});
 
@@ -1303,7 +1323,15 @@ function render(){
   const qv=$('q').value.trim();
   $('qcount').textContent=qv?tr('shown_of',{v:nf(vis.length),n:nf(n)}):'';
   $('msg').hidden=vis.length>0;
-  if(!vis.length)$('msg').innerHTML=IC.inbox+'<span>'+(n?tr('none_found'):loadState==='loading'?tr('loading'):loadState==='fail'?tr('readme_fail'):tr('no_links'))+'</span>';
+  if(!vis.length){
+    const qv0=$('q').value.trim();
+    const m=!n?(loadState==='loading'?tr('loading'):loadState==='fail'?tr('readme_fail'):tr('no_links'))
+      :qv0?tr('none_found_q',{q:qv0})
+      :filter!=='all'?tr('none_filter')
+      :tr('none_found');
+    const showReset=(n&&(qv0||filter!=='all'))?'<button type="button" class="btn sm" data-reset>'+tr('reset_view')+'</button>':'';
+    $('msg').innerHTML=IC.inbox+'<span>'+esc(m)+'</span>'+showReset;
+  }
   paint();
   if(D)detHeader();
 }
@@ -1319,7 +1347,7 @@ $('win').onclick=async e=>{
     {label:tr('remove_item'),icon:IC.trash,danger:1,fn:()=>{removeItems([it]);sched();toast(tr('removed_t'))}}
   ]);
 };
-$('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;render()}};
+$('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;ls.set('sc_filter',filter);render()}};
 $('chips').onkeydown=e=>{
   const k=e.key;if(k!=='ArrowRight'&&k!=='ArrowLeft'&&k!=='Home'&&k!=='End')return;
   const all=[...$('chips').querySelectorAll('[data-f]')],i=all.indexOf(document.activeElement);
@@ -1327,10 +1355,10 @@ $('chips').onkeydown=e=>{
   const rtl=getComputedStyle($('chips')).direction==='rtl';
   const step=k==='ArrowRight'?(rtl?-1:1):k==='ArrowLeft'?(rtl?1:-1):0;
   const n=k==='Home'?0:k==='End'?all.length-1:(i+step+all.length)%all.length;
-  all[n].focus();filter=all[n].dataset.f;render();
+  all[n].focus();filter=all[n].dataset.f;ls.set('sc_filter',filter);render();
 };
 $('run').onclick=runAll;
-$('q').oninput=()=>{syncHash();render()};$('sort').onchange=render;
+$('q').oninput=()=>{syncHash();render()};$('sort').onchange=()=>{ls.set('sc_sort',$('sort').value);render()};
 function syncHash(){
   const q=$('q').value.trim(),h=location.hash,base=h.startsWith('#v=')?h.split('&')[0]:'';
   const parts=[];if(base)parts.push(base.slice(1));if(q)parts.push('q='+encodeURIComponent(q));
@@ -1522,7 +1550,8 @@ async function detLoad(){
   $('dmsg').hidden=!none;
   if(none){
     const it=D.it;
-    $('dmsg').textContent=it.status==='opaque'?tr('d_opaque'):(it.status==='checking'||it.status==='pending')?tr('d_checking'):(!it.total?(noteText(it.note)||LBL(it.status)):tr('none_found'));
+    const extra=(D.q||D.proto||D.filter!=='all')?tr('d_none_hint'):'';
+    $('dmsg').textContent=(it.status==='opaque'?tr('d_opaque'):(it.status==='checking'||it.status==='pending')?tr('d_checking'):(!it.total?(noteText(it.note)||LBL(it.status)):tr('none_found')))+extra;
   }
 }
 // FIX: no outerHTML — update className + innerHTML in place so listeners stay alive
@@ -1575,6 +1604,7 @@ function route(){
   showList();
 }
 function getHashQ(){const m=location.hash.match(/(?:&|#)q=([^&]*)/);return{q:m?(()=>{try{return decodeURIComponent(m[1])}catch(e){return m[1]}})():null}}
+$('msg').onclick=e=>{if(e.target.closest('[data-reset]')){$('q').value='';filter='all';ls.set('sc_filter','all');syncHash();render()}};
 addEventListener('hashchange',route);
 const totop=$('totop');totop.innerHTML=IC.back;totop.classList.add('up');
 totop.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
