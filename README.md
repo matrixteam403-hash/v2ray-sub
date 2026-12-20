@@ -46,9 +46,11 @@ The checker in [`sub-checker/`](sub-checker/) is a static page, hosted on GitHub
 - **Privacy:** no upload, no account, and no tracking. The list and the removed links stay in your browser's local storage.
 - **Shareable view:** the search text is kept in the URL (`#q=`), and a link to one subscription opens as `#v=`.
 - **List tools:** add or remove links, restore removed ones, and rebuild the README with the removed links taken out.
+- **Remembers your view:** the filter and the sort order are kept per browser; the search text stays in the URL.
+- **Stays fast with big lists:** only the visible links are drawn, so a list of thousands of links scrolls smoothly.
 - **Languages:** Persian (RTL, default) and English (LTR), remembered per browser.
 
-**How to use it:** open [matrixteam.cv/v2ray-sub/sub-checker](https://matrixteam.cv/v2ray-sub/sub-checker/), press *Start check*, then use the chips to show only alive, weak or problematic links. Open any link to see its configs.
+**How to use it:** open [matrixteam.cv/v2ray-sub/sub-checker](https://matrixteam.cv/v2ray-sub/sub-checker/), press *Start check* (or *Start check* in the empty list), then use the chips to show only alive, weak or problematic links. Open any link to see its configs.
 
 **Run it locally:**
 

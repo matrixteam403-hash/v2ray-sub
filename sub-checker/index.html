@@ -436,8 +436,8 @@ dialog.cp textarea{height:6.5rem}
 .row:focus-within,.c:focus-within{border-color:var(--accent)}
 .chip:focus-visible,.btn:focus-visible,.header-link:focus-visible,.hero-action:focus-visible{outline-offset:2px}
 .stat b i svg{width:.95em;height:.95em}
-.hero-hint{margin:12px 0 0!important;font-size:11.5px!important;line-height:1.7!important;color:rgba(255,255,255,.62)!important;max-width:none!important}
-.hero-hint:before{content:"/";display:inline-grid;place-items:center;width:1.35em;height:1.35em;margin-inline-end:6px;border:1px solid rgba(255,255,255,.35);border-radius:5px;font:700 10px ui-monospace,monospace;vertical-align:-2px}
+.hero-hint{margin:12px 0 0!important;font-size:11.5px!important;line-height:1.7!important;color:rgba(255,255,255,.74)!important;max-width:none!important}
+.hero-hint .kbd{margin-inline-end:2px;border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.08);vertical-align:1px}
 .hero-feats li{align-items:flex-start}
 .hero-feats svg{margin-top:4px}
 @media(max-width:600px){
@@ -456,7 +456,8 @@ dialog.cp textarea{height:6.5rem}
 .qcount:empty{display:none}
 mark{background:color-mix(in srgb,var(--accent) 32%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 :root[data-theme=light] mark{background:#fde68a;color:#000}
-.dh .act .sticky-act{position:sticky;top:64px;z-index:3}
+.dh .act{position:sticky;top:64px;z-index:3}
+@media(max-width:640px){.dh .act{position:static}}
 .btn:disabled{opacity:.55;cursor:progress}
 .totop svg{width:18px;height:18px}
 .msg svg{width:26px;height:26px;display:block;margin:0 auto 8px;opacity:.6}
@@ -493,7 +494,7 @@ mark{background:color-mix(in srgb,var(--accent) 32%,transparent);color:inherit;b
 .btn.sm,.btn.sm.ic,.chip{min-height:34px}
 @media(max-width:600px){.btn.sm,.btn.sm.ic{min-height:38px;height:38px}.btn.sm.ic{width:38px}.chip{min-height:38px}}
 @media(min-width:1440px){.shell{width:min(1400px,calc(100% - 64px))}}
-@media(min-width:1920px){.shell{width:min(1520px,calc(100% - 96px))}.catalog .row,.catalog .c{height:52px}}
+@media(min-width:1920px){.shell{width:min(1520px,calc(100% - 96px))}}
 @media(max-width:360px){
   .row{gap:6px;padding:0 6px}
   .row [data-a=check]{display:none}
@@ -555,7 +556,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
     <div class="hero-tags" aria-label="Protocols" data-i18n-aria="protocols"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Clash</span></div>
     <ul class="hero-feats" id="heroFeats" aria-label="Features" data-i18n-aria="features_label"></ul>
     <div class="hero-actions"><a href="#list" class="hero-action primary" data-i18n="hero_browse">مرور فهرست</a><button type="button" class="hero-action secondary" id="hero-run" data-i18n="hero_check">شروع بررسی</button></div>
-    <p class="hero-hint" data-i18n="hero_hint">Press / to search, and open any link to see its configs.</p>
+    <p class="hero-hint"><span class="kbd" aria-hidden="true">/</span> <span data-i18n="hero_hint">Press / to search, and open any link to see its configs.</span></p>
   </div>
   <div class="hero-art" aria-hidden="true">
     <div class="art-orbit outer"></div>
@@ -1060,9 +1061,17 @@ const norm=s=>String(s??'').toLowerCase()
   .replace(/[۰-۹٠-٩]/g,d=>String(NORM_D.indexOf(d)%10))
   .replace(/\s+/g,' ').trim();
 const decUrl=u=>{try{return decodeURIComponent(u)}catch(e){return u}};
-const qMatch=(hay,q)=>{if(!q)return true;const h=norm(hay);return h.includes(q)||q.split(' ').every(t=>h.includes(t))};
-function hl(s,q){s=String(s??'');if(!q)return esc(s);const n=norm(s);let out='',i=0;
-  for(const tok of [...new Set(norm(q).split(' ').filter(Boolean))]){let j=0;while(tok&&(j=n.indexOf(tok,j))>=0){out+=esc(s.slice(i,j))+'<mark>'+esc(s.slice(j,j+tok.length))+'</mark>';i=j+tok.length;j=i}}
+const hasStar=q=>q.includes('*');
+const globHit=(h,t)=>{if(!t.includes('*'))return h.includes(t);const re=new RegExp(t.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'));return re.test(h)};
+const qMatch=(hay,q)=>{if(!q)return true;const h=norm(hay);return h.includes(q)||q.split(' ').every(t=>globHit(h,t))};
+function hl(s,q){s=String(s??'');if(!q)return esc(s);const n=norm(s),rs=[];
+  for(const tok of new Set(norm(q).split(' ').filter(Boolean)))
+    if(!tok.includes('*')){let j=0;while((j=n.indexOf(tok,j))>=0){rs.push([j,j+tok.length]);j+=tok.length}}
+    else{const re=new RegExp(tok.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'),'g');for(const mm of n.matchAll(re))if(mm[0])rs.push([mm.index,mm.index+mm[0].length])}
+  if(!rs.length)return esc(s);
+  rs.sort((a,b)=>a[0]-b[0]);const mg=[rs[0]];
+  for(const r of rs.slice(1)){const l=mg[mg.length-1];if(r[0]<=l[1])l[1]=Math.max(l[1],r[1]);else mg.push(r)}
+  let out='',i=0;for(const [a,b] of mg){out+=esc(s.slice(i,a))+'<mark>'+esc(s.slice(a,b))+'</mark>';i=b}
   return out+esc(s.slice(i));}
 
 const P=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
@@ -1330,7 +1339,8 @@ function render(){
       :filter!=='all'?tr('none_filter')
       :tr('none_found');
     const showReset=(n&&(qv0||filter!=='all'))?'<button type="button" class="btn sm" data-reset>'+tr('reset_view')+'</button>':'';
-    $('msg').innerHTML=IC.inbox+'<span>'+esc(m)+'</span>'+showReset;
+    const showRun=(n&&!running&&(!done))?'<button type="button" class="btn sm pri" data-run>'+tr('b_start')+'</button>':'';
+    $('msg').innerHTML=IC.inbox+'<span>'+esc(m)+'</span>'+showReset+showRun;
   }
   paint();
   if(D)detHeader();
@@ -1582,7 +1592,9 @@ async function showDetail(it){
   $('list').hidden=true;$('detail').hidden=false;
   if(!same)D={it,filter:'all',q:'',proto:'',tok:0};
   $('dq').value=D.q;
-  detHeader();scrollTo(0,0);
+  detHeader();
+  // the sticky header covers the top of the page, so scroll the detail under it (not the hero into view)
+  scrollTo({top:$('detail').getBoundingClientRect().top+scrollY-$('siteHeader').offsetHeight-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   if(it.status==='pending')await checkItem(it);
   else detSched();
   detHeader();detSched();
@@ -1599,12 +1611,13 @@ function route(){
   const m=location.hash.match(/^#v=(.+)$/);
   const q=getHashQ().q;
   if(q!=null&&$('q').value!==q)$('q').value=q;
-  if(m){const it=byUrl.get(decodeURIComponent(m[1].split('&')[0]));if(it){showDetail(it);return}}
-  if(m)toast(tr('link_gone'));
+  if(m){const it=byUrl.get(decUrl(m[1].split('&')[0]));if(it){showDetail(it);return}
+    if(loadState==='loading')return; // the list is still loading; route() runs again when it is ready
+    toast(tr('link_gone'))}
   showList();
 }
 function getHashQ(){const m=location.hash.match(/(?:&|#)q=([^&]*)/);return{q:m?(()=>{try{return decodeURIComponent(m[1])}catch(e){return m[1]}})():null}}
-$('msg').onclick=e=>{if(e.target.closest('[data-reset]')){$('q').value='';filter='all';ls.set('sc_filter','all');syncHash();render()}};
+$('msg').onclick=e=>{if(e.target.closest('[data-run]'))return $('run').click();if(e.target.closest('[data-reset]')){$('q').value='';filter='all';ls.set('sc_filter','all');syncHash();render()}};
 addEventListener('hashchange',route);
 const totop=$('totop');totop.innerHTML=IC.back;totop.classList.add('up');
 totop.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -1616,6 +1629,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('detail').hidden?$('q').focus():$('dq').focus()}
   else if(e.key==='Escape'&&t&&t.id==='q'&&t.value){t.value='';syncHash();render();t.blur()}
   else if(e.key==='Escape'&&t&&t.id==='dq'&&t.value){t.value='';D&&(D.q='');detSched()}
+  else if(e.key==='Escape'&&!$('detail').hidden&&!e.defaultPrevented){$('back').click()}
 });
 addEventListener('resize',()=>{if(!$('detail').hidden)detSched();else paintSched()});
 
@@ -1668,8 +1682,6 @@ async function runTest(){
   if(err){toast(tr('api_err'))}else if(!me.stop)toast(tr('t_done',{a:nf(it.alive),d:nf(it.dead)}));
 }
 $('dtest').onclick=runTest;
-/* keep the test/DNS controls in reach while scrolling a long config list */
-document.querySelectorAll('#detail .dh .act button,#detail .dh .act a').forEach(b=>b.classList.add('sticky-act'));
 
 /* init */
 const setMeta=(id,v)=>{const m=$(id);if(m){if(m.tagName==='META')m.content=v;else m.textContent=v}};
