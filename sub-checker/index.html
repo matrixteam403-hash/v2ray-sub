@@ -445,6 +445,15 @@ dialog.cp textarea{height:6.5rem}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{border-color:var(--accent);color:var(--accent)}
 .totop.up svg{transform:rotate(90deg)}
+.sw input,.sw{min-height:24px}
+.sw input{width:20px;height:20px}
+.toast{max-width:min(92vw,560px);width:max-content;text-align:center;white-space:normal}
+.qcount{font-size:12px;color:var(--muted);white-space:nowrap}
+.qcount:empty{display:none}
+mark{background:color-mix(in srgb,var(--accent) 32%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+:root[data-theme=light] mark{background:#fde68a;color:#000}
+.dh .act .sticky-act{position:sticky;top:64px;z-index:3}
+.btn:disabled{opacity:.55;cursor:progress}
 .totop svg{width:18px;height:18px}
 .msg svg{width:26px;height:26px;display:block;margin:0 auto 8px;opacity:.6}
 .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border:1px solid var(--line-strong);border-radius:5px;font:700 10px Arial,sans-serif;color:var(--muted)}
@@ -507,7 +516,7 @@ dialog.cp textarea{height:6.5rem}
   <div class="bar"><i id="prog"></i></div>
   <div class="tools">
     <button type="button" class="btn pri" id="run"></button>
-    <div class="search"><span id="sico"></span><input type="search" id="q" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"></div>
+    <div class="search"><span id="sico"></span><input type="search" id="q" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><output class="qcount" id="qcount" for="q"></output></div>
     <select id="sort" aria-label="Sort" data-i18n-aria="sort">
       <option value="" data-i18n="sort_default">Default</option><option value="cfg" data-i18n="sort_cfg">Most configs</option><option value="ms" data-i18n="sort_ms">Fastest</option><option value="st" data-i18n="sort_st">Problems first</option>
     </select>
@@ -519,8 +528,8 @@ dialog.cp textarea{height:6.5rem}
     <button type="button" class="btn" id="rem" data-i18n-title="b_removed" data-i18n-aria="b_removed"></button>
     <div class="chips" id="chips"></div>
   </div>
-  <div class="vl" id="vl"><div class="win" id="win"></div></div>
-  <div class="msg" id="msg" aria-live="polite">Loading…</div>
+  <div class="vl" id="vl" role="region" aria-label="Subscription links" data-i18n-aria="list_title"><div class="win" id="win"></div></div>
+  <div class="msg" id="msg" role="status" aria-live="polite">Loading…</div>
 </section>
 
 <section id="detail" hidden>
@@ -547,8 +556,8 @@ dialog.cp textarea{height:6.5rem}
     <span class="ti" id="tni"></span>
     <p data-i18n="test_note"></p>
   </div>
-  <div class="vl" id="dvl"><div class="win" id="dwin"></div></div>
-  <div class="msg" id="dmsg" hidden></div>
+  <div class="vl" id="dvl" role="region" aria-label="Configs" data-i18n-aria="configs"><div class="win" id="dwin"></div></div>
+  <div class="msg" id="dmsg" role="status" aria-live="polite" hidden></div>
 </section>
 </main>
 <footer class="site-footer shell">
@@ -861,7 +870,7 @@ function workerMain(){
     if(m.t==='list'){
       const it=store.get(m.url);if(!it)return{count:0,rows:[]};
       const a=filt(m);
-      return{count:a.length,rows:a.slice(m.offset,m.offset+m.limit).map(i=>{const c=it.configs[i];return{i,proto:c.proto,name:c.name,host:c.host,port:c.port,net:c.net,sec:c.sec,issues:c.issues,d:dns.get(c.host)||'',bad:!isValid(c),st:stOf(c),l:c.live||null}})};
+      return{count:a.length,rows:a.slice(m.offset,m.offset+m.limit).map(i=>{const c=it.configs[i];return{i,proto:c.proto,name:(c.name||'').slice(0,140),host:c.host,port:c.port,net:c.net,sec:c.sec,issues:c.issues,d:dns.get(c.host)||'',bad:!isValid(c),st:stOf(c),l:c.live||null}})};
     }
     if(m.t==='raws'){
       const it=store.get(m.url);if(!it)return{text:''};
@@ -906,7 +915,7 @@ const $=id=>document.getElementById(id);
 const REPO='https://github.com/matrixteam403-hash/v2ray-sub';
 let lang=(()=>{try{return localStorage.getItem('sc_lang')==='en'?'en':'fa'}catch(e){return'fa'}})();
 const I18N={
-en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_title_a:'Your subscription',hero_title_b:'toolkit.',hero_desc:'Explore, search and check public subscription links in one place. Every link is read in your browser: see which ones answer, how many configs they carry and what is inside each one.',list_title:'Subscription link directory',list_sub:'Search public links, check their health and inspect every config inside.',features_label:'What the checker does',feat_read:'Reads VLESS, VMess, Trojan, SS, Hysteria2 and Clash',feat_local:'Runs in your browser, nothing is uploaded',feat_filter:'Search, filter and sort every link',feat_detail:'Opens each link to inspect its configs',foot_note:'Free, open-source tools, configs and guides from Matrix Team.',foot_repo:'GitHub repository',foot_dir:'VPN directory',foot_team:'Team site',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',back_top:'Back to top',
+en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_title_a:'Your subscription',hero_title_b:'toolkit.',hero_desc:'Explore, search and check public subscription links in one place. Every link is read in your browser: see which ones answer, how many configs they carry and what is inside each one.',list_title:'Subscription link directory',list_sub:'Search public links, check their health and inspect every config inside.',features_label:'What the checker does',feat_read:'Reads VLESS, VMess, Trojan, SS, Hysteria2 and Clash',feat_local:'Runs in your browser, nothing is uploaded',feat_filter:'Search, filter and sort every link',feat_detail:'Opens each link to inspect its configs',foot_note:'Free, open-source tools, configs and guides from Matrix Team.',foot_repo:'GitHub repository',foot_dir:'VPN directory',foot_team:'Team site',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',back_top:'Back to top',status_label:'Status: {s}',shown_of:'{v} of {n}',link_gone:'That link is not in the list any more',
  search:'Search',sort:'Sort',sort_default:'Default',sort_cfg:'Most configs',sort_ms:'Fastest',sort_st:'Problems first',
  dns_title:'Check config domains via DNS',loading:'Loading…',back:'Back',open_link:'Open link',recheck:'Check again',check_domains:'Check domains',
  copy:'Copy',protocol:'Protocol',add_title:'Add links',extra_ph:'One link per line',add_ok:'Add',close:'Close',rem_title:'Removed links',
@@ -936,8 +945,8 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  why_timeout:'Timeout',why_refused:'Refused',why_dns:'No DNS',why_tls:'TLS failed',why_network:'Network error',why_other:'Failed',
  api_title:'Checker server',api_hint:'A real ping needs a TCP/TLS connection, which browsers cannot make. Run checker-server.js on your computer (node checker-server.js) and keep this address. The test then runs from your own network.',api_save:'Save',api_err:'Test failed',t_done:'{a} alive, {d} dead',
  test_note:'This checks whether the browser observes an HTTPS response from the host and port. It does not test TCP, UDP, proxy authentication, or traffic through the proxy. A failure may be caused by CORS, TLS, blocking, or browser restrictions. Test connections in a real client.'},
-fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_label:'انتخاب زبان',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_title_a:'دنیای سابسکریپشن،',hero_title_b:'یک‌جا.',hero_desc:'لینک‌های عمومی سابسکریپشن را در یک صفحه جست‌وجو و بررسی کنید. هر لینک در مرورگر خودتان خوانده می‌شود: کدام‌ها پاسخ می‌دهند، چند کانفیگ دارند و داخل هر کدام چیست.',list_title:'فهرست لینک‌های ساب',list_sub:'لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.',features_label:'این ابزار چه می‌کند',feat_read:'خواندن VLESS، VMess، Trojan، SS، Hysteria2 و Clash',feat_local:'اجرا در مرورگر شما؛ چیزی آپلود نمی‌شود',feat_filter:'جست‌وجو، فیلتر و مرتب‌سازی همه لینک‌ها',feat_detail:'باز کردن هر لینک برای دیدن کانفیگ‌ها',foot_note:'ابزارها، کانفیگ‌ها و راهنماهای رایگان و متن‌باز تیم ماتریکس.',foot_repo:'مخزن گیت‌هاب',foot_dir:'دایرکتوری VPN',foot_team:'سایت تیم',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',back_top:'بازگشت به بالا',
- search:'جستجو',sort:'مرتب‌سازی',sort_default:'پیش‌فرض',sort_cfg:'بیشترین کانفیگ',sort_ms:'سریع‌ترین',sort_st:'مشکل‌دار اول',
+fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_label:'انتخاب زبان',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_title_a:'دنیای سابسکریپشن،',hero_title_b:'یک‌جا.',hero_desc:'لینک‌های عمومی سابسکریپشن را در یک صفحه جست‌وجو و بررسی کنید. هر لینک در مرورگر خودتان خوانده می‌شود: کدام‌ها پاسخ می‌دهند، چند کانفیگ دارند و داخل هر کدام چیست.',list_title:'فهرست لینک‌های ساب',list_sub:'لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.',features_label:'این ابزار چه می‌کند',feat_read:'خواندن VLESS، VMess، Trojan، SS، Hysteria2 و Clash',feat_local:'اجرا در مرورگر شما؛ چیزی آپلود نمی‌شود',feat_filter:'جست‌وجو، فیلتر و مرتب‌سازی همه لینک‌ها',feat_detail:'باز کردن هر لینک برای دیدن کانفیگ‌ها',foot_note:'ابزارها، کانفیگ‌ها و راهنماهای رایگان و متن‌باز تیم ماتریکس.',foot_repo:'مخزن گیت‌هاب',foot_dir:'دایرکتوری VPN',foot_team:'سایت تیم',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',back_top:'بازگشت به بالا',status_label:'وضعیت: {s}',shown_of:'{v} از {n}',link_gone:'این لینک دیگر در فهرست نیست',
+ search:'جست‌وجو',sort:'مرتب‌سازی',sort_default:'پیش‌فرض',sort_cfg:'بیشترین کانفیگ',sort_ms:'سریع‌ترین',sort_st:'مشکل‌دار اول',
  dns_title:'بررسی دامنه‌ی کانفیگ‌ها با DNS',loading:'در حال بارگذاری…',back:'بازگشت',open_link:'باز کردن لینک',recheck:'بررسی دوباره',check_domains:'بررسی دامنه‌ها',
  copy:'کپی',protocol:'پروتکل',add_title:'افزودن لینک',extra_ph:'هر خط یک لینک',add_ok:'افزودن',close:'بستن',rem_title:'حذف‌شده‌ها',
  nudge:'اگه به دردت خورد، یه ستاره بزن',download:'دانلود',copied:'کپی شد',copy_prompt:'کپی کنید:',cancel:'انصراف',purge_title:'حذف لینک‌های خراب',purge_ok:'حذف کن',clear_title:'پاک کردن لیست حذف‌شده‌ها',clear_ok:'پاک کن',copy_title:'کپی دستی',select_all:'انتخاب و کپی',doc_title:'ماتریکس ساب – بررسی لینک‌های سابسکریپشن',worker_err:'خطا در پردازشگر',
@@ -985,6 +994,9 @@ const norm=s=>String(s??'').toLowerCase()
   .replace(/\s+/g,' ').trim();
 const decUrl=u=>{try{return decodeURIComponent(u)}catch(e){return u}};
 const qMatch=(hay,q)=>{if(!q)return true;const h=norm(hay);return h.includes(q)||q.split(' ').every(t=>h.includes(t))};
+function hl(s,q){s=String(s??'');if(!q)return esc(s);const n=norm(s);let out='',i=0;
+  for(const tok of [...new Set(norm(q).split(' ').filter(Boolean))]){let j=0;while(tok&&(j=n.indexOf(tok,j))>=0){out+=esc(s.slice(i,j))+'<mark>'+esc(s.slice(j,j+tok.length))+'</mark>';i=j+tok.length;j=i}}
+  return out+esc(s.slice(i));}
 
 const P=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
 const IC={
@@ -1092,8 +1104,17 @@ async function pool(list,n,fn,stop=()=>false){
 }
 
 /* generic popup menu */
-let menuItems=[],menuBtn=null;
+let menuItems=[],menuBtn=null,menuKey=null;
+function menuBtnNow(){
+  if(!menuKey)return menuBtn;
+  const [u,a]=menuKey.split('|');
+  const nb=$('win').querySelector(`.row[data-u="${CSS.escape(u)}"] [data-a="${CSS.escape(a)}"]`);
+  if(nb)menuBtn=nb;
+  return menuBtn;
+}
 function openMenu(btn,its){
+  menuKey=btn.closest('.row')&&btn.dataset.a?btn.closest('.row').dataset.u+'|'+btn.dataset.a:null;
+  btn.setAttribute('aria-haspopup','menu');
   menuItems=its;menuBtn=btn;const m=$('menu');
   m.innerHTML=its.map((x,i)=>x.href
     ?`<a class="mi" data-mi="${i}" href="${esc(x.href)}" target="_blank" rel="noopener"><span class="ml">${x.icon||''}${x.label}</span></a>`
@@ -1101,12 +1122,13 @@ function openMenu(btn,its){
     ?`<div class="mirow"><button type="button" class="mi" data-mi="${i}"><span class="ml">${x.icon||''}${x.label}</span><em>${x.count!=null?nf(x.count):''}</em></button><button type="button" class="btn sm ic" data-dl="${i}" title="${tr('download')}" aria-label="${tr('download')}">${IC.dl}</button></div>`
     :`<button type="button" class="mi ${x.danger?'dg':''}" data-mi="${i}"><span class="ml">${x.icon||''}${x.label}</span></button>`).join('');
   m.hidden=false;
+  btn.setAttribute('aria-expanded','true');
   const r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
   m.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-h-8))+'px';
   m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
   const f=m.querySelector('button,a');if(f)f.focus();
 }
-const closeMenu=(refocus=false)=>{const m=$('menu');if(m.hidden)return;m.hidden=true;if(refocus&&menuBtn&&document.contains(menuBtn))menuBtn.focus()};
+const closeMenu=(refocus=false)=>{const m=$('menu');if(m.hidden)return;m.hidden=true;const b=menuBtnNow();if(b)b.setAttribute('aria-expanded','false');if(refocus&&b&&document.contains(b))b.focus();menuKey=null};
 $('menu').onclick=async e=>{
   const dl=e.target.closest('[data-dl]'),row=e.target.closest('[data-mi]');
   if(dl){const x=menuItems[+dl.dataset.dl];closeMenu(true);download(await x.get(),x.file||'list.txt');return}
@@ -1171,7 +1193,8 @@ function computeVis(){
   let v=items.filter(i=>{
     if(filter==='problem'&&!PROBLEM.has(i.status))return false;
     if(filter!=='all'&&filter!=='problem'&&i.status!==filter)return false;
-    return qMatch(i.url+' '+decUrl(i.url),q);
+    const words=i.status==='alive'||i.status==='weak'||i.status==='opaque'?'alive good healthy':PROBLEM.has(i.status)?'problem dead bad broken':i.status==='pending'?'pending untested':'';
+    return qMatch(i.url+' '+decUrl(i.url)+' '+Object.keys(i.protos||{}).join(' ')+' '+LBL(i.status)+' '+words,q);
   });
   if(s==='cfg')v.sort((a,b)=>b.valid-a.valid);
   else if(s==='ms')v.sort((a,b)=>(a.ms??1e9)-(b.ms??1e9));
@@ -1180,12 +1203,13 @@ function computeVis(){
 }
 function rowHtml(i){
   let host=i.url,path='';try{const u=new URL(i.fetchUrl);host=u.host;path=u.pathname+u.search}catch(e){}
+  const q=norm($('q').value);
   const pr=Object.entries(i.protos||{}).slice(0,3).map(([k,x])=>`<span class="pr">${esc(k)} ${nf(x)}</span>`).join('');
   const m=i.total?`<span class="v" title="${tr('valid')}">${IC.tick}${nf(i.valid)}</span><span class="t" title="${tr('total_cfg')}">${IC.list}${nf(i.total)}</span>`:'';
   const ms=i.ms!=null?`<span class="ms">${nf(i.ms)}ms</span>`:'';
   const nt=!i.total&&i.note?`<span class="nt">${esc(noteText(i.note))}</span>`:'';
   return`<article class="row" data-u="${esc(i.url)}">${stPill(i.status)}
-    <a class="u" href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.url)}${i.note?'\n'+esc(noteText(i.note)):''}"><b>${esc(host)}</b><small>${esc(path)}</small></a>
+    <a class="u" href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.url)}${i.note?'\n'+esc(noteText(i.note)):''}"><b>${hl(host,q)}</b><small>${hl(path,q)}</small></a>
     <div class="m">${m}${nt}${ms}</div><div class="prs">${pr}</div>
     <div class="act">
       <a class="btn sm ic" data-view href="#v=${encodeURIComponent(i.url)}" title="${tr('configs')}">${IC.list}</a>
@@ -1202,6 +1226,7 @@ function paint(){
   const cnt=Math.ceil(innerHeight/RH)+10;
   $('win').style.transform=`translateY(${start*RH}px)`;
   $('win').innerHTML=vis.slice(start,start+cnt).map(rowHtml).join('');
+  if(!$('menu').hidden&&menuKey){const b=menuBtnNow();if(b)b.setAttribute('aria-expanded','true')}
 }
 function render(){
   const n=items.length;const S={};let tc=0,vc=0;
@@ -1224,6 +1249,8 @@ function render(){
   if(af){const nb=$('chips').querySelector(`[data-f="${af}"]`);if(nb)nb.focus()}
   computeVis();
   $('vl').style.height=vis.length*RH+'px';
+  const qv=$('q').value.trim();
+  $('qcount').textContent=qv?tr('shown_of',{v:nf(vis.length),n:nf(n)}):'';
   $('msg').hidden=vis.length>0;
   if(!vis.length)$('msg').innerHTML=IC.inbox+'<span>'+(n?tr('none_found'):loadState==='loading'?tr('loading'):loadState==='fail'?tr('readme_fail'):tr('no_links'))+'</span>';
   paint();
@@ -1235,15 +1262,30 @@ $('win').onclick=async e=>{
   if(e.target.closest('[data-view]')){listY=scrollY;return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const it=byUrl.get(b.closest('.row').dataset.u);if(!it)return;
-  if(b.dataset.a==='check')checkItem(it);
+  if(b.dataset.a==='check'){b.disabled=true;checkItem(it).finally(()=>{b.disabled=false})}
   else if(b.dataset.a==='more')openMenu(b,[
     {label:tr('copy_link'),icon:IC.copy,fn:()=>copyText(it.url)},
     {label:tr('remove_item'),icon:IC.trash,danger:1,fn:()=>{removeItems([it]);sched();toast(tr('removed_t'))}}
   ]);
 };
 $('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;render()}};
+$('chips').onkeydown=e=>{
+  const k=e.key;if(k!=='ArrowRight'&&k!=='ArrowLeft'&&k!=='Home'&&k!=='End')return;
+  const all=[...$('chips').querySelectorAll('[data-f]')],i=all.indexOf(document.activeElement);
+  if(i<0)return;e.preventDefault();
+  const rtl=getComputedStyle($('chips')).direction==='rtl';
+  const step=k==='ArrowRight'?(rtl?-1:1):k==='ArrowLeft'?(rtl?1:-1):0;
+  const n=k==='Home'?0:k==='End'?all.length-1:(i+step+all.length)%all.length;
+  all[n].focus();filter=all[n].dataset.f;render();
+};
 $('run').onclick=runAll;
-$('q').oninput=render;$('sort').onchange=render;
+$('q').oninput=()=>{syncHash();render()};$('sort').onchange=render;
+function syncHash(){
+  const q=$('q').value.trim(),h=location.hash,base=h.startsWith('#v=')?h.split('&')[0]:'';
+  const parts=[];if(base)parts.push(base.slice(1));if(q)parts.push('q='+encodeURIComponent(q));
+  const next=parts.length?'#'+parts.join('&'):'';
+  if(next!==h)history.replaceState(null,'',next||location.pathname+location.search);
+}
 $('dnsOn').onchange=e=>{dnsOn=e.target.checked;ls.set('sc_dns',dnsOn)};
 $('copy').onclick=e=>{
   const mk=(label,icon,f,file)=>({label,icon,count:items.filter(f).length,file,get:()=>items.filter(f).map(i=>i.url).join('\n')});
@@ -1263,7 +1305,8 @@ $('purge').onclick=async()=>{
 $('add').onclick=()=>$('dAdd').showModal();
 $('addOk').onclick=()=>{
   const l=$('extra').value.split('\n').map(s=>s.trim().split('#')[0]).filter(Boolean);
-  l.forEach(u=>removed.delete(u));ls.set('sc_removed',[...removed]);
+      l.forEach(u=>removed.delete(u));ls.set('sc_removed',[...removed]);
+    try{extras=extras.filter(u=>!removed.has(u)||l.includes(u));ls.set('sc_extra',extras)}catch(e){}
   const before=items.length;addLinks(l);
   extras=[...new Set([...extras,...items.slice(before).map(i=>i.url)])];ls.set('sc_extra',extras);
   $('extra').value='';$('dAdd').close();render();
@@ -1440,6 +1483,7 @@ function detHeader(){
   st.className='st '+it.status;
   st.title=LBL(it.status);
   st.innerHTML=IC[STI[it.status]]+'<span class="lb">'+LBL(it.status)+'</span>';
+  st.setAttribute('aria-label',tr('status_label',{s:LBL(it.status)}));
   $('dopen').href=it.url;
   $('dstats').innerHTML=[['',nf(it.total),tr('d_total')],['ok',nf(it.alive||0),tr('d_alive')],['bad',nf(it.dead||0),tr('d_dead')],['mute',nf(it.none||0),tr('d_none')]]
     .map(([k,v,l])=>`<div class="stat ${k}"><b>${v||'&nbsp;'}</b><span>${l}</span></div>`).join('');
@@ -1473,9 +1517,13 @@ function showList(){
 }
 function route(){
   const m=location.hash.match(/^#v=(.+)$/);
-  if(m){const it=byUrl.get(decodeURIComponent(m[1]));if(it){showDetail(it);return}}
+  const q=getHashQ().q;
+  if(q!=null&&$('q').value!==q)$('q').value=q;
+  if(m){const it=byUrl.get(decodeURIComponent(m[1].split('&')[0]));if(it){showDetail(it);return}}
+  if(m)toast(tr('link_gone'));
   showList();
 }
+function getHashQ(){const m=location.hash.match(/(?:&|#)q=([^&]*)/);return{q:m?(()=>{try{return decodeURIComponent(m[1])}catch(e){return m[1]}})():null}}
 addEventListener('hashchange',route);
 const totop=$('totop');totop.innerHTML=IC.back;totop.classList.add('up');
 totop.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -1492,7 +1540,7 @@ addEventListener('resize',()=>{if(!$('detail').hidden)detSched();else paintSched
 $('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){D.filter=b.dataset.df;detHeader();scrollTo(0,0);detSched()}};
 $('dq').oninput=e=>{D.q=e.target.value.trim();scrollTo(0,0);detSched()};
 $('dp').onchange=e=>{D.proto=e.target.value;scrollTo(0,0);detSched()};
-$('dre').onclick=()=>checkItem(D.it);
+$('dre').onclick=e=>{const b=e.currentTarget;b.disabled=true;checkItem(D.it).finally(()=>{b.disabled=false})};
 async function runDns(idxs){
   const it=D.it;if(!it.total)return;
   const iv=setInterval(detSched,700);
@@ -1538,6 +1586,8 @@ async function runTest(){
   if(err){toast(tr('api_err'))}else if(!me.stop)toast(tr('t_done',{a:nf(it.alive),d:nf(it.dead)}));
 }
 $('dtest').onclick=runTest;
+/* keep the test/DNS controls in reach while scrolling a long config list */
+document.querySelectorAll('#detail .dh .act button,#detail .dh .act a').forEach(b=>b.classList.add('sticky-act'));
 
 /* init */
 function applyLang(){
