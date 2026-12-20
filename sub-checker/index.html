@@ -404,6 +404,7 @@ dialog.cp textarea{height:6.5rem}
   .btn.sm{min-height:32px;height:32px}
   .btn.sm.ic{width:32px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stats .stat:last-child{grid-column:1/-1} /* no empty cell beside the odd 5th card */
   .stat{padding:11px 12px;border-radius:14px}
   .row{gap:8px;padding:0 8px}
   .c{gap:6px;padding:0 8px}
@@ -513,6 +514,8 @@ mark{background:color-mix(in srgb,var(--accent) 32%,transparent);color:inherit;b
 .stat b{transition:color var(--dur-base)}
 .row{animation:fadeUp .24s var(--ease-out) both}
 .row:hover{transform:translateY(-1px)}
+.win .c{animation:popIn .22s var(--ease-out) both}
+.chip,.chip em{transition:background-color var(--dur-base),color var(--dur-base),border-color var(--dur-base)}
 @media(hover:none){.row:hover{transform:none}}
 .btn,.chip,select,.sw{min-height:40px}
 .btn.sm,.btn.sm.ic,.chip{min-height:34px}
@@ -1056,7 +1059,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  rem_copy:'Copy links',rem_all:'Restore all',rem_clear:'Clear list',rd_copy:'Copy new README',rd_dl:'Download README',rd_edit:'Edit on GitHub',
  readme_copied:'New README copied, {n} links removed',clear_confirm:'Clear the removed list? Do this after updating the README, otherwise README links will show up again.',
  d_missing:'Domain not found',d_failed:'DNS failed',d_total:'Total configs',d_valid:'Valid',d_invalid:'Invalid',d_resp:'Response',
- all_protos:'All protocols',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status',share:'Share',share_copied:'Link copied',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
+ all_protos:'All protocols',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status',share:'Share',share_copied:'Link to this view copied',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
  n_unknown:'Unknown format',n_allbad:'All configs are invalid',n_invalid:'{n} invalid',n_html:'Returned an HTML page (not a subscription)',
  i_addr_empty:'Empty address',i_addr_local:'Local address',i_addr_private:'Private address',i_addr_bad:'Invalid address',i_port_bad:'Invalid port',i_uuid_bad:'Invalid UUID',i_pass_empty:'Empty password',
  i_struct_partial:'Incomplete structure',i_ss_method:'Invalid cipher method',i_struct_bad:'Invalid structure',i_proto_unknown:'Unknown protocol',i_vmess_net:'Invalid network type',
@@ -1086,7 +1089,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  rem_copy:'کپی لینک‌ها',rem_all:'بازگردانی همه',rem_clear:'پاک‌کردن لیست',rd_copy:'کپی README جدید',rd_dl:'دانلود README',rd_edit:'ویرایش در GitHub',
  readme_copied:'README جدید کپی شد، {n} لینک حذف شد',clear_confirm:'لیست حذف‌شده‌ها پاک شود؟ این کار را بعد از آپدیت README انجام دهید، وگرنه لینک‌های README دوباره در لیست ظاهر می‌شوند.',
  d_missing:'دامنه ناموجود',d_failed:'DNS ناموفق',d_total:'کل کانفیگ‌ها',d_valid:'معتبر',d_invalid:'نامعتبر',d_resp:'پاسخ',
- all_protos:'همه پروتکل‌ها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت',share:'اشتراک‌گذاری',share_copied:'لینک کپی شد',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
+ all_protos:'همه پروتکل‌ها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت',share:'اشتراک‌گذاری',share_copied:'لینک این نما کپی شد',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
  n_unknown:'فرمت ناشناخته',n_allbad:'همه کانفیگ‌ها نامعتبر',n_invalid:'{n} نامعتبر',n_html:'یک صفحه‌ی HTML برگرداند (نه سابسکریپشن)',
  i_addr_empty:'آدرس خالی',i_addr_local:'آدرس محلی',i_addr_private:'آدرس خصوصی',i_addr_bad:'آدرس نامعتبر',i_port_bad:'پورت نامعتبر',i_uuid_bad:'UUID نامعتبر',i_pass_empty:'رمز خالی',
  i_struct_partial:'ساختار ناقص',i_ss_method:'روش رمزنگاری نامعتبر',i_struct_bad:'ساختار نامعتبر',i_proto_unknown:'پروتکل نامشخص',i_vmess_net:'نوع شبکه نامعتبر',
@@ -1686,7 +1689,7 @@ async function showDetail(it){
   $('list').hidden=true;$('detail').hidden=false;
   if(!same)groupIn();
   if(!same)D={it,filter:'all',q:'',proto:'',sort:'',tok:0};
-  $('dq').value=D.q;$('dsort').value=D.sort;
+  $('dq').value=D.q;$('dsort').value=D.sort;$('dp').value=D.proto;
   $('dshare').hidden=![...byUrl.values()].some(x=>x===it);
   detHeader();
   // the sticky header covers the top of the page, so scroll the detail under it (not the hero into view)
@@ -1709,12 +1712,18 @@ function route(){
   if(q!=null&&$('q').value!==q)$('q').value=q;
   if(m){const raw=m[1].split('&')[0];
     let it=byUrl.get(decUrl(raw));if(!it)it=items.find(x=>x.url===raw||decUrl(x.url)===decUrl(raw));
-    if(it){showDetail(it);return}
+    if(it){const g=getHashQ();
+      // the shared view carries its search and filters; set them before the detail opens so it reads them
+      const shared=g.q||g.p||g.f||g.s;
+      if(D&&D.it!==it&&shared)D={it,filter:g.f||'all',q:g.q||'',proto:g.p||'',sort:g.s||'',tok:0};
+      showDetail(it);
+      if(shared&&D&&D.it===it&&(D.q!==(g.q||'')||D.proto!==(g.p||'')||D.filter!==(g.f||'all')||D.sort!==(g.s||''))){D.q=g.q||'';D.proto=g.p||'';D.filter=g.f||'all';D.sort=g.s||'';$('dq').value=D.q;$('dsort').value=D.sort;detHeader();detSched()}
+      return}
     if(loadState==='loading')return; // the list is still loading; route() runs again when it is ready
     if(navigator.onLine){openGone(raw);return}else toast(tr('offline_msg'));}
   showList();
 }
-function getHashQ(){const m=location.hash.match(/(?:&|#)q=([^&]*)/);return{q:m?(()=>{try{return decodeURIComponent(m[1])}catch(e){return m[1]}})():null}}
+function getHashQ(){const g=k=>{const m=location.hash.match(new RegExp('(?:&|#)'+k+'=([^&]*)'));if(!m)return null;try{return decodeURIComponent(m[1])}catch(e){return m[1]}};return{q:g('q'),p:g('p'),f:g('f'),s:g('s')}}
 $('msg').onclick=e=>{if(e.target.closest('[data-run]'))return $('run').click();if(e.target.closest('[data-reset]')){$('q').value='';filter='all';ls.set('sc_filter','all');syncHash();render()}};
 addEventListener('hashchange',route);
 // network changes: re-render so the message is right, and retry the README once when it comes back
@@ -1780,7 +1789,12 @@ $('dcopy').onclick=e=>{
 $('dsort').onchange=e=>{D.sort=e.target.value;scrollTo(0,0);detSched();syncHash()};
 $('dshare').onclick=()=>{
   const it=D.it,q=D.q;
-  let h='#v='+encodeURIComponent(it.url);if(q)h+='&q='+encodeURIComponent(q);
+  // keep the protocol, status filter and sort in the shared link too, so the other tab sees the same view
+  const parts=[];if(q)parts.push('q='+encodeURIComponent(q));
+  if(D.proto)parts.push('p='+encodeURIComponent(D.proto));
+  if(D.filter&&D.filter!=='all')parts.push('f='+encodeURIComponent(D.filter));
+  if(D.sort)parts.push('s='+encodeURIComponent(D.sort));
+  const h='#v='+encodeURIComponent(it.url)+(parts.length?'&'+parts.join('&'):'');
   const u=location.origin+location.pathname+h;
   history.replaceState(null,'',h);
   copyText(u,tr('share_copied'));
@@ -1852,19 +1866,16 @@ $('contrib').onclick=e=>{
 };
 
 addLinks(extras);applyLang();route();
-// a hanging request (cut network, dead server) must not leave "Loading…" forever
-function fetchMd(u,ms=10000){
-  const ctl=typeof AbortController==='function'?new AbortController():null;
-  const t=ctl?setTimeout(()=>ctl.abort(),ms):null;
-  return fetch(u,{cache:'no-store',signal:ctl?ctl.signal:undefined})
-    .then(r=>r.ok?r.text():Promise.reject())
-    .finally(()=>{if(t)clearTimeout(t)});
-}
-let readmeTries=0;
+// a hanging request (cut network, dead server) must not leave "Loading…" forever;
+// both tries share one deadline, so the wait is 10 s in total, not 10 s each
 function loadReadme(){
-  readmeTries++;loadState='loading';render();
-  fetchMd('../README.md').catch(()=>fetchMd(README)).then(md=>{readmeText=md;loadState='ready';addLinks(parseReadme(md));render();route()})
-    .catch(()=>{loadState='fail';render()});
+  const ctl=typeof AbortController==='function'?new AbortController():null;
+  const t=ctl?setTimeout(()=>ctl.abort(),10000):null;
+  const get=u=>fetch(u,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(r=>r.ok?r.text():Promise.reject());
+  loadState='loading';render();
+  get('../README.md').catch(()=>get(README)).then(md=>{readmeText=md;loadState='ready';addLinks(parseReadme(md));render();route()})
+    .catch(()=>{loadState='fail';render()})
+    .finally(()=>{if(t)clearTimeout(t)});
 }
 loadReadme();
 </script>

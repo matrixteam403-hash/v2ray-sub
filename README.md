@@ -41,7 +41,7 @@ The checker in [`sub-checker/`](sub-checker/) is a static page, hosted on GitHub
 - **Reads many formats:** raw links, base64 lists, Clash / Mihomo YAML, sing-box and JSON, and HTML error pages (marked as invalid).
 - **Flags bad configs:** empty address, private or local address, bad port, bad UUID, unknown cipher, incomplete structure.
 - **Per-link detail:** protocol mix, config count, valid count, and a filterable config list with copy buttons. You can also sort the list (name, protocol, server or status), search it (matches are highlighted in each config name), and filter it by protocol or by state (a chip that is on can be pressed again to clear it). A copy button shows a tick when the config is copied.
-- **Share a view:** the Share button copies a link that reopens the same link detail (and search) in another tab or for another person.
+- **Share a view:** the Share button copies a link that reopens the same link detail in another tab or for another person, with the search text, protocol filter, status filter and sort order you had set.
 - **Optional DNS check:** resolves config domains with DNS over HTTPS to find dead domains.
 - **Browser HTTPS probe:** shows which hosts answer (this is not a proxy test; see the note in the page).
 - **Privacy:** no upload, no account, and no tracking. The list and the removed links stay in your browser's local storage.
@@ -49,7 +49,8 @@ The checker in [`sub-checker/`](sub-checker/) is a static page, hosted on GitHub
 - **List tools:** add or remove links, restore removed ones, and rebuild the README with the removed links taken out.
 - **Remembers your view:** the filter and the sort order are kept per browser; the search text stays in the URL.
 - **Stays fast with big lists:** only the visible links are drawn, so a list of thousands of links scrolls smoothly.
-- **Honest network messages:** when the README cannot be loaded (offline, or a server that does not answer), the page says so in plain words and keeps working with the links it already has; it retries by itself when the network comes back. A hanging request gives up after 10 seconds instead of leaving "Loading…" forever.
+- **Honest network messages:** when the README cannot be loaded (offline, or a server that does not answer), the page says so in plain words and keeps working with the links it already has; it retries by itself when the network comes back. A hanging request gives up after 10 seconds in total (both tries share one deadline) instead of leaving "Loading…" forever.
+- **Tidy layout:** on small screens the five summary cards fill their grid with no empty cell, and the chips and config rows fade in with a short, soft animation (turned off when the system asks for less motion).
 - **Smooth view changes:** the list and the detail view fade and slide in, theme colours fade when you switch theme, and detail rows arrive as one soft group; all of this is turned off when the system asks for less motion.
 - **Clear first steps:** the hero shows a short 3-step guide, and an empty list says what to do next (add a link, or start a check).
 - **Languages:** Persian (RTL, default) and English (LTR), remembered per browser.
