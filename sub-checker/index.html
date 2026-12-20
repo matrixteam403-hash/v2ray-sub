@@ -326,6 +326,8 @@ textarea{width:100%;height:9rem;padding:10px 12px;direction:ltr;font-family:ui-m
 .toast.on{opacity:1;transform:none}
 
 /* Info/warning box under Test configs */
+.share-note{display:block;flex:1 1 220px;min-width:0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.share-note[hidden]{display:none}
 .test-note{display:flex;gap:10px;align-items:flex-start;margin:2px 0 14px;padding:12px 14px;background:color-mix(in srgb,var(--warn) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--warn) 30%,var(--line));border-radius:14px;font-size:12px;line-height:1.85;color:var(--muted)}
 .test-note .ti{--c:var(--warn);color:var(--c);flex:none;margin-top:3px}
 .test-note p{margin:0}
@@ -700,6 +702,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
       <option value="status" data-i18n="sort_status">Status</option>
     </select>
     <button type="button" class="btn" id="dshare"><span id="dshico"></span><span data-i18n="share">Share</span></button>
+    <small class="share-note" id="dshnote" data-i18n="share_note">The link shows the subscription address.</small>
   </div>
   <div class="test-note" id="testNote">
     <span class="ti" id="tni"></span>
@@ -770,7 +773,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
 <script>
 /* ================= Worker: fetch + parse + DNS (off main thread) ================= */
 function workerMain(){
-  const TIMEOUT=15000;
+  const TIMEOUT=10000; // 10 s, the same deadline as the README load and the error message
   const store=new Map(),dns=new Map();let cache=new Map();
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -983,9 +986,12 @@ function workerMain(){
     store.set(m.url,it);cache=new Map();
     if(m.skipHttp&&m.url.startsWith('http://')){it.status='skip';it.note='HTTP';return summary(it)}
     const t0=performance.now();let last='';
+    // TIMEOUT is one deadline for the whole check, not per try: a second try gets only the time left
+    const left=()=>Math.max(0,TIMEOUT-(performance.now()-t0));
     for(let a=0;a<2;a++){
+      if(!left()){last='timeout';break}
       try{
-        const r=await fetch(m.fetchUrl,{cache:'no-store',signal:AbortSignal.timeout(TIMEOUT)});
+        const r=await fetch(m.fetchUrl,{cache:'no-store',signal:AbortSignal.timeout(left())});
         it.ms=Math.round(performance.now()-t0);
         if(r.status>=500||r.status===429){last='HTTP '+r.status;await sleep(700);continue}
         if(!r.ok){it.status='dead';it.note='HTTP '+r.status;return summary(it)}
@@ -998,7 +1004,7 @@ function workerMain(){
       }catch(e){
         last=e.name==='TimeoutError'?'timeout':'network';
         if(last==='network'){
-          try{await fetch(m.fetchUrl,{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(TIMEOUT)});
+          try{await fetch(m.fetchUrl,{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(left())});
             it.status='opaque';it.note='CORS';it.ms=Math.round(performance.now()-t0);return summary(it)}catch(e2){}
         }
       }
@@ -1101,7 +1107,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  rem_copy:'Copy links',rem_all:'Restore all',rem_clear:'Clear list',rd_copy:'Copy new README',rd_dl:'Download README',rd_edit:'Edit on GitHub',
  readme_copied:'New README copied, {n} links removed',clear_confirm:'Clear the removed list? Do this after updating the README, otherwise README links will show up again.',
  d_missing:'Domain not found',d_failed:'DNS failed',d_total:'Total configs',d_valid:'Valid',d_invalid:'Invalid',d_resp:'Response',
- all_protos:'All protocols',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status',share:'Share',share_copied:'Link to this view copied',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
+ all_protos:'All protocols',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status', share:'Share',share_copied:'Link to this view copied',share_note:'The link shows the subscription address.',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
  n_unknown:'Unknown format',n_allbad:'All configs are invalid',n_invalid:'{n} invalid',n_html:'Returned an HTML page (not a subscription)',
  n_timeout:'No answer in time (10 s); the server may be slow, blocked or offline',n_network:'The browser could not connect; the site may be down, blocked or offline',n_cors:'The site answered, but the browser blocked the content (CORS)',n_http:'Server refused the request (HTTP {code})',
  i_addr_empty:'Empty address',i_addr_local:'Local address',i_addr_private:'Private address',i_addr_bad:'Invalid address',i_port_bad:'Invalid port',i_uuid_bad:'Invalid UUID',i_pass_empty:'Empty password',
@@ -1132,7 +1138,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  rem_copy:'کپی لینک‌ها',rem_all:'بازگردانی همه',rem_clear:'پاک‌کردن لیست',rd_copy:'کپی README جدید',rd_dl:'دانلود README',rd_edit:'ویرایش در GitHub',
  readme_copied:'README جدید کپی شد، {n} لینک حذف شد',clear_confirm:'لیست حذف‌شده‌ها پاک شود؟ این کار را بعد از آپدیت README انجام دهید، وگرنه لینک‌های README دوباره در لیست ظاهر می‌شوند.',
  d_missing:'دامنه ناموجود',d_failed:'DNS ناموفق',d_total:'کل کانفیگ‌ها',d_valid:'معتبر',d_invalid:'نامعتبر',d_resp:'پاسخ',
- all_protos:'همه پروتکل‌ها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت',share:'اشتراک‌گذاری',share_copied:'لینک این نما کپی شد',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
+ all_protos:'همه پروتکل‌ها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت', share:'اشتراک‌گذاری',share_copied:'لینک این نما کپی شد',share_note:'لینک، آدرس سابسکریپشن را نشان می‌دهد.',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
  n_unknown:'فرمت ناشناخته',n_allbad:'همه کانفیگ‌ها نامعتبر',n_invalid:'{n} نامعتبر',n_html:'یک صفحه‌ی HTML برگرداند (نه سابسکریپشن)',
  n_timeout:'در مهلت ۱۰ ثانیه پاسخی نداد؛ شاید سرور کند، مسدود یا خاموش است',n_network:'مرورگر نتوانست وصل شود؛ شاید سایت خاموش، مسدود یا بدون اینترنت است',n_cors:'سایت پاسخ داد، اما مرورگر محتوا را مسدود کرد (CORS)',n_http:'سرور درخواست را رد کرد (HTTP {code})',
  i_addr_empty:'آدرس خالی',i_addr_local:'آدرس محلی',i_addr_private:'آدرس خصوصی',i_addr_bad:'آدرس نامعتبر',i_port_bad:'پورت نامعتبر',i_uuid_bad:'UUID نامعتبر',i_pass_empty:'رمز خالی',
@@ -1678,17 +1684,25 @@ function cRow(r){
 let draf=0;const detSched=()=>{cancelAnimationFrame(draf);draf=requestAnimationFrame(detLoad)};
 // one short group fade per view change, not per row paint
 function groupIn(){const w=$('dwin');if(!w||REDUCE())return;w.classList.remove('grp-in');void w.offsetWidth;w.classList.add('grp-in');clearTimeout(groupIn.t);groupIn.t=setTimeout(()=>w.classList.remove('grp-in'),340)}
+let detStart=-1,detSig='';
 async function detLoad(){
   if(!D||$('detail').hidden)return;
   const box=$('dvl');
   const top=box.getBoundingClientRect().top+scrollY;
   const first=Math.max(0,Math.floor((scrollY-top)/DRH)-6);
+  // a scroll only redraws the window: no entrance animation there, same as the link list
+  const scrolling=detStart>=0&&Math.abs(first-detStart)<=8;detStart=first;
+  $('dwin').classList.toggle('scrolling',scrolling);
   const lim=Math.ceil(innerHeight/DRH)+14;
+  // a scroll that keeps the same window (and the same filters) must not redraw the rows
+  const sig=[first,lim,D.filter,D.q,D.proto,D.sort].join('|');
+  if(sig===detSig)return;
   const tok=++D.tok,q=D.q;
   let r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,sort:D.sort,offset:first,limit:lim});
   // the detail view must never stay empty: retry a failed reply (null) once, then give up quietly
   if(!r){await new Promise(res=>setTimeout(res,250));if(!D||tok!==D.tok)return;r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,sort:D.sort,offset:first,limit:lim});}
   if(!D||tok!==D.tok||!r)return; // a failed worker reply must not throw here
+  detSig=sig;
   box.style.height=r.count*DRH+'px';
   $('dwin').style.transform=`translateY(${first*DRH}px)`;
   $('dwin').innerHTML=r.rows.map(cRow).join('');
@@ -1722,6 +1736,7 @@ function detHeader(){
   const ps=Object.entries(it.protos||{});
   const cur=D.proto;
   $('dp').innerHTML=`<option value="">${tr('all_protos')}</option>`+ps.map(([k,x])=>`<option value="${esc(k)}" ${k===cur?'selected':''}>${esc(k)} (${nf(x)})</option>`).join('');
+  // a select with one option and no label reads as a bare chevron: show it only when it can filter
   $('dp').hidden=ps.length<2;
   // with one protocol the "all" option would show the same configs twice, so drop it
   if(ps.length===1){const o=$('dp').querySelector('option[value=""]');if(o)o.remove();if(!cur)$('dp').value=ps[0][0]}
@@ -1737,7 +1752,7 @@ async function showDetail(it){
   if(!same)groupIn();
   if(!same)D={it,filter:'all',q:'',proto:'',sort:'',tok:0};
   $('dq').value=D.q;$('dsort').value=D.sort;$('dp').value=D.proto;
-  $('dshare').hidden=![...byUrl.values()].some(x=>x===it);
+  $('dshare').hidden=$('dshnote').hidden=![...byUrl.values()].some(x=>x===it);
   detHeader();
   // the sticky header covers the top of the page, so scroll the detail under it (not the hero into view)
   scrollTo({top:$('detail').getBoundingClientRect().top+scrollY-$('siteHeader').offsetHeight-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
