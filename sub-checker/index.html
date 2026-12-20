@@ -428,6 +428,7 @@ dialog.cp textarea{height:6.5rem}
   .btn.sm.ic{width:32px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .stats .stat:last-child{grid-column:1/-1} /* no empty cell beside the odd 5th card */
+
   .stat{padding:11px 12px;border-radius:14px}
   .row{gap:8px;padding:0 8px}
   .c{gap:6px;padding:0 8px}
@@ -452,6 +453,9 @@ dialog.cp textarea{height:6.5rem}
   .header-inner{justify-content:space-between}
 }
 @media(max-width:380px){
+  /* the detail view has 4 cards: two full rows, so no half card and no hole beside it */
+  #dstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #dstats .stat:last-child{grid-column:auto}
   .stat{padding:10px 11px}
   .lang-switch button{padding:5px 8px;font-size:10.5px}
 }
@@ -779,6 +783,24 @@ function workerMain(){
   const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const DOMAIN=/^(?=.{1,253}$)([a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?\.)+[a-z0-9-]{2,}$/i;
   const NORM_D='۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩';
+  // typed with one key off: "vmss" -> vmess, "trojn" -> trojan. Only words of 4+ letters, and only one edit
+  const FIXW=['vmess','vless','trojan','shadowsocks','socks','hysteria','naive','wireguard','anytls','mieru','snell','juicity'];
+  function edit1(a,b){
+    if(Math.abs(a.length-b.length)>1)return false;
+    const m=a.length,n=b.length;let i=0,j=0,bad=0;
+    while(i<m&&j<n&&bad<2){
+      if(a[i]===b[j]){i++;j++;continue}
+      bad++;
+      if(m>n)i++;else if(n>m)j++;else{i++;j++}
+    }
+    return bad+(m-i)+(n-j)<2;
+  }
+  function typo(t){
+    if(t.length<4||/\d/.test(t))return t;
+    for(const w of FIXW){if(w===t)return t;if(w.startsWith(t))return t}
+    for(const w of FIXW)if(edit1(t,w))return w;
+    return t;
+  }
   function norm(s){
     return String(s??'').toLowerCase()
       .replace(/[\u064A\u0649\u0626]/g,'ی').replace(/\u0643/g,'ک')
@@ -1021,7 +1043,7 @@ function workerMain(){
     it.configs.forEach((c,i)=>{
       if(m.proto&&c.proto!==m.proto)return;
       if(m.filter&&m.filter!=='all'&&stOf(c)!==m.filter)return;
-      if(q){const hay=norm(c.name+' '+c.host+' '+c.proto);if(!hay.includes(q)&&!q.split(' ').every(t=>globHit(hay,t)))return}
+      if(q){const hay=norm(c.name+' '+c.host+' '+c.proto);if(!hay.includes(q)&&!q.split(' ').every(t=>globHit(hay,t)||globHit(hay,typo(t))))return}
       a.push(i);
     });
     if(it.tq)a.sort((x,y)=>rk(it.configs[x])-rk(it.configs[y]));
@@ -1174,8 +1196,13 @@ const qMatch=(hay,q)=>{if(!q)return true;const h=norm(hay);return h.includes(q)|
 function matchRanges(s,q){
   const n=norm(s),rs=[];
   if(!q)return rs;
-  for(const tok of new Set(norm(q).split(' ').filter(Boolean)))
-    if(!tok.includes('*')){let j=0;while((j=n.indexOf(tok,j))>=0){rs.push([j,j+tok.length]);j+=tok.length}}
+      for(const tok0 of new Set(norm(q).split(' ').filter(Boolean)))
+      if(!tok0.includes('*')){
+        let tok=tok0,j=0;while((j=n.indexOf(tok,j))>=0){rs.push([j,j+tok.length]);j+=tok.length}
+        // one typo in a protocol word still finds it: "vmss" matches "vmess"
+        const fx=typo(tok0);
+        if(fx!==tok0){tok=fx;j=0;while((j=n.indexOf(tok,j))>=0){rs.push([j,j+tok.length]);j+=tok.length}}
+      }
     else{const re=new RegExp(tok.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'),'g');for(const mm of n.matchAll(re))if(mm[0])rs.push([mm.index,mm.index+mm[0].length])}
   if(!rs.length)return rs;
   rs.sort((a,b)=>a[0]-b[0]);const mg=[rs[0]];
@@ -1702,6 +1729,9 @@ async function detLoad(){
   // the detail view must never stay empty: retry a failed reply (null) once, then give up quietly
   if(!r){await new Promise(res=>setTimeout(res,250));if(!D||tok!==D.tok)return;r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,sort:D.sort,offset:first,limit:lim});}
   if(!D||tok!==D.tok||!r)return; // a failed worker reply must not throw here
+  if(!r.count&&first>0){ // after a scroll the box can be taller than the rows: go back to the top instead of showing an empty window
+    scrollTo(0,Math.max(0,top));detSched();return;
+  }
   detSig=sig;
   box.style.height=r.count*DRH+'px';
   $('dwin').style.transform=`translateY(${first*DRH}px)`;
