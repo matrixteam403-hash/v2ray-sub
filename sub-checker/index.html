@@ -1036,7 +1036,7 @@ const $=id=>document.getElementById(id);
 const REPO='https://github.com/matrixteam403-hash/v2ray-sub';
 let lang=(()=>{try{return localStorage.getItem('sc_lang')==='en'?'en':'fa'}catch(e){return'fa'}})();
 const I18N={
-en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_hint:'Press / to search, and open any link to see its configs.',hero_steps_label:'First steps',hero_step1:'Pick a link',hero_step2:'Press Start check',hero_step3:'Open it to see its configs',empty_next:'What to do next',no_links_hint:'Add a subscription link with the + button, or press Start check to try the example links.',readme_fail_hint:'Use the + button to add your own links.',hero_title_a:'Your subscription',hero_title_b:'toolkit.',hero_desc:'Explore, search and check public subscription links in one place. Every link is read in your browser: see which ones answer, how many configs they carry and what is inside each one.',list_title:'Subscription link directory',list_sub:'Search public links, check their health and inspect every config inside.',features_label:'What the checker does',feat_read:'Reads VLESS, VMess, Trojan, SS, Hysteria2 and Clash',feat_local:'Runs in your browser, nothing is uploaded',feat_filter:'Search, filter and sort every link',feat_detail:'Opens each link to inspect its configs',foot_note:'Free, open-source tools, configs and guides from Matrix Team.',foot_repo:'GitHub repository',foot_dir:'VPN directory',foot_team:'Team site',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',back_top:'Back to top',status_label:'Status: {s}',shown_of:'{v} of {n}',link_gone:'That link is not in the list any more',k_title:'Keyboard shortcuts',k_search:'Search',k_help:'This shortcut list',k_theme:'Switch theme',k_esc:'Close, clear or go back',
+en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_hint:'Press / to search, and open any link to see its configs.',hero_steps_label:'First steps',hero_step1:'Pick a link',hero_step2:'Press Start check',hero_step3:'Open it to see its configs',empty_next:'What to do next',no_links_hint:'Add a subscription link with the + button, or press Start check to try the example links.',readme_fail_hint:'Use the + button to add your own links.',hero_title_a:'Your subscription',hero_title_b:'toolkit.',hero_desc:'Explore, search and check public subscription links in one place. Every link is read in your browser: see which ones answer, how many configs they carry and what is inside each one.',list_title:'Subscription link directory',list_sub:'Search public links, check their health and inspect every config inside.',features_label:'What the checker does',feat_read:'Reads VLESS, VMess, Trojan, SS, Hysteria2 and Clash',feat_local:'Runs in your browser, nothing is uploaded',feat_filter:'Search, filter and sort every link',feat_detail:'Opens each link to inspect its configs',foot_note:'Free, open-source tools, configs and guides from Matrix Team.',foot_repo:'GitHub repository',foot_dir:'VPN directory',foot_team:'Team site',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',back_top:'Back to top',status_label:'Status: {s}',shown_of:'{v} of {n}',link_gone:'That link is not in the list any more. It may have moved, or it was never in the README.',offline_msg:'You are offline, or the server cannot be reached. The page still works with the links it already has.',k_title:'Keyboard shortcuts',k_search:'Search',k_help:'This shortcut list',k_theme:'Switch theme',k_esc:'Close, clear or go back',
  search:'Search',sort:'Sort',sort_default:'Default',sort_cfg:'Most configs',sort_ms:'Fastest',sort_st:'Problems first',
  dns_title:'Check config domains via DNS',loading:'Loading…',back:'Back',open_link:'Open link',recheck:'Check again',check_domains:'Check domains',
  copy:'Copy',protocol:'Protocol',add_title:'Add links',extra_ph:'One link per line',add_ok:'Add',close:'Close',rem_title:'Removed links',
@@ -1066,7 +1066,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  why_timeout:'Timeout',why_refused:'Refused',why_dns:'No DNS',why_tls:'TLS failed',why_network:'Network error',why_other:'Failed',
  api_title:'Checker server',api_hint:'A real ping needs a TCP/TLS connection, which browsers cannot make. Run checker-server.js on your computer (node checker-server.js) and keep this address. The test then runs from your own network.',api_save:'Save',api_err:'Test failed',t_done:'{a} alive, {d} dead',
  test_note:'This checks whether the browser observes an HTTPS response from the host and port. It does not test TCP, UDP, proxy authentication, or traffic through the proxy. A failure may be caused by CORS, TLS, blocking, or browser restrictions. Test connections in a real client.'},
-fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_label:'انتخاب زبان',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_hint:'با / جست‌وجو کنید و هر لینک را باز کنید تا کانفیگ‌هایش را ببینید.',hero_steps_label:'قدم‌های اول',hero_step1:'یک لینک انتخاب کن',hero_step2:'بررسی را شروع کن',hero_step3:'بازش کن تا کانفیگ‌ها را ببینی',empty_next:'حالا چه کار کنم؟',no_links_hint:'با دکمه + یک لینک ساب اضافه کنید، یا بررسی را شروع کنید تا لینک‌های نمونه امتحان شوند.',readme_fail_hint:'با دکمه + لینک‌های خودتان را اضافه کنید.',hero_title_a:'دنیای سابسکریپشن،',hero_title_b:'یک‌جا.',hero_desc:'لینک‌های عمومی سابسکریپشن را در یک صفحه جست‌وجو و بررسی کنید. هر لینک در مرورگر خودتان خوانده می‌شود: کدام‌ها پاسخ می‌دهند، چند کانفیگ دارند و داخل هر کدام چیست.',list_title:'فهرست لینک‌های ساب',list_sub:'لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.',features_label:'این ابزار چه می‌کند',feat_read:'خواندن VLESS، VMess، Trojan، SS، Hysteria2 و Clash',feat_local:'اجرا در مرورگر شما؛ چیزی آپلود نمی‌شود',feat_filter:'جست‌وجو، فیلتر و مرتب‌سازی همه لینک‌ها',feat_detail:'باز کردن هر لینک برای دیدن کانفیگ‌ها',foot_note:'ابزارها، کانفیگ‌ها و راهنماهای رایگان و متن‌باز تیم ماتریکس.',foot_repo:'مخزن گیت‌هاب',foot_dir:'دایرکتوری VPN',foot_team:'سایت تیم',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',back_top:'بازگشت به بالا',status_label:'وضعیت: {s}',shown_of:'{v} از {n}',link_gone:'این لینک دیگر در فهرست نیست',k_title:'میان‌برهای کیبورد',k_search:'جست‌وجو',k_help:'همین فهرست میان‌برها',k_theme:'تغییر تم',k_esc:'بستن، پاک کردن یا بازگشت',
+fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_label:'انتخاب زبان',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_hint:'با / جست‌وجو کنید و هر لینک را باز کنید تا کانفیگ‌هایش را ببینید.',hero_steps_label:'قدم‌های اول',hero_step1:'یک لینک انتخاب کن',hero_step2:'بررسی را شروع کن',hero_step3:'بازش کن تا کانفیگ‌ها را ببینی',empty_next:'حالا چه کار کنم؟',no_links_hint:'با دکمه + یک لینک ساب اضافه کنید، یا بررسی را شروع کنید تا لینک‌های نمونه امتحان شوند.',readme_fail_hint:'با دکمه + لینک‌های خودتان را اضافه کنید.',hero_title_a:'دنیای سابسکریپشن،',hero_title_b:'یک‌جا.',hero_desc:'لینک‌های عمومی سابسکریپشن را در یک صفحه جست‌وجو و بررسی کنید. هر لینک در مرورگر خودتان خوانده می‌شود: کدام‌ها پاسخ می‌دهند، چند کانفیگ دارند و داخل هر کدام چیست.',list_title:'فهرست لینک‌های ساب',list_sub:'لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.',features_label:'این ابزار چه می‌کند',feat_read:'خواندن VLESS، VMess، Trojan، SS، Hysteria2 و Clash',feat_local:'اجرا در مرورگر شما؛ چیزی آپلود نمی‌شود',feat_filter:'جست‌وجو، فیلتر و مرتب‌سازی همه لینک‌ها',feat_detail:'باز کردن هر لینک برای دیدن کانفیگ‌ها',foot_note:'ابزارها، کانفیگ‌ها و راهنماهای رایگان و متن‌باز تیم ماتریکس.',foot_repo:'مخزن گیت‌هاب',foot_dir:'دایرکتوری VPN',foot_team:'سایت تیم',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',back_top:'بازگشت به بالا',status_label:'وضعیت: {s}',shown_of:'{v} از {n}',link_gone:'این لینک دیگر در فهرست نیست. شاید جابه‌جا شده یا هیچ‌وقت در README نبوده است.',offline_msg:'آفلاین هستید یا سرور در دسترس نیست. صفحه با لینک‌هایی که از قبل دارد کار می‌کند.',k_title:'میان‌برهای کیبورد',k_search:'جست‌وجو',k_help:'همین فهرست میان‌برها',k_theme:'تغییر تم',k_esc:'بستن، پاک کردن یا بازگشت',
  search:'جست‌وجو',sort:'مرتب‌سازی',sort_default:'پیش‌فرض',sort_cfg:'بیشترین کانفیگ',sort_ms:'سریع‌ترین',sort_st:'مشکل‌دار اول',
  dns_title:'بررسی دامنه‌ی کانفیگ‌ها با DNS',loading:'در حال بارگذاری…',back:'بازگشت',open_link:'باز کردن لینک',recheck:'بررسی دوباره',check_domains:'بررسی دامنه‌ها',
  copy:'کپی',protocol:'پروتکل',add_title:'افزودن لینک',extra_ph:'هر خط یک لینک',add_ok:'افزودن',close:'بستن',rem_title:'حذف‌شده‌ها',
@@ -1415,14 +1415,17 @@ function render(){
   $('msg').hidden=vis.length>0;
   if(!vis.length){
     const qv0=$('q').value.trim();
-    const m=!n?(loadState==='loading'?tr('loading'):loadState==='fail'?tr('readme_fail'):tr('no_links'))
-      :qv0?tr('none_found_q',{q:qv0})
-      :filter!=='all'?tr('none_filter')
-      :tr('none_found');
+    let m;
+    if(!n)m=loadState==='loading'?'Loading…':loadState==='fail'?tr('readme_fail'):tr('no_links');
+    else if(qv0)m=tr('none_found_q',{q:qv0});
+    else if(filter!=='all')m=tr('none_filter');
+    else m=tr('none_found');
+    // offline (or an unreachable server) is the usual cause, so say it instead of a bare "Loading…"
+    if(loadState==='fail'||(!navigator.onLine&&loadState!=='ready'))m=tr('offline_msg');
     const showReset=(n&&(qv0||filter!=='all'))?'<button type="button" class="btn sm" data-reset>'+tr('reset_view')+'</button>':'';
     const showRun=(n&&!running&&(!done))?'<button type="button" class="btn sm pri" data-run>'+tr('b_start')+'</button>':'';
     const hint=!n&&loadState!=='loading'?(loadState==='fail'?tr('readme_fail_hint'):tr('no_links_hint')):'';
-    $('msg').innerHTML=IC.inbox+'<span>'+esc(m)+'</span>'+(hint?'<small class="msg-hint"><b>'+esc(tr('empty_next'))+':</b> '+esc(hint)+'</small>':'')+showReset+showRun;
+    $('msg').innerHTML=(navigator.onLine?IC.inbox:IC.alert)+'<span>'+esc(m)+'</span>'+(hint?'<small class="msg-hint"><b>'+esc(tr('empty_next'))+':</b> '+esc(hint)+'</small>':'')+showReset+showRun;
   }
   paint();
   if(D)detHeader();
@@ -1673,9 +1676,12 @@ function detHeader(){
   const cur=D.proto;
   $('dp').innerHTML=`<option value="">${tr('all_protos')}</option>`+ps.map(([k,x])=>`<option value="${esc(k)}" ${k===cur?'selected':''}>${esc(k)} (${nf(x)})</option>`).join('');
   $('dp').hidden=ps.length<2;
+  // with one protocol the "all" option would show the same configs twice, so drop it
+  if(ps.length===1){const o=$('dp').querySelector('option[value=""]');if(o)o.remove();if(!cur)$('dp').value=ps[0][0]}
   $('dtest').innerHTML=T?IC.stop+'<span>'+tr('t_stop')+'</span>':IC.play+'<span>'+tr('t_start')+'</span>';
 }
 async function showDetail(it){
+  if(!D&&$('detail')&&!$('detail').hidden)listY=0;
   const same=D&&D.it===it;
   $('list').hidden=true;$('detail').hidden=false;
   if(!same)groupIn();
@@ -1701,14 +1707,20 @@ function route(){
   const m=location.hash.match(/^#v=(.+)$/);
   const q=getHashQ().q;
   if(q!=null&&$('q').value!==q)$('q').value=q;
-  if(m){const it=byUrl.get(decUrl(m[1].split('&')[0]));if(it){showDetail(it);return}
+  if(m){const raw=m[1].split('&')[0];
+    let it=byUrl.get(decUrl(raw));if(!it)it=items.find(x=>x.url===raw||decUrl(x.url)===decUrl(raw));
+    if(it){showDetail(it);return}
     if(loadState==='loading')return; // the list is still loading; route() runs again when it is ready
-    toast(tr('link_gone'))}
+    if(navigator.onLine){openGone(raw);return}else toast(tr('offline_msg'));}
   showList();
 }
 function getHashQ(){const m=location.hash.match(/(?:&|#)q=([^&]*)/);return{q:m?(()=>{try{return decodeURIComponent(m[1])}catch(e){return m[1]}})():null}}
 $('msg').onclick=e=>{if(e.target.closest('[data-run]'))return $('run').click();if(e.target.closest('[data-reset]')){$('q').value='';filter='all';ls.set('sc_filter','all');syncHash();render()}};
 addEventListener('hashchange',route);
+// network changes: re-render so the message is right, and retry the README once when it comes back
+let wasOffline=!navigator.onLine;
+addEventListener('offline',()=>{wasOffline=true;render()});
+addEventListener('online',()=>{if(!wasOffline)return;wasOffline=false;render();if(loadState==='fail')loadReadme()});
 const totop=$('totop');totop.innerHTML=IC.back;totop.classList.add('up');
 totop.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 const syncTop=()=>{const on=scrollY>640;totop.hidden=!on;totop.classList.toggle('on',on)};
@@ -1731,10 +1743,19 @@ function showKbdHelp(){
 }
 addEventListener('resize',()=>{if(!$('detail').hidden)detSched();else paintSched()});
 
-$('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){D.filter=b.dataset.df;detHeader();scrollTo(0,0);detSched()}};
+$('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){D.filter=D.filter===b.dataset.df&&b.dataset.df!=='all'?'all':b.dataset.df;detHeader();scrollTo(0,0);detSched()}};
 $('dq').oninput=e=>{D.q=e.target.value.trim();scrollTo(0,0);detSched()};
 $('dp').onchange=e=>{D.proto=e.target.value;scrollTo(0,0);detSched()};
 $('dre').onclick=e=>{const b=e.currentTarget;b.disabled=true;checkItem(D.it).finally(()=>{b.disabled=false})};
+function openGone(raw){
+  const url=decUrl(raw);
+  const it={url,fetchUrl:url,status:'invalid',note:'',ms:null,kind:'',total:0,valid:0,protos:{}};
+  $('list').hidden=true;$('detail').hidden=false;D={it,filter:'all',q:'',proto:'',sort:'',tok:0};
+  $('dq').value='';$('dsort').value='';
+  detHeader();
+  $('dvl').style.height='0px';$('dwin').innerHTML='';
+  $('dmsg').hidden=false;$('dmsg').textContent=tr('link_gone');
+}
 async function runDns(idxs){
   const it=D.it;if(!it.total)return;
   const iv=setInterval(detSched,700);
@@ -1831,8 +1852,21 @@ $('contrib').onclick=e=>{
 };
 
 addLinks(extras);applyLang();route();
-fetch('../README.md',{cache:'no-store'}).then(r=>r.ok?r.text():fetch(README,{cache:'no-store'}).then(x=>x.ok?x.text():Promise.reject())).catch(()=>fetch(README,{cache:'no-store'}).then(x=>x.ok?x.text():Promise.reject())).then(md=>{readmeText=md;loadState='ready';addLinks(parseReadme(md));render();route()})
-  .catch(()=>{loadState='fail';render()});
+// a hanging request (cut network, dead server) must not leave "Loading…" forever
+function fetchMd(u,ms=10000){
+  const ctl=typeof AbortController==='function'?new AbortController():null;
+  const t=ctl?setTimeout(()=>ctl.abort(),ms):null;
+  return fetch(u,{cache:'no-store',signal:ctl?ctl.signal:undefined})
+    .then(r=>r.ok?r.text():Promise.reject())
+    .finally(()=>{if(t)clearTimeout(t)});
+}
+let readmeTries=0;
+function loadReadme(){
+  readmeTries++;loadState='loading';render();
+  fetchMd('../README.md').catch(()=>fetchMd(README)).then(md=>{readmeText=md;loadState='ready';addLinks(parseReadme(md));render();route()})
+    .catch(()=>{loadState='fail';render()});
+}
+loadReadme();
 </script>
 </body>
 </html>
