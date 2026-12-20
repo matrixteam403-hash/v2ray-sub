@@ -21,7 +21,7 @@ Paste a subscription link into your client and import many **VLESS, VMess, Troja
 
 ## درباره ماتریکس ساب
 
-ماتریکس ساب فهرستی از لینک‌های سابسکریپشن عمومی است؛ می‌توانید آن‌ها را جست‌وجو، بررسی و در کلاینت سازگار وارد کنید. وب‌سایت فارسی و انگلیسی، حالت روشن و تیره، فیلتر، مرتب‌سازی و کپی لینک دارد. برای شروع، [سایت را باز کنید](https://matrixteam403-hash.github.io/v2ray-sub/)، یک لینک را کپی کنید و در بخش Subscription کلاینت خود وارد و به‌روزرسانی کنید.
+ماتریکس ساب فهرستی از لینک‌های سابسکریپشن عمومی است؛ می‌توانید آن‌ها را جست‌وجو، بررسی و در کلاینت سازگار وارد کنید. وب‌سایت فارسی و انگلیسی، حالت روشن و تیره، فیلتر، مرتب‌سازی و کپی لینک دارد. همه‌چیز در مرورگر خودتان اجرا می‌شود: هر لینک محلی خوانده و بررسی می‌شود و چیزی آپلود نمی‌شود. رابط کاربری با کیبورد هم کار می‌کند (فوکوس واضح، برچسب‌های ARIA، پشتیبانی از `prefers-reduced-motion` و کلید `/` برای رفتن به جست‌وجو). برای شروع، [سایت را باز کنید](https://matrixteam403-hash.github.io/v2ray-sub/)، یک لینک را کپی کنید و در بخش Subscription کلاینت خود وارد و به‌روزرسانی کنید.
 
 > **امنیت:** سرورها متعلق به اشخاص ثالث هستند. دریافت پاسخ یا نمایش کانفیگ به معنی امنیت یا اتصال موفق نیست. برای اطلاعات بانکی، رمزها و حساب‌های حساس از پراکسی عمومی استفاده نکنید. محدودیت‌های شبکه و CORS نیز ممکن است روی نتیجه بررسی اثر بگذارند.
 
@@ -29,6 +29,8 @@ Paste a subscription link into your client and import many **VLESS, VMess, Troja
 
 - Search, filter, sort, copy and inspect public subscription links.
 - Persian / English interface, responsive layout, and dark / light mode.
+- Accessible by keyboard: visible focus rings, ARIA labels, `prefers-reduced-motion` support, and a `/` shortcut that jumps to the search box.
+- Indigo Matrix theme with local Vazirmatn fonts; no external CDN.
 - Daily automated link-content checks with conservative removal thresholds.
 - Maintainer report and source attribution; no guarantee of proxy connectivity, speed, or privacy.
 
