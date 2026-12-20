@@ -230,6 +230,11 @@ select option{background:var(--panel);color:var(--ink)}
 /* Link rows */
 .vl{position:relative}
 .win{position:absolute;inset-inline:0;top:0}
+/* smooth view switch: the list and the detail view fade/slide in */
+#list:not([hidden]),#detail:not([hidden]){animation:viewIn .28s var(--ease-out) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}}
+.win .row,.win .c{animation:winIn .26s var(--ease-out) both}
+@keyframes winIn{from{opacity:0;transform:translateY(4px)}}
 .row{display:flex;align-items:center;gap:10px;height:48px;margin-bottom:6px;padding:0 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color var(--dur-fast),background var(--dur-fast)}
 .row:hover{border-color:var(--line-strong);background:var(--panel2)}
 .st{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
@@ -312,6 +317,9 @@ dialog.cf{width:min(26rem,92vw);text-align:center}
 .cf .df .btn{flex:1 1 8rem;min-height:42px}
 .btn.pri.dg{background:linear-gradient(135deg,#dc2626,#ef4444);box-shadow:0 8px 20px -8px #dc2626}
 dialog.cp textarea{height:6.5rem}
+.kbd-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:start}
+.kbd-list li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;background:var(--panel2);font-size:12.5px;color:var(--soft)}
+.kbd-list kbd{min-width:2.2rem;text-align:center;flex:none}
 
 /* Footer */
 .site-footer{border-top:1px solid var(--line);margin-top:46px;padding:24px 0 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:11.5px}
@@ -521,7 +529,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
 .btn.pri:hover{box-shadow:0 10px 26px -10px #4f46e5}
 .hero-action.primary{box-shadow:0 10px 24px -14px rgba(165,180,252,.9)}
 @media(prefers-reduced-motion:reduce){
-  .hero-copy,.hero-art,.stat,.row,.chip.on,.msg,mark,.menu:not([hidden]),.toast.on,.art-main,.art-a,.art-b,.art-c,.art-d,.art-orbit,.art-dot,.st.pending svg,.bar i{animation:none!important}
+  .hero-copy,.hero-art,.stat,.row,.win .row,.win .c,#list:not([hidden]),#detail:not([hidden]),.chip.on,.msg,mark,.menu:not([hidden]),.toast.on,.art-main,.art-a,.art-b,.art-c,.art-d,.art-orbit,.art-dot,.st.pending svg,.bar i{animation:none!important}
   .row:hover{transform:none}
 }
 </style>
@@ -642,6 +650,11 @@ mark{animation:markFlash .5s var(--ease-out) both}
 </footer>
 
 <div class="menu" id="menu" hidden></div>
+<dialog id="dKbd" class="cf" aria-labelledby="kbdT">
+  <h2 id="kbdT" data-i18n="k_title">Keyboard shortcuts</h2>
+  <ul class="kbd-list" id="kbdList"></ul>
+  <div class="df"><button class="btn" data-close data-i18n="close">Close</button></div>
+</dialog>
 <dialog id="dAdd" aria-labelledby="addT">
   <h2 id="addT" data-i18n="add_title">Add links</h2>
   <textarea id="extra" placeholder="One link per line" data-i18n-ph="extra_ph"></textarea>
@@ -983,7 +996,7 @@ const $=id=>document.getElementById(id);
 const REPO='https://github.com/matrixteam403-hash/v2ray-sub';
 let lang=(()=>{try{return localStorage.getItem('sc_lang')==='en'?'en':'fa'}catch(e){return'fa'}})();
 const I18N={
-en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_hint:'Press / to search, and open any link to see its configs.',hero_title_a:'Your subscription',hero_title_b:'toolkit.',hero_desc:'Explore, search and check public subscription links in one place. Every link is read in your browser: see which ones answer, how many configs they carry and what is inside each one.',list_title:'Subscription link directory',list_sub:'Search public links, check their health and inspect every config inside.',features_label:'What the checker does',feat_read:'Reads VLESS, VMess, Trojan, SS, Hysteria2 and Clash',feat_local:'Runs in your browser, nothing is uploaded',feat_filter:'Search, filter and sort every link',feat_detail:'Opens each link to inspect its configs',foot_note:'Free, open-source tools, configs and guides from Matrix Team.',foot_repo:'GitHub repository',foot_dir:'VPN directory',foot_team:'Team site',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',back_top:'Back to top',status_label:'Status: {s}',shown_of:'{v} of {n}',link_gone:'That link is not in the list any more',
+en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_hint:'Press / to search, and open any link to see its configs.',hero_title_a:'Your subscription',hero_title_b:'toolkit.',hero_desc:'Explore, search and check public subscription links in one place. Every link is read in your browser: see which ones answer, how many configs they carry and what is inside each one.',list_title:'Subscription link directory',list_sub:'Search public links, check their health and inspect every config inside.',features_label:'What the checker does',feat_read:'Reads VLESS, VMess, Trojan, SS, Hysteria2 and Clash',feat_local:'Runs in your browser, nothing is uploaded',feat_filter:'Search, filter and sort every link',feat_detail:'Opens each link to inspect its configs',foot_note:'Free, open-source tools, configs and guides from Matrix Team.',foot_repo:'GitHub repository',foot_dir:'VPN directory',foot_team:'Team site',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',back_top:'Back to top',status_label:'Status: {s}',shown_of:'{v} of {n}',link_gone:'That link is not in the list any more',k_title:'Keyboard shortcuts',k_search:'Search',k_help:'This shortcut list',k_theme:'Switch theme',k_esc:'Close, clear or go back',
  search:'Search',sort:'Sort',sort_default:'Default',sort_cfg:'Most configs',sort_ms:'Fastest',sort_st:'Problems first',
  dns_title:'Check config domains via DNS',loading:'Loading…',back:'Back',open_link:'Open link',recheck:'Check again',check_domains:'Check domains',
  copy:'Copy',protocol:'Protocol',add_title:'Add links',extra_ph:'One link per line',add_ok:'Add',close:'Close',rem_title:'Removed links',
@@ -1013,7 +1026,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  why_timeout:'Timeout',why_refused:'Refused',why_dns:'No DNS',why_tls:'TLS failed',why_network:'Network error',why_other:'Failed',
  api_title:'Checker server',api_hint:'A real ping needs a TCP/TLS connection, which browsers cannot make. Run checker-server.js on your computer (node checker-server.js) and keep this address. The test then runs from your own network.',api_save:'Save',api_err:'Test failed',t_done:'{a} alive, {d} dead',
  test_note:'This checks whether the browser observes an HTTPS response from the host and port. It does not test TCP, UDP, proxy authentication, or traffic through the proxy. A failure may be caused by CORS, TLS, blocking, or browser restrictions. Test connections in a real client.'},
-fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_label:'انتخاب زبان',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_hint:'با / جست‌وجو کنید و هر لینک را باز کنید تا کانفیگ‌هایش را ببینید.',hero_title_a:'دنیای سابسکریپشن،',hero_title_b:'یک‌جا.',hero_desc:'لینک‌های عمومی سابسکریپشن را در یک صفحه جست‌وجو و بررسی کنید. هر لینک در مرورگر خودتان خوانده می‌شود: کدام‌ها پاسخ می‌دهند، چند کانفیگ دارند و داخل هر کدام چیست.',list_title:'فهرست لینک‌های ساب',list_sub:'لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.',features_label:'این ابزار چه می‌کند',feat_read:'خواندن VLESS، VMess، Trojan، SS، Hysteria2 و Clash',feat_local:'اجرا در مرورگر شما؛ چیزی آپلود نمی‌شود',feat_filter:'جست‌وجو، فیلتر و مرتب‌سازی همه لینک‌ها',feat_detail:'باز کردن هر لینک برای دیدن کانفیگ‌ها',foot_note:'ابزارها، کانفیگ‌ها و راهنماهای رایگان و متن‌باز تیم ماتریکس.',foot_repo:'مخزن گیت‌هاب',foot_dir:'دایرکتوری VPN',foot_team:'سایت تیم',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',back_top:'بازگشت به بالا',status_label:'وضعیت: {s}',shown_of:'{v} از {n}',link_gone:'این لینک دیگر در فهرست نیست',
+fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_label:'انتخاب زبان',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_hint:'با / جست‌وجو کنید و هر لینک را باز کنید تا کانفیگ‌هایش را ببینید.',hero_title_a:'دنیای سابسکریپشن،',hero_title_b:'یک‌جا.',hero_desc:'لینک‌های عمومی سابسکریپشن را در یک صفحه جست‌وجو و بررسی کنید. هر لینک در مرورگر خودتان خوانده می‌شود: کدام‌ها پاسخ می‌دهند، چند کانفیگ دارند و داخل هر کدام چیست.',list_title:'فهرست لینک‌های ساب',list_sub:'لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.',features_label:'این ابزار چه می‌کند',feat_read:'خواندن VLESS، VMess، Trojan، SS، Hysteria2 و Clash',feat_local:'اجرا در مرورگر شما؛ چیزی آپلود نمی‌شود',feat_filter:'جست‌وجو، فیلتر و مرتب‌سازی همه لینک‌ها',feat_detail:'باز کردن هر لینک برای دیدن کانفیگ‌ها',foot_note:'ابزارها، کانفیگ‌ها و راهنماهای رایگان و متن‌باز تیم ماتریکس.',foot_repo:'مخزن گیت‌هاب',foot_dir:'دایرکتوری VPN',foot_team:'سایت تیم',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',back_top:'بازگشت به بالا',status_label:'وضعیت: {s}',shown_of:'{v} از {n}',link_gone:'این لینک دیگر در فهرست نیست',k_title:'میان‌برهای کیبورد',k_search:'جست‌وجو',k_help:'همین فهرست میان‌برها',k_theme:'تغییر تم',k_esc:'بستن، پاک کردن یا بازگشت',
  search:'جست‌وجو',sort:'مرتب‌سازی',sort_default:'پیش‌فرض',sort_cfg:'بیشترین کانفیگ',sort_ms:'سریع‌ترین',sort_st:'مشکل‌دار اول',
  dns_title:'بررسی دامنه‌ی کانفیگ‌ها با DNS',loading:'در حال بارگذاری…',back:'بازگشت',open_link:'باز کردن لینک',recheck:'بررسی دوباره',check_domains:'بررسی دامنه‌ها',
  copy:'کپی',protocol:'پروتکل',add_title:'افزودن لینک',extra_ph:'هر خط یک لینک',add_ok:'افزودن',close:'بستن',rem_title:'حذف‌شده‌ها',
@@ -1117,7 +1130,7 @@ const tag=(c,h,t='')=>`<span class="tag ${c}" title="${esc(t)}">${h}</span>`;
 $('logo').innerHTML=IC.logo;let starN=0;const setStars=n=>{starN=n;$('gh').innerHTML=IC.star+'<span class="lb">'+tr('star')+'</span>'+(n?`<em>${nf(n)}</em>`:'')};setStars(0);
 $('nsico').innerHTML=IC.star;$('nclose').innerHTML=IC.x;$('tni').innerHTML=IC.alert;
 const hideNudge=()=>{$('nudge').hidden=true;ls.set('sc_nudge',true)};
-$('nclose').onclick=hideNudge;$('nstar').onclick=hideNudge;
+$('nclose').onclick=hideNudge;$('nstar').onclick=()=>{$('nudge').hidden=true;ls.set('sc_nudge',true)};
 (async()=>{
   const c=ls.get('sc_stars',null);
   if(c){setStars(c.n);if(Date.now()-c.t<36e5)return}
@@ -1393,7 +1406,7 @@ $('purge').onclick=async()=>{
 };
 $('add').onclick=()=>$('dAdd').showModal();
 $('addOk').onclick=()=>{
-  const l=$('extra').value.split('\n').map(s=>s.trim().split('#')[0]).filter(Boolean);
+  const l=$('extra').value.split(/\r?\n/).map(s=>s.trim().split('#')[0].trim()).filter(Boolean);
       l.forEach(u=>removed.delete(u));ls.set('sc_removed',[...removed]);
     try{extras=extras.filter(u=>!removed.has(u)||l.includes(u));ls.set('sc_extra',extras)}catch(e){}
   const before=items.length;addLinks(l);
@@ -1630,7 +1643,15 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Escape'&&t&&t.id==='q'&&t.value){t.value='';syncHash();render();t.blur()}
   else if(e.key==='Escape'&&t&&t.id==='dq'&&t.value){t.value='';D&&(D.q='');detSched()}
   else if(e.key==='Escape'&&!$('detail').hidden&&!e.defaultPrevented){$('back').click()}
+  else if(e.key==='?'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();showKbdHelp()}
+  else if((e.key==='t'||e.key==='T')&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('theme').click()}
 });
+/* keyboard help: a small dialog that lists the shortcuts */
+function showKbdHelp(){
+  const rows=[['/',tr('k_search')],['?',tr('k_help')],['t',tr('k_theme')],['Esc',tr('k_esc')]];
+  $('kbdList').innerHTML=rows.map(([k,l])=>`<li><kbd>${esc(k)}</kbd><span>${esc(l)}</span></li>`).join('');
+  $('dKbd').showModal();
+}
 addEventListener('resize',()=>{if(!$('detail').hidden)detSched();else paintSched()});
 
 $('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){D.filter=b.dataset.df;detHeader();scrollTo(0,0);detSched()}};

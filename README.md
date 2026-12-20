@@ -29,7 +29,7 @@ Paste a subscription link into your client and import many **VLESS, VMess, Troja
 
 - Search, filter, sort, copy and inspect public subscription links.
 - Persian / English interface, responsive layout from 320px phones to wide desktops, and dark / light mode.
-- Accessible by keyboard: visible focus rings, ARIA labels, `prefers-reduced-motion` support, and a `/` shortcut that jumps to the search box.
+- Accessible by keyboard: visible focus rings, ARIA labels, `prefers-reduced-motion` support, and shortcuts: `/` jumps to the search box, `?` shows the shortcut list, `t` switches the theme, and `Esc` clears or goes back.
 - Indigo Matrix theme with local Vazirmatn fonts; no external CDN.
 - Daily automated link-content checks with conservative removal thresholds.
 - Maintainer report and source attribution; no guarantee of proxy connectivity, speed, or privacy.
@@ -48,6 +48,7 @@ The checker in [`sub-checker/`](sub-checker/) is a static page, hosted on GitHub
 - **List tools:** add or remove links, restore removed ones, and rebuild the README with the removed links taken out.
 - **Remembers your view:** the filter and the sort order are kept per browser; the search text stays in the URL.
 - **Stays fast with big lists:** only the visible links are drawn, so a list of thousands of links scrolls smoothly.
+- **Smooth view changes:** the list and the detail view fade and slide in; this is turned off when the system asks for less motion.
 - **Languages:** Persian (RTL, default) and English (LTR), remembered per browser.
 
 **How to use it:** open [matrixteam.cv/v2ray-sub/sub-checker](https://matrixteam.cv/v2ray-sub/sub-checker/), press *Start check* (or *Start check* in the empty list), then use the chips to show only alive, weak or problematic links. Open any link to see its configs.
