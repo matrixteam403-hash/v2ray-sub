@@ -56,6 +56,8 @@ try{if(localStorage.getItem('sc_lang')==='en'){d.lang='en';d.dir='ltr'}}catch(e)
   color-scheme:light;
 }
 *{box-sizing:border-box}
+/* theme switch: fade colours instead of a hard flip (off when the system asks for less motion) */
+:root.theme-fade, :root.theme-fade *{transition:background-color .32s ease, border-color .32s ease, color .32s ease, fill .32s ease, stroke .32s ease!important}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 body{
@@ -231,8 +233,12 @@ select option{background:var(--panel);color:var(--ink)}
 .vl{position:relative}
 .win{position:absolute;inset-inline:0;top:0}
 /* smooth view switch: the list and the detail view fade/slide in */
-#list:not([hidden]),#detail:not([hidden]){animation:viewIn .28s var(--ease-out) both}
-@keyframes viewIn{from{opacity:0;transform:translateY(6px)}}
+#list:not([hidden]),#detail:not([hidden]){animation:viewIn .34s var(--ease-out) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px) scale(.995)}to{opacity:1;transform:none}}
+/* rows arrive as one soft group after a view change, instead of popping in */
+#dwin.grp-in .c{animation:rowIn .3s var(--ease-out) both}
+@keyframes rowIn{from{opacity:0;transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){#dwin.grp-in .c{animation:none}}
 .win .row,.win .c{animation:winIn .26s var(--ease-out) both}
 /* a short stagger makes a fresh list feel like it settles in; capped so late rows never wait */
 .win .row:nth-child(2){animation-delay:14ms}.win .row:nth-child(3){animation-delay:28ms}.win .row:nth-child(4){animation-delay:42ms}.win .row:nth-child(5){animation-delay:56ms}.win .row:nth-child(6){animation-delay:70ms}.win .row:nth-child(7){animation-delay:84ms}.win .row:nth-child(8){animation-delay:98ms}
@@ -436,6 +442,11 @@ dialog.cp textarea{height:6.5rem}
 /* ---- 2026 round: hero feature list, section marks, a11y polish ---- */
 .skip-link{position:absolute;inset-inline-start:12px;top:-60px;z-index:90;padding:9px 16px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:12.5px;font-weight:700;transition:top var(--dur-fast)}
 .skip-link:focus-visible{top:10px}
+.hero-steps{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 0;padding:0;list-style:none;counter-reset:none}
+.hero-steps li{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,.9)}
+.hero-step-n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font-size:10.5px;font-weight:700}
+.msg-hint{display:block;max-width:52ch;margin-top:4px;color:var(--muted);font-size:.82rem;line-height:1.55}
+.msg-hint b{color:var(--soft)}
 .hero-feats{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding:0;list-style:none;color:rgba(255,255,255,.86);font-size:12px}
 .hero-feats li{display:inline-flex;align-items:center;gap:7px;min-height:22px}
 .hero-feats svg{width:14px;height:14px;color:#c7d2fe;stroke-width:2.4}
@@ -569,6 +580,11 @@ mark{animation:markFlash .5s var(--ease-out) both}
     <div class="hero-tags" aria-label="Protocols" data-i18n-aria="protocols"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Clash</span></div>
     <ul class="hero-feats" id="heroFeats" aria-label="Features" data-i18n-aria="features_label"></ul>
     <div class="hero-actions"><a href="#list" class="hero-action primary" data-i18n="hero_browse">مرور فهرست</a><button type="button" class="hero-action secondary" id="hero-run" data-i18n="hero_check">شروع بررسی</button></div>
+    <ol class="hero-steps" aria-label="First steps" data-i18n-aria="hero_steps_label">
+      <li><span class="hero-step-n" aria-hidden="true">1</span><span data-i18n="hero_step1">Pick a link</span></li>
+      <li><span class="hero-step-n" aria-hidden="true">2</span><span data-i18n="hero_step2">Press Start check</span></li>
+      <li><span class="hero-step-n" aria-hidden="true">3</span><span data-i18n="hero_step3">Open it to see its configs</span></li>
+    </ol>
     <p class="hero-hint"><span class="kbd" aria-hidden="true">/</span> <span data-i18n="hero_hint">Press / to search, and open any link to see its configs.</span></p>
   </div>
   <div class="hero-art" aria-hidden="true">
@@ -1006,7 +1022,7 @@ const $=id=>document.getElementById(id);
 const REPO='https://github.com/matrixteam403-hash/v2ray-sub';
 let lang=(()=>{try{return localStorage.getItem('sc_lang')==='en'?'en':'fa'}catch(e){return'fa'}})();
 const I18N={
-en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_hint:'Press / to search, and open any link to see its configs.',hero_title_a:'Your subscription',hero_title_b:'toolkit.',hero_desc:'Explore, search and check public subscription links in one place. Every link is read in your browser: see which ones answer, how many configs they carry and what is inside each one.',list_title:'Subscription link directory',list_sub:'Search public links, check their health and inspect every config inside.',features_label:'What the checker does',feat_read:'Reads VLESS, VMess, Trojan, SS, Hysteria2 and Clash',feat_local:'Runs in your browser, nothing is uploaded',feat_filter:'Search, filter and sort every link',feat_detail:'Opens each link to inspect its configs',foot_note:'Free, open-source tools, configs and guides from Matrix Team.',foot_repo:'GitHub repository',foot_dir:'VPN directory',foot_team:'Team site',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',back_top:'Back to top',status_label:'Status: {s}',shown_of:'{v} of {n}',link_gone:'That link is not in the list any more',k_title:'Keyboard shortcuts',k_search:'Search',k_help:'This shortcut list',k_theme:'Switch theme',k_esc:'Close, clear or go back',
+en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_hint:'Press / to search, and open any link to see its configs.',hero_steps_label:'First steps',hero_step1:'Pick a link',hero_step2:'Press Start check',hero_step3:'Open it to see its configs',empty_next:'What to do next',no_links_hint:'Add a subscription link with the + button, or press Start check to try the example links.',readme_fail_hint:'Use the + button to add your own links.',hero_title_a:'Your subscription',hero_title_b:'toolkit.',hero_desc:'Explore, search and check public subscription links in one place. Every link is read in your browser: see which ones answer, how many configs they carry and what is inside each one.',list_title:'Subscription link directory',list_sub:'Search public links, check their health and inspect every config inside.',features_label:'What the checker does',feat_read:'Reads VLESS, VMess, Trojan, SS, Hysteria2 and Clash',feat_local:'Runs in your browser, nothing is uploaded',feat_filter:'Search, filter and sort every link',feat_detail:'Opens each link to inspect its configs',foot_note:'Free, open-source tools, configs and guides from Matrix Team.',foot_repo:'GitHub repository',foot_dir:'VPN directory',foot_team:'Team site',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',back_top:'Back to top',status_label:'Status: {s}',shown_of:'{v} of {n}',link_gone:'That link is not in the list any more',k_title:'Keyboard shortcuts',k_search:'Search',k_help:'This shortcut list',k_theme:'Switch theme',k_esc:'Close, clear or go back',
  search:'Search',sort:'Sort',sort_default:'Default',sort_cfg:'Most configs',sort_ms:'Fastest',sort_st:'Problems first',
  dns_title:'Check config domains via DNS',loading:'Loading…',back:'Back',open_link:'Open link',recheck:'Check again',check_domains:'Check domains',
  copy:'Copy',protocol:'Protocol',add_title:'Add links',extra_ph:'One link per line',add_ok:'Add',close:'Close',rem_title:'Removed links',
@@ -1036,7 +1052,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  why_timeout:'Timeout',why_refused:'Refused',why_dns:'No DNS',why_tls:'TLS failed',why_network:'Network error',why_other:'Failed',
  api_title:'Checker server',api_hint:'A real ping needs a TCP/TLS connection, which browsers cannot make. Run checker-server.js on your computer (node checker-server.js) and keep this address. The test then runs from your own network.',api_save:'Save',api_err:'Test failed',t_done:'{a} alive, {d} dead',
  test_note:'This checks whether the browser observes an HTTPS response from the host and port. It does not test TCP, UDP, proxy authentication, or traffic through the proxy. A failure may be caused by CORS, TLS, blocking, or browser restrictions. Test connections in a real client.'},
-fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_label:'انتخاب زبان',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_hint:'با / جست‌وجو کنید و هر لینک را باز کنید تا کانفیگ‌هایش را ببینید.',hero_title_a:'دنیای سابسکریپشن،',hero_title_b:'یک‌جا.',hero_desc:'لینک‌های عمومی سابسکریپشن را در یک صفحه جست‌وجو و بررسی کنید. هر لینک در مرورگر خودتان خوانده می‌شود: کدام‌ها پاسخ می‌دهند، چند کانفیگ دارند و داخل هر کدام چیست.',list_title:'فهرست لینک‌های ساب',list_sub:'لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.',features_label:'این ابزار چه می‌کند',feat_read:'خواندن VLESS، VMess، Trojan، SS، Hysteria2 و Clash',feat_local:'اجرا در مرورگر شما؛ چیزی آپلود نمی‌شود',feat_filter:'جست‌وجو، فیلتر و مرتب‌سازی همه لینک‌ها',feat_detail:'باز کردن هر لینک برای دیدن کانفیگ‌ها',foot_note:'ابزارها، کانفیگ‌ها و راهنماهای رایگان و متن‌باز تیم ماتریکس.',foot_repo:'مخزن گیت‌هاب',foot_dir:'دایرکتوری VPN',foot_team:'سایت تیم',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',back_top:'بازگشت به بالا',status_label:'وضعیت: {s}',shown_of:'{v} از {n}',link_gone:'این لینک دیگر در فهرست نیست',k_title:'میان‌برهای کیبورد',k_search:'جست‌وجو',k_help:'همین فهرست میان‌برها',k_theme:'تغییر تم',k_esc:'بستن، پاک کردن یا بازگشت',
+fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_label:'انتخاب زبان',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_hint:'با / جست‌وجو کنید و هر لینک را باز کنید تا کانفیگ‌هایش را ببینید.',hero_steps_label:'قدم‌های اول',hero_step1:'یک لینک انتخاب کن',hero_step2:'بررسی را شروع کن',hero_step3:'بازش کن تا کانفیگ‌ها را ببینی',empty_next:'حالا چه کار کنم؟',no_links_hint:'با دکمه + یک لینک ساب اضافه کنید، یا بررسی را شروع کنید تا لینک‌های نمونه امتحان شوند.',readme_fail_hint:'با دکمه + لینک‌های خودتان را اضافه کنید.',hero_title_a:'دنیای سابسکریپشن،',hero_title_b:'یک‌جا.',hero_desc:'لینک‌های عمومی سابسکریپشن را در یک صفحه جست‌وجو و بررسی کنید. هر لینک در مرورگر خودتان خوانده می‌شود: کدام‌ها پاسخ می‌دهند، چند کانفیگ دارند و داخل هر کدام چیست.',list_title:'فهرست لینک‌های ساب',list_sub:'لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.',features_label:'این ابزار چه می‌کند',feat_read:'خواندن VLESS، VMess، Trojan، SS، Hysteria2 و Clash',feat_local:'اجرا در مرورگر شما؛ چیزی آپلود نمی‌شود',feat_filter:'جست‌وجو، فیلتر و مرتب‌سازی همه لینک‌ها',feat_detail:'باز کردن هر لینک برای دیدن کانفیگ‌ها',foot_note:'ابزارها، کانفیگ‌ها و راهنماهای رایگان و متن‌باز تیم ماتریکس.',foot_repo:'مخزن گیت‌هاب',foot_dir:'دایرکتوری VPN',foot_team:'سایت تیم',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',back_top:'بازگشت به بالا',status_label:'وضعیت: {s}',shown_of:'{v} از {n}',link_gone:'این لینک دیگر در فهرست نیست',k_title:'میان‌برهای کیبورد',k_search:'جست‌وجو',k_help:'همین فهرست میان‌برها',k_theme:'تغییر تم',k_esc:'بستن، پاک کردن یا بازگشت',
  search:'جست‌وجو',sort:'مرتب‌سازی',sort_default:'پیش‌فرض',sort_cfg:'بیشترین کانفیگ',sort_ms:'سریع‌ترین',sort_st:'مشکل‌دار اول',
  dns_title:'بررسی دامنه‌ی کانفیگ‌ها با DNS',loading:'در حال بارگذاری…',back:'بازگشت',open_link:'باز کردن لینک',recheck:'بررسی دوباره',check_domains:'بررسی دامنه‌ها',
  copy:'کپی',protocol:'پروتکل',add_title:'افزودن لینک',extra_ph:'هر خط یک لینک',add_ok:'افزودن',close:'بستن',rem_title:'حذف‌شده‌ها',
@@ -1170,7 +1186,13 @@ $('back').innerHTML=IC.back;$('dopen').innerHTML=IC.open;$('dre').innerHTML=IC.r
 /* theme */
 const eff=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 const themeIcon=()=>{$('theme').innerHTML=eff()==='dark'?IC.sun:IC.moon};
-$('theme').onclick=()=>{const t=eff()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sc_theme',t)}catch(e){}themeIcon();syncThemeColor()};
+$('theme').onclick=()=>{const t=eff()==='dark'?'light':'dark';themeFade(()=>{document.documentElement.dataset.theme=t});try{localStorage.setItem('sc_theme',t)}catch(e){}themeIcon();syncThemeColor()};
+function themeFade(apply){
+  const d=document.documentElement;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){apply();return}
+  d.classList.add('theme-fade');apply();
+  clearTimeout(themeFade.t);themeFade.t=setTimeout(()=>d.classList.remove('theme-fade'),360);
+}
 function syncThemeColor(){const m=$('themeColor');if(m)m.content=eff()==='dark'?'#0c0d0d':'#f4f5f8'}
 syncThemeColor();
 matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',themeIcon);
@@ -1385,7 +1407,8 @@ function render(){
       :tr('none_found');
     const showReset=(n&&(qv0||filter!=='all'))?'<button type="button" class="btn sm" data-reset>'+tr('reset_view')+'</button>':'';
     const showRun=(n&&!running&&(!done))?'<button type="button" class="btn sm pri" data-run>'+tr('b_start')+'</button>':'';
-    $('msg').innerHTML=IC.inbox+'<span>'+esc(m)+'</span>'+showReset+showRun;
+    const hint=!n&&loadState!=='loading'?(loadState==='fail'?tr('readme_fail_hint'):tr('no_links_hint')):'';
+    $('msg').innerHTML=IC.inbox+'<span>'+esc(m)+'</span>'+(hint?'<small class="msg-hint"><b>'+esc(tr('empty_next'))+':</b> '+esc(hint)+'</small>':'')+showReset+showRun;
   }
   paint();
   if(D)detHeader();
@@ -1589,6 +1612,8 @@ function cRow(r){
     <button class="btn sm ic" data-a="ccopy" data-i="${r.i}" title="${tr('copy_cfg')}">${IC.copy}</button></div>`;
 }
 let draf=0;const detSched=()=>{cancelAnimationFrame(draf);draf=requestAnimationFrame(detLoad)};
+// one short group fade per view change, not per row paint
+function groupIn(){const w=$('dwin');if(!w||REDUCE())return;w.classList.remove('grp-in');void w.offsetWidth;w.classList.add('grp-in');clearTimeout(groupIn.t);groupIn.t=setTimeout(()=>w.classList.remove('grp-in'),340)}
 async function detLoad(){
   if(!D||$('detail').hidden)return;
   const box=$('dvl');
@@ -1617,7 +1642,7 @@ async function detLoad(){
 function detHeader(){
   const it=D.it;
   let host=it.url,path='';try{const u=new URL(it.fetchUrl);host=u.host;path=u.pathname+u.search}catch(e){}
-  $('dhost').textContent=host;$('dpath').textContent=path;
+  $('dhost').textContent=host;$('dpath').textContent=path;$('dpath').title=it.url;$('dhost').title=host;
   const st=$('dst');
   st.className='st '+it.status;
   st.title=LBL(it.status);
@@ -1639,6 +1664,7 @@ function detHeader(){
 async function showDetail(it){
   const same=D&&D.it===it;
   $('list').hidden=true;$('detail').hidden=false;
+  if(!same)groupIn();
   if(!same)D={it,filter:'all',q:'',proto:'',tok:0};
   $('dq').value=D.q;
   detHeader();
