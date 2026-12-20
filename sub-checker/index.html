@@ -422,12 +422,23 @@ dialog.cp textarea{height:6.5rem}
   .tools #purge,.tools #copy,.tools #add,.tools #rem,.tools .sp{order:6}
   .tools .sp{display:none}
   .tools .chips{margin-top:2px}
+  /* the detail bar is tall on a phone: keep one compact row and open the rest on demand */
+  #dfilters{display:none;align-items:center;justify-content:center;gap:6px}
+  body.f-collapsed #dfilters{display:inline-flex;flex:1 1 0;min-width:0}
+  body.f-collapsed #detail .tools:not(.more) .search{flex:1 1 0;min-width:0}
+  body.f-collapsed #detail .tools:not(.more) #dtest{flex:0 0 auto}
+  #dfilters em{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;padding:0 5px;border-radius:9px;display:none;place-items:center;background:var(--accent);color:var(--on-accent)}
+  #dfilters.on em{display:inline-grid}
+  #dmore{display:contents}
+  /* display:none, not display:contents on the wrapper: contents would still lay out its children */
+  body.f-collapsed #detail .tools:not(.more) #dmore>*{display:none}
   .btn{min-height:40px}
   .btn.ic{width:40px;height:40px}
   .btn.sm{min-height:32px;height:32px}
   .btn.sm.ic{width:32px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .stats .stat:last-child{grid-column:1/-1} /* no empty cell beside the odd 5th card */
+  /* an odd last card fills the row instead of leaving a hole (4 cards stay 2+2) */
+  .stats .stat:last-child:nth-child(odd){grid-column:1/-1}
 
   .stat{padding:11px 12px;border-radius:14px}
   .row{gap:8px;padding:0 8px}
@@ -693,10 +704,12 @@ mark{animation:markFlash .5s var(--ease-out) both}
   </div>
   <section class="stats" id="dstats"></section>
   <div class="bar"><i id="dprog"></i></div>
-  <div class="tools">
+  <div class="tools" id="dtools">
     <button type="button" class="btn pri" id="dtest"></button>
-    <div class="chips" id="dchips" style="flex:0 1 auto"></div>
     <div class="search"><span id="dsico"></span><input type="search" id="dq" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"></div>
+    <button type="button" class="btn" id="dfilters" aria-expanded="false" aria-controls="dmore"><span id="dfilico"></span><span data-i18n="filters">Filters</span><em id="dfiln"></em></button>
+    <div id="dmore">
+    <div class="chips" id="dchips" style="flex:0 1 auto"></div>
     <select id="dp" aria-label="Protocol" data-i18n-aria="protocol"></select>
     <select id="dsort" aria-label="Sort" data-i18n-aria="sort">
       <option value="" data-i18n="sort_def">Default</option>
@@ -707,6 +720,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
     </select>
     <button type="button" class="btn" id="dshare"><span id="dshico"></span><span data-i18n="share">Share</span></button>
     <small class="share-note" id="dshnote" data-i18n="share_note">The link shows the subscription address.</small>
+    </div>
   </div>
   <div class="test-note" id="testNote">
     <span class="ti" id="tni"></span>
@@ -1129,7 +1143,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  rem_copy:'Copy links',rem_all:'Restore all',rem_clear:'Clear list',rd_copy:'Copy new README',rd_dl:'Download README',rd_edit:'Edit on GitHub',
  readme_copied:'New README copied, {n} links removed',clear_confirm:'Clear the removed list? Do this after updating the README, otherwise README links will show up again.',
  d_missing:'Domain not found',d_failed:'DNS failed',d_total:'Total configs',d_valid:'Valid',d_invalid:'Invalid',d_resp:'Response',
- all_protos:'All protocols',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status', share:'Share',share_copied:'Link to this view copied',share_note:'The link shows the subscription address.',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
+ all_protos:'All protocols',filters:'Filters',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status', share:'Share',share_copied:'Link to this view copied',share_note:'The link shows the subscription address.',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
  n_unknown:'Unknown format',n_allbad:'All configs are invalid',n_invalid:'{n} invalid',n_html:'Returned an HTML page (not a subscription)',
  n_timeout:'No answer in time (10 s); the server may be slow, blocked or offline',n_network:'The browser could not connect; the site may be down, blocked or offline',n_cors:'The site answered, but the browser blocked the content (CORS)',n_http:'Server refused the request (HTTP {code})',
  i_addr_empty:'Empty address',i_addr_local:'Local address',i_addr_private:'Private address',i_addr_bad:'Invalid address',i_port_bad:'Invalid port',i_uuid_bad:'Invalid UUID',i_pass_empty:'Empty password',
@@ -1160,7 +1174,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  rem_copy:'کپی لینک‌ها',rem_all:'بازگردانی همه',rem_clear:'پاک‌کردن لیست',rd_copy:'کپی README جدید',rd_dl:'دانلود README',rd_edit:'ویرایش در GitHub',
  readme_copied:'README جدید کپی شد، {n} لینک حذف شد',clear_confirm:'لیست حذف‌شده‌ها پاک شود؟ این کار را بعد از آپدیت README انجام دهید، وگرنه لینک‌های README دوباره در لیست ظاهر می‌شوند.',
  d_missing:'دامنه ناموجود',d_failed:'DNS ناموفق',d_total:'کل کانفیگ‌ها',d_valid:'معتبر',d_invalid:'نامعتبر',d_resp:'پاسخ',
- all_protos:'همه پروتکل‌ها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت', share:'اشتراک‌گذاری',share_copied:'لینک این نما کپی شد',share_note:'لینک، آدرس سابسکریپشن را نشان می‌دهد.',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
+ all_protos:'همه پروتکل‌ها',filters:'فیلترها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت', share:'اشتراک‌گذاری',share_copied:'لینک این نما کپی شد',share_note:'لینک، آدرس سابسکریپشن را نشان می‌دهد.',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
  n_unknown:'فرمت ناشناخته',n_allbad:'همه کانفیگ‌ها نامعتبر',n_invalid:'{n} نامعتبر',n_html:'یک صفحه‌ی HTML برگرداند (نه سابسکریپشن)',
  n_timeout:'در مهلت ۱۰ ثانیه پاسخی نداد؛ شاید سرور کند، مسدود یا خاموش است',n_network:'مرورگر نتوانست وصل شود؛ شاید سایت خاموش، مسدود یا بدون اینترنت است',n_cors:'سایت پاسخ داد، اما مرورگر محتوا را مسدود کرد (CORS)',n_http:'سرور درخواست را رد کرد (HTTP {code})',
  i_addr_empty:'آدرس خالی',i_addr_local:'آدرس محلی',i_addr_private:'آدرس خصوصی',i_addr_bad:'آدرس نامعتبر',i_port_bad:'پورت نامعتبر',i_uuid_bad:'UUID نامعتبر',i_pass_empty:'رمز خالی',
@@ -1189,6 +1203,24 @@ const norm=s=>String(s??'').toLowerCase()
   .replace(/[۰-۹٠-٩]/g,d=>String(NORM_D.indexOf(d)%10))
   .replace(/\s+/g,' ').trim();
 const decUrl=u=>{try{return decodeURIComponent(u)}catch(e){return u}};
+/* the worker has typo(); the page needs the same one-edit fix for its highlight and its rows */
+const FIXW=['vmess','vless','trojan','shadowsocks','socks','hysteria','naive','wireguard','anytls','mieru','snell','juicity'];
+const edit1=(a,b)=>{
+  if(Math.abs(a.length-b.length)>1)return false;
+  const m=a.length,n=b.length;let i=0,j=0,bad=0;
+  while(i<m&&j<n&&bad<2){
+    if(a[i]===b[j]){i++;j++;continue}
+    bad++;
+    if(m>n)i++;else if(n>m)j++;else{i++;j++}
+  }
+  return bad+(m-i)+(n-j)<2;
+};
+const typo=t=>{
+  if(t.length<4||/\d/.test(t))return t;
+  for(const w of FIXW){if(w===t)return t;if(w.startsWith(t))return t}
+  for(const w of FIXW)if(edit1(t,w))return w;
+  return t;
+};
 const hasStar=q=>q.includes('*');
 const globHit=(h,t)=>{if(!t.includes('*'))return h.includes(t);const re=new RegExp(t.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'));return re.test(h)};
 const qMatch=(hay,q)=>{if(!q)return true;const h=norm(hay);return h.includes(q)||q.split(' ').every(t=>globHit(h,t))};
@@ -1234,6 +1266,7 @@ const IC={
   sun:P('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
   moon:P('<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>'),
   search:P('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
+  filter:P('<path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"/>'),
   gear:P('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),
   play:P('<path d="M6 4l14 8-14 8z"/>'),
   stop:P('<rect x="6" y="6" width="12" height="12" rx="2"/>'),
@@ -1275,6 +1308,9 @@ $('nclose').onclick=hideNudge;$('nstar').onclick=()=>{$('nudge').hidden=true;ls.
   try{const r=await fetch('https://api.github.com/repos/matrixteam403-hash/v2ray-sub');const j=await r.json();
     if(typeof j.stargazers_count==='number'){ls.set('sc_stars',{n:j.stargazers_count,t:Date.now()});setStars(j.stargazers_count)}}catch(e){}
 })();$('home').innerHTML=IC.home;$('sico').innerHTML=IC.search;$('dsico').innerHTML=IC.search;
+// a phone gets the compact bar with a Filters button; wider screens keep all controls in one row
+if(matchMedia('(max-width:600px)').matches)document.body.classList.add('f-collapsed');
+$('dfilico').innerHTML=IC.filter;
 $('back').innerHTML=IC.back;$('aboutBack').innerHTML=IC.back;$('dopen').innerHTML=IC.open;$('dre').innerHTML=IC.refresh;$('ddns').innerHTML=IC.globe;$('dcopy').innerHTML=IC.copy;
 
 /* theme */
@@ -1736,6 +1772,9 @@ async function detLoad(){
   box.style.height=r.count*DRH+'px';
   $('dwin').style.transform=`translateY(${first*DRH}px)`;
   $('dwin').innerHTML=r.rows.map(cRow).join('');
+  // the Filters button shows how many filters are on (here: the rows are drawn, so it is never stale)
+  const nfOn=(D.q?1:0)+(D.proto?1:0)+(D.filter!=='all'?1:0);
+  $('dfiln').textContent=nfOn||'';$('dfilters').classList.toggle('on',!!nfOn);
   // highlight the query in config names with text nodes, never by re-parsing HTML
   if(q)for(const el of $('dwin').querySelectorAll('b[data-hl]'))el.replaceChildren(markNode(el.textContent,q));
   const none=!r.count;
@@ -1779,6 +1818,7 @@ async function showDetail(it){
   // remember which row opened the detail (the row is redrawn, so keep its url, not the element)
   if(!same){const a=document.activeElement;lastOpener=a&&a.closest?a.closest('.row')?.dataset.u||null:null}
   $('list').hidden=true;$('detail').hidden=false;
+  setMore(false);
   if(!same)groupIn();
   if(!same)D={it,filter:'all',q:'',proto:'',sort:'',tok:0};
   $('dq').value=D.q;$('dsort').value=D.sort;$('dp').value=D.proto;
@@ -1885,6 +1925,12 @@ addEventListener('resize',()=>{if(!$('detail').hidden)detSched();else paintSched
 $('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){D.filter=D.filter===b.dataset.df&&b.dataset.df!=='all'?'all':b.dataset.df;detHeader();scrollTo(0,0);detSched()}};
 $('dq').oninput=e=>{D.q=e.target.value.trim();scrollTo(0,0);detSched()};
 $('dp').onchange=e=>{D.proto=e.target.value;scrollTo(0,0);detSched()};
+// a phone shows one compact row of the detail bar; the Filters button opens the rest
+const setMore=(on)=>{$('dtools').classList.toggle('more',on);$('dfilters').setAttribute('aria-expanded',on)};
+$('dfilters').onclick=()=>setMore(!$('dtools').classList.contains('more'));
+// compact again when the detail closes, or when the screen grows past the phone width
+$('back').addEventListener('click',()=>setMore(false));
+matchMedia('(max-width:600px)').addEventListener('change',e=>{if(!e.matches)setMore(false)});
 $('dre').onclick=e=>{const b=e.currentTarget;b.disabled=true;checkItem(D.it).finally(()=>{b.disabled=false})};
 function openGone(raw){
   const url=decUrl(raw);
