@@ -50,8 +50,10 @@ The checker in [`sub-checker/`](sub-checker/) is a static page, hosted on GitHub
 - **Remembers your view:** the filter and the sort order are kept per browser; the search text stays in the URL.
 - **Stays fast with big lists:** only the visible links are drawn, so a list of thousands of links scrolls smoothly.
 - **Honest network messages:** when the README cannot be loaded (offline, or a server that does not answer), the page says so in plain words and keeps working with the links it already has; it retries by itself when the network comes back. A hanging request gives up after 10 seconds in total (both tries share one deadline) instead of leaving "Loading…" forever.
-- **Tidy layout:** on small screens the five summary cards fill their grid with no empty cell, and the chips and config rows fade in with a short, soft animation (turned off when the system asks for less motion).
-- **Smooth view changes:** the list and the detail view fade and slide in, theme colours fade when you switch theme, and detail rows arrive as one soft group; all of this is turned off when the system asks for less motion.
+- **Tidy layout:** on small screens the five summary cards fill their grid with no empty cell, the filter chips come before the maintenance buttons on a phone, and the chips and config rows fade in with a short, soft animation (turned off when the system asks for less motion).
+- **Short in-app guide:** a Help link in the footer opens a short page (also at `#about`) with the three steps, the keyboard shortcuts and the privacy note; the back button or Esc returns to the list.
+- **Keyboard friendly:** every button has a name for screen readers, the search and sort fields show a focus ring, and after you close a link detail the next Tab starts again at the row you opened.
+- **Smooth view changes:** the list and the detail view fade and slide in, detail rows slide away before the view closes, theme colours fade when you switch theme, and detail rows arrive as one soft group; all of this is turned off when the system asks for less motion.
 - **Clear first steps:** the hero shows a short 3-step guide, and an empty list says what to do next (add a link, or start a check).
 - **Languages:** Persian (RTL, default) and English (LTR), remembered per browser.
 
