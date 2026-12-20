@@ -40,7 +40,7 @@ The checker in [`sub-checker/`](sub-checker/) is a static page, hosted on GitHub
 
 - **Reads many formats:** raw links, base64 lists, Clash / Mihomo YAML, sing-box and JSON, and HTML error pages (marked as invalid).
 - **Flags bad configs:** empty address, private or local address, bad port, bad UUID, unknown cipher, incomplete structure.
-- **Per-link detail:** protocol mix, config count, valid count, and a filterable config list with copy buttons.
+- **Per-link detail:** protocol mix, config count, valid count, and a filterable config list with copy buttons. A search in the detail view also highlights the matching text in each config name.
 - **Optional DNS check:** resolves config domains with DNS over HTTPS to find dead domains.
 - **Browser HTTPS probe:** shows which hosts answer (this is not a proxy test; see the note in the page).
 - **Privacy:** no upload, no account, and no tracking. The list and the removed links stay in your browser's local storage.

@@ -234,6 +234,11 @@ select option{background:var(--panel);color:var(--ink)}
 #list:not([hidden]),#detail:not([hidden]){animation:viewIn .28s var(--ease-out) both}
 @keyframes viewIn{from{opacity:0;transform:translateY(6px)}}
 .win .row,.win .c{animation:winIn .26s var(--ease-out) both}
+/* a short stagger makes a fresh list feel like it settles in; capped so late rows never wait */
+.win .row:nth-child(2){animation-delay:14ms}.win .row:nth-child(3){animation-delay:28ms}.win .row:nth-child(4){animation-delay:42ms}.win .row:nth-child(5){animation-delay:56ms}.win .row:nth-child(6){animation-delay:70ms}.win .row:nth-child(7){animation-delay:84ms}.win .row:nth-child(8){animation-delay:98ms}
+.win .row:nth-child(n+9){animation-delay:98ms}
+/* scrolling re-renders rows; do not replay the entrance there */
+.win.scrolling .row,.win.scrolling .c{animation:none}
 @keyframes winIn{from{opacity:0;transform:translateY(4px)}}
 .row{display:flex;align-items:center;gap:10px;height:48px;margin-bottom:6px;padding:0 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color var(--dur-fast),background var(--dur-fast)}
 .row:hover{border-color:var(--line-strong);background:var(--panel2)}
@@ -931,19 +936,24 @@ function workerMain(){
     }
     it.status='dead';it.note=last;it.ms=null;return summary(it);
   }
+  // the worker runs from its own source text, so it cannot see helpers defined outside workerMain
+  const globHit=(h,t)=>{if(!t.includes('*'))return h.includes(t);const re=new RegExp(t.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'));return re.test(h)};
   function filt(m){
     const it=store.get(m.url);if(!it)return[];
     const key=m.url+'|'+m.filter+'|'+(m.q||'')+'|'+(m.proto||'');
-    let a=cache.get(key);if(a)return a;
-    const q=norm(m.q||'');a=[];
+    if(cache.has(key))return cache.get(key);
+    const q=norm(m.q||'');let a=[];
     it.configs.forEach((c,i)=>{
       if(m.proto&&c.proto!==m.proto)return;
       if(m.filter&&m.filter!=='all'&&stOf(c)!==m.filter)return;
-      if(q){const hay=norm(c.name+' '+c.host+' '+c.proto);if(!hay.includes(q)&&!q.split(' ').every(t=>hay.includes(t)))return}
+      if(q){const hay=norm(c.name+' '+c.host+' '+c.proto);if(!hay.includes(q)&&!q.split(' ').every(t=>globHit(hay,t)))return}
       a.push(i);
     });
     if(it.tq)a.sort((x,y)=>rk(it.configs[x])-rk(it.configs[y]));
-    cache.set(key,a);return a;
+    // never cache while the subscription is still being parsed: a scroll-triggered load can run first
+    // and would then pin an empty result for this key
+    if(it.configs.length)cache.set(key,a);
+    return a;
   }
   async function handle(m){
     if(m.t==='check')return check(m);
@@ -1077,15 +1087,33 @@ const decUrl=u=>{try{return decodeURIComponent(u)}catch(e){return u}};
 const hasStar=q=>q.includes('*');
 const globHit=(h,t)=>{if(!t.includes('*'))return h.includes(t);const re=new RegExp(t.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'));return re.test(h)};
 const qMatch=(hay,q)=>{if(!q)return true;const h=norm(hay);return h.includes(q)||q.split(' ').every(t=>globHit(h,t))};
-function hl(s,q){s=String(s??'');if(!q)return esc(s);const n=norm(s),rs=[];
+/* ranges [start,end) of the query tokens inside s; overlapping ranges are merged */
+function matchRanges(s,q){
+  const n=norm(s),rs=[];
+  if(!q)return rs;
   for(const tok of new Set(norm(q).split(' ').filter(Boolean)))
     if(!tok.includes('*')){let j=0;while((j=n.indexOf(tok,j))>=0){rs.push([j,j+tok.length]);j+=tok.length}}
     else{const re=new RegExp(tok.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'),'g');for(const mm of n.matchAll(re))if(mm[0])rs.push([mm.index,mm.index+mm[0].length])}
-  if(!rs.length)return esc(s);
+  if(!rs.length)return rs;
   rs.sort((a,b)=>a[0]-b[0]);const mg=[rs[0]];
   for(const r of rs.slice(1)){const l=mg[mg.length-1];if(r[0]<=l[1])l[1]=Math.max(l[1],r[1]);else mg.push(r)}
+  return mg;
+}
+function hl(s,q){s=String(s??'');if(!q)return esc(s);
+  const mg=matchRanges(s,q);if(!mg.length)return esc(s);
   let out='',i=0;for(const [a,b] of mg){out+=esc(s.slice(i,a))+'<mark>'+esc(s.slice(a,b))+'</mark>';i=b}
   return out+esc(s.slice(i));}
+/* Safe highlight: plain text only, built with text nodes and <mark> elements (no innerHTML). */
+function markNode(s,q){
+  const f=document.createDocumentFragment(),str=String(s??''),mg=matchRanges(str,q);
+  let i=0;
+  for(const [a,b] of mg){
+    if(a>i)f.append(document.createTextNode(str.slice(i,a)));
+    const m=document.createElement('mark');m.textContent=str.slice(a,b);f.append(m);i=b;
+  }
+  if(i<str.length)f.append(document.createTextNode(str.slice(i)));
+  return f;
+}
 
 const P=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
 const IC={
@@ -1310,6 +1338,7 @@ function rowHtml(i,q){
       <button class="btn sm ic" data-a="more" data-menu title="${tr('more')}">${IC.more}</button>
     </div></article>`;
 }
+let lastStart=-1;
 function paint(){
   if($('list').hidden)return;
   const vl=$('vl');
@@ -1318,6 +1347,9 @@ function paint(){
   const cnt=Math.ceil(innerHeight/RH)+10;
   $('win').style.transform=`translateY(${start*RH}px)`;
   const q=norm($('q').value);
+  // a scroll just redraws the window: skip the entrance animation then, and restart it on a new list
+  const scrolling=lastStart>=0&&Math.abs(start-lastStart)<=8;lastStart=start;
+  $('win').classList.toggle('scrolling',scrolling);
   $('win').innerHTML=vis.slice(start,start+cnt).map(i=>rowHtml(i,q)).join('');
   if(!$('menu').hidden&&menuKey){const b=menuBtnNow();if(b)b.setAttribute('aria-expanded','true')}
 }
@@ -1550,7 +1582,7 @@ function cRow(r){
     ''):'';
   const ok=!r.bad&&!L?tag('ok',IC.tick,tr('valid')):'';
   return`<div class="c ${r.st==='dead'?'bad':''}"><span class="pr">${esc(r.proto)}</span>
-    <div class="cn"><b title="${esc(r.name)}">${esc(r.name||r.host)}</b><small>${esc(r.host)}${r.port?':'+r.port:''}</small></div>
+    <div class="cn"><b title="${esc(r.name)}" data-hl="${r.i}">${esc(r.name||r.host)}</b><small>${esc(r.host)}${r.port?':'+r.port:''}</small></div>
     ${r.net?`<span class="pr x">${esc(r.net)}</span>`:''}${r.sec?`<span class="pr x">${esc(r.sec)}</span>`:''}
     ${iss}${dt}${lv}${ok}
     <button class="btn sm ic" data-a="ccheck" data-i="${r.i}" title="${tr('check_domain')}">${IC.globe}</button>
@@ -1563,12 +1595,16 @@ async function detLoad(){
   const top=box.getBoundingClientRect().top+scrollY;
   const first=Math.max(0,Math.floor((scrollY-top)/DRH)-6);
   const lim=Math.ceil(innerHeight/DRH)+14;
-  const tok=++D.tok;
-  const r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,offset:first,limit:lim});
-  if(!D||tok!==D.tok)return;
+  const tok=++D.tok,q=D.q;
+  let r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,offset:first,limit:lim});
+  // the detail view must never stay empty: retry a failed reply (null) once, then give up quietly
+  if(!r){await new Promise(res=>setTimeout(res,250));if(!D||tok!==D.tok)return;r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,offset:first,limit:lim});}
+  if(!D||tok!==D.tok||!r)return; // a failed worker reply must not throw here
   box.style.height=r.count*DRH+'px';
   $('dwin').style.transform=`translateY(${first*DRH}px)`;
   $('dwin').innerHTML=r.rows.map(cRow).join('');
+  // highlight the query in config names with text nodes, never by re-parsing HTML
+  if(q)for(const el of $('dwin').querySelectorAll('b[data-hl]'))el.replaceChildren(markNode(el.textContent,q));
   const none=!r.count;
   $('dmsg').hidden=!none;
   if(none){
