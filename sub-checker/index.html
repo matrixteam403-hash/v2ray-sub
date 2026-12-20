@@ -648,6 +648,14 @@ mark{animation:markFlash .5s var(--ease-out) both}
     <div class="chips" id="dchips" style="flex:0 1 auto"></div>
     <div class="search"><span id="dsico"></span><input type="search" id="dq" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"></div>
     <select id="dp" aria-label="Protocol" data-i18n-aria="protocol"></select>
+    <select id="dsort" aria-label="Sort" data-i18n-aria="sort">
+      <option value="" data-i18n="sort_def">Default</option>
+      <option value="name" data-i18n="sort_name">Name</option>
+      <option value="proto" data-i18n="sort_proto">Protocol</option>
+      <option value="host" data-i18n="sort_host">Server</option>
+      <option value="status" data-i18n="sort_status">Status</option>
+    </select>
+    <button type="button" class="btn" id="dshare"><span id="dshico"></span><span data-i18n="share">Share</span></button>
   </div>
   <div class="test-note" id="testNote">
     <span class="ti" id="tni"></span>
@@ -956,7 +964,7 @@ function workerMain(){
   const globHit=(h,t)=>{if(!t.includes('*'))return h.includes(t);const re=new RegExp(t.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'));return re.test(h)};
   function filt(m){
     const it=store.get(m.url);if(!it)return[];
-    const key=m.url+'|'+m.filter+'|'+(m.q||'')+'|'+(m.proto||'');
+    const key=m.url+'|'+m.filter+'|'+(m.q||'')+'|'+(m.proto||'')+'|'+(m.sort||'');
     if(cache.has(key))return cache.get(key);
     const q=norm(m.q||'');let a=[];
     it.configs.forEach((c,i)=>{
@@ -966,6 +974,12 @@ function workerMain(){
       a.push(i);
     });
     if(it.tq)a.sort((x,y)=>rk(it.configs[x])-rk(it.configs[y]));
+    const by=(f,dir)=>a.sort((x,y)=>{const p=f(it.configs[x]),q2=f(it.configs[y]);return (p<q2?-1:p>q2?1:0)*dir});
+    const stRank=c=>{const s=stOf(c);return s==='alive'?0:s==='none'?1:2};
+    if(m.sort==='name')by(c=>(c.name||c.host).toLowerCase(),1);
+    else if(m.sort==='proto')by(c=>c.proto,1);
+    else if(m.sort==='host')by(c=>c.host,1);
+    else if(m.sort==='status')by(stRank,1);
     // never cache while the subscription is still being parsed: a scroll-triggered load can run first
     // and would then pin an empty result for this key
     if(it.configs.length)cache.set(key,a);
@@ -1042,7 +1056,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  rem_copy:'Copy links',rem_all:'Restore all',rem_clear:'Clear list',rd_copy:'Copy new README',rd_dl:'Download README',rd_edit:'Edit on GitHub',
  readme_copied:'New README copied, {n} links removed',clear_confirm:'Clear the removed list? Do this after updating the README, otherwise README links will show up again.',
  d_missing:'Domain not found',d_failed:'DNS failed',d_total:'Total configs',d_valid:'Valid',d_invalid:'Invalid',d_resp:'Response',
- all_protos:'All protocols',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
+ all_protos:'All protocols',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status',share:'Share',share_copied:'Link copied',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
  n_unknown:'Unknown format',n_allbad:'All configs are invalid',n_invalid:'{n} invalid',n_html:'Returned an HTML page (not a subscription)',
  i_addr_empty:'Empty address',i_addr_local:'Local address',i_addr_private:'Private address',i_addr_bad:'Invalid address',i_port_bad:'Invalid port',i_uuid_bad:'Invalid UUID',i_pass_empty:'Empty password',
  i_struct_partial:'Incomplete structure',i_ss_method:'Invalid cipher method',i_struct_bad:'Invalid structure',i_proto_unknown:'Unknown protocol',i_vmess_net:'Invalid network type',
@@ -1072,7 +1086,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  rem_copy:'کپی لینک‌ها',rem_all:'بازگردانی همه',rem_clear:'پاک‌کردن لیست',rd_copy:'کپی README جدید',rd_dl:'دانلود README',rd_edit:'ویرایش در GitHub',
  readme_copied:'README جدید کپی شد، {n} لینک حذف شد',clear_confirm:'لیست حذف‌شده‌ها پاک شود؟ این کار را بعد از آپدیت README انجام دهید، وگرنه لینک‌های README دوباره در لیست ظاهر می‌شوند.',
  d_missing:'دامنه ناموجود',d_failed:'DNS ناموفق',d_total:'کل کانفیگ‌ها',d_valid:'معتبر',d_invalid:'نامعتبر',d_resp:'پاسخ',
- all_protos:'همه پروتکل‌ها',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
+ all_protos:'همه پروتکل‌ها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت',share:'اشتراک‌گذاری',share_copied:'لینک کپی شد',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
  n_unknown:'فرمت ناشناخته',n_allbad:'همه کانفیگ‌ها نامعتبر',n_invalid:'{n} نامعتبر',n_html:'یک صفحه‌ی HTML برگرداند (نه سابسکریپشن)',
  i_addr_empty:'آدرس خالی',i_addr_local:'آدرس محلی',i_addr_private:'آدرس خصوصی',i_addr_bad:'آدرس نامعتبر',i_port_bad:'پورت نامعتبر',i_uuid_bad:'UUID نامعتبر',i_pass_empty:'رمز خالی',
  i_struct_partial:'ساختار ناقص',i_ss_method:'روش رمزنگاری نامعتبر',i_struct_bad:'ساختار نامعتبر',i_proto_unknown:'پروتکل نامشخص',i_vmess_net:'نوع شبکه نامعتبر',
@@ -1605,7 +1619,7 @@ function cRow(r){
     ''):'';
   const ok=!r.bad&&!L?tag('ok',IC.tick,tr('valid')):'';
   return`<div class="c ${r.st==='dead'?'bad':''}"><span class="pr">${esc(r.proto)}</span>
-    <div class="cn"><b title="${esc(r.name)}" data-hl="${r.i}">${esc(r.name||r.host)}</b><small>${esc(r.host)}${r.port?':'+r.port:''}</small></div>
+    <div class="cn"><b title="${esc(r.name||r.host)}" data-hl="${r.i}">${esc(r.name||r.host)}</b><small>${esc(r.host)}${r.port?':'+r.port:''}</small></div>
     ${r.net?`<span class="pr x">${esc(r.net)}</span>`:''}${r.sec?`<span class="pr x">${esc(r.sec)}</span>`:''}
     ${iss}${dt}${lv}${ok}
     <button class="btn sm ic" data-a="ccheck" data-i="${r.i}" title="${tr('check_domain')}">${IC.globe}</button>
@@ -1621,9 +1635,9 @@ async function detLoad(){
   const first=Math.max(0,Math.floor((scrollY-top)/DRH)-6);
   const lim=Math.ceil(innerHeight/DRH)+14;
   const tok=++D.tok,q=D.q;
-  let r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,offset:first,limit:lim});
+  let r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,sort:D.sort,offset:first,limit:lim});
   // the detail view must never stay empty: retry a failed reply (null) once, then give up quietly
-  if(!r){await new Promise(res=>setTimeout(res,250));if(!D||tok!==D.tok)return;r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,offset:first,limit:lim});}
+  if(!r){await new Promise(res=>setTimeout(res,250));if(!D||tok!==D.tok)return;r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,sort:D.sort,offset:first,limit:lim});}
   if(!D||tok!==D.tok||!r)return; // a failed worker reply must not throw here
   box.style.height=r.count*DRH+'px';
   $('dwin').style.transform=`translateY(${first*DRH}px)`;
@@ -1665,8 +1679,9 @@ async function showDetail(it){
   const same=D&&D.it===it;
   $('list').hidden=true;$('detail').hidden=false;
   if(!same)groupIn();
-  if(!same)D={it,filter:'all',q:'',proto:'',tok:0};
-  $('dq').value=D.q;
+  if(!same)D={it,filter:'all',q:'',proto:'',sort:'',tok:0};
+  $('dq').value=D.q;$('dsort').value=D.sort;
+  $('dshare').hidden=![...byUrl.values()].some(x=>x===it);
   detHeader();
   // the sticky header covers the top of the page, so scroll the detail under it (not the hero into view)
   scrollTo({top:$('detail').getBoundingClientRect().top+scrollY-$('siteHeader').offsetHeight-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -1738,13 +1753,21 @@ $('dcopy').onclick=e=>{
     mk(tr('d_alive'),IC.okc,it.alive||0,{filter:'alive'},'alive-configs.txt'),
     mk(tr('d_dead'),IC.xc,it.dead||0,{filter:'dead'},'dead-configs.txt'),
     mk(tr('m_all'),IC.list,it.total,{filter:'all'},'all-configs.txt'),
-    mk(tr('m_view'),IC.search,null,{filter:D.filter,q:D.q,proto:D.proto},'view-configs.txt')
+    mk(tr('m_view'),IC.search,null,{filter:D.filter,q:D.q,proto:D.proto,sort:D.sort},'view-configs.txt')
   ]);
+};
+$('dsort').onchange=e=>{D.sort=e.target.value;scrollTo(0,0);detSched();syncHash()};
+$('dshare').onclick=()=>{
+  const it=D.it,q=D.q;
+  let h='#v='+encodeURIComponent(it.url);if(q)h+='&q='+encodeURIComponent(q);
+  const u=location.origin+location.pathname+h;
+  history.replaceState(null,'',h);
+  copyText(u,tr('share_copied'));
 };
 $('dwin').onclick=async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const i=+b.dataset.i;
-  if(b.dataset.a==='ccopy'){const r=await call({t:'raws',url:D.it.url,idx:i});copyText(r.text)}
+  if(b.dataset.a==='ccopy'){b.disabled=true;const r=await call({t:'raws',url:D.it.url,idx:i});await copyText(r.text);b.innerHTML=IC.tick;b.classList.add('ok');setTimeout(()=>{b.innerHTML=IC.copy;b.classList.remove('ok');b.disabled=false},1200)}
   else if(b.dataset.a==='ccheck')runDns([i]);
 };
 
@@ -1786,6 +1809,7 @@ function applyLang(){
   $('remCopy').innerHTML=IC.copy+tr('rem_copy');$('remAll').innerHTML=IC.undo+tr('rem_all');$('remClear').innerHTML=IC.trash+tr('rem_clear');
   $('rdCopy').innerHTML=IC.copy+tr('rd_copy');$('rdDl').innerHTML=IC.dl+tr('rd_dl');$('rdEdit').innerHTML=IC.open+tr('rd_edit');
   $('tni').innerHTML=IC.alert;
+  $('dshico').innerHTML=IC.copy;
   closeMenu();render();remRender();
   if(D){detHeader();detSched()}
 }
