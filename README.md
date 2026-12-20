@@ -11,7 +11,7 @@ A curated collection of **853 free public V2Ray / Xray / sing-box subscription l
 
 Paste a subscription link into your client and import many **VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC** configs at once. Works with v2rayNG, Hiddify, Husi, NekoBox, Streisand, V2Box, v2rayN, NekoRay, Clash Verge and more.
 
-**Original snapshot: 2026/11/30.** On 2026/12/07, 872 of 887 links responded with recognizable content and 15 were empty. This was not a proxy connectivity or safety test.
+**Original snapshot: 2026/11/30.** On 2026/12/07, 872 of 887 links responded with recognizable content and 15 were empty. This was not a proxy connectivity or safety test. Counts below change as links are added or removed; see [docs/health-check-2026-12-07.md](docs/health-check-2026-12-07.md) for the full result.
 
 > Maintained by **Matrix Team**. Based on [mehdirzfx/v2ray-sub](https://github.com/mehdirzfx/v2ray-sub); the original Apache-2.0 license and upstream credits are retained.
 
@@ -28,16 +28,43 @@ Paste a subscription link into your client and import many **VLESS, VMess, Troja
 ## Features
 
 - Search, filter, sort, copy and inspect public subscription links.
-- Persian / English interface, responsive layout, and dark / light mode.
+- Persian / English interface, responsive layout from 320px phones to wide desktops, and dark / light mode.
 - Accessible by keyboard: visible focus rings, ARIA labels, `prefers-reduced-motion` support, and a `/` shortcut that jumps to the search box.
 - Indigo Matrix theme with local Vazirmatn fonts; no external CDN.
 - Daily automated link-content checks with conservative removal thresholds.
 - Maintainer report and source attribution; no guarantee of proxy connectivity, speed, or privacy.
 
+## The subscription checker
+
+The checker in [`sub-checker/`](sub-checker/) is a static page, hosted on GitHub Pages. It reads every link in this README directly in your browser.
+
+- **Reads many formats:** raw links, base64 lists, Clash / Mihomo YAML, sing-box and JSON, and HTML error pages (marked as invalid).
+- **Flags bad configs:** empty address, private or local address, bad port, bad UUID, unknown cipher, incomplete structure.
+- **Per-link detail:** protocol mix, config count, valid count, and a filterable config list with copy buttons.
+- **Optional DNS check:** resolves config domains with DNS over HTTPS to find dead domains.
+- **Browser HTTPS probe:** shows which hosts answer (this is not a proxy test; see the note in the page).
+- **Privacy:** no upload, no account, and no tracking. The list and the removed links stay in your browser's local storage.
+- **Shareable view:** the search text is kept in the URL (`#q=`), and a link to one subscription opens as `#v=`.
+- **List tools:** add or remove links, restore removed ones, and rebuild the README with the removed links taken out.
+- **Languages:** Persian (RTL, default) and English (LTR), remembered per browser.
+
+**How to use it:** open [matrixteam.cv/v2ray-sub/sub-checker](https://matrixteam.cv/v2ray-sub/sub-checker/), press *Start check*, then use the chips to show only alive, weak or problematic links. Open any link to see its configs.
+
+**Run it locally:**
+
+```bash
+cd sub-checker
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+**Limits:** the browser cannot open a raw TCP or UDP connection, so a result is not proof that a proxy works. CORS, TLS, filtering and browser limits can also cause a failure. Test real connections in a client.
+
 ## Table of Contents
 
 - [Matrix Sub — Free V2Ray Subscription Links](#matrix-sub--free-v2ray-subscription-links-vless-vmess-trojan-shadowsocks-hysteria2-and-clash)
   - [Table of Contents](#table-of-contents)
+  - [The subscription checker](#the-subscription-checker)
   - [How to Use These Subscription Links](#how-to-use-these-subscription-links)
   - [Supported Protocols](#supported-protocols)
   - [Compatible Clients](#compatible-clients)

@@ -8,28 +8,28 @@
 <meta name="keywords" content="v2ray sub checker, subscription link tester, free v2ray subscription, vless, vmess, trojan, shadowsocks, hysteria2, clash, چک لینک ساب, کانفیگ رایگان v2ray">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Matrix Team">
-<meta name="theme-color" content="#0c0d0d">
 <link rel="canonical" href="https://matrixteam.cv/v2ray-sub/sub-checker/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M17 33l10 10 20-23' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matrix Sub">
-<meta property="og:title" content="V2Ray Sub Checker – Test Subscription Links Online (VLESS, VMess, Trojan)">
-<meta property="og:description" content="Test every V2Ray subscription link: alive or dead, and how many VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and Clash configs it has. Free, runs in your browser.">
+<meta property="og:title" id="ogTitle" content="V2Ray Sub Checker – Test Subscription Links Online (VLESS, VMess, Trojan)">
+<meta property="og:description" id="ogDesc" content="Test every V2Ray subscription link: alive or dead, and how many VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and Clash configs it has. Free, runs in your browser.">
 <meta property="og:url" content="https://matrixteam.cv/v2ray-sub/sub-checker/">
 <meta property="og:image" content="https://matrixteam.cv/v2ray-sub/sub-checker/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sub Checker – test V2Ray subscription links online">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" id="ogLocale" content="en_US">
 <meta property="og:locale:alternate" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="V2Ray Sub Checker – Test Subscription Links Online (VLESS, VMess, Trojan)">
-<meta name="twitter:description" content="Test every V2Ray subscription link: alive or dead, and config counts per protocol. Free, in your browser.">
+<meta name="twitter:title" id="twTitle" content="V2Ray Sub Checker – Test Subscription Links Online (VLESS, VMess, Trojan)">
+<meta name="twitter:description" id="twDesc" content="Test every V2Ray subscription link: alive or dead, and config counts per protocol. Free, in your browser.">
 <meta name="twitter:image" content="https://matrixteam.cv/v2ray-sub/sub-checker/og-image.png">
 <meta name="twitter:image:alt" content="Sub Checker – test V2Ray subscription links online">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://matrixteam.cv/v2ray-sub/sub-checker/#app", "name": "Matrix Sub", "alternateName": ["Sub Checker", "چکر لینک ساب V2Ray"], "url": "https://matrixteam.cv/v2ray-sub/sub-checker/", "description": "Free online V2Ray subscription link checker. Inspect public subscription links and their configuration formats. Browser and network limitations apply; results do not guarantee a working or safe proxy. چک کردن لینک ساب v2ray و کانفیگ رایگان: سالم یا خراب، تعداد کانفیگ‌ها.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["en", "fa"], "image": "https://matrixteam.cv/v2ray-sub/sub-checker/og-image.png", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Matrix Team", "url": "https://github.com/matrixteam403-hash"}, "isBasedOn": "https://github.com/mehdirzfx/v2ray-sub", "keywords": "v2ray subscription checker, sub link tester, vless, vmess, trojan, shadowsocks, hysteria2, clash, free v2ray configs"}, {"@type": "WebSite", "@id": "https://matrixteam.cv/v2ray-sub/sub-checker/#site", "url": "https://matrixteam.cv/v2ray-sub/sub-checker/", "name": "Matrix Sub", "inLanguage": ["en", "fa"]}]}</script>
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="themeColor" content="#0c0d0d">
 <script>(function(){var d=document.documentElement;try{d.dataset.theme=localStorage.getItem('sc_theme')||'dark'}catch(e){d.dataset.theme='dark'}
 try{if(localStorage.getItem('sc_lang')==='en'){d.lang='en';d.dir='ltr'}}catch(e){}})()</script>
 <style>
@@ -436,6 +436,8 @@ dialog.cp textarea{height:6.5rem}
 .row:focus-within,.c:focus-within{border-color:var(--accent)}
 .chip:focus-visible,.btn:focus-visible,.header-link:focus-visible,.hero-action:focus-visible{outline-offset:2px}
 .stat b i svg{width:.95em;height:.95em}
+.hero-feats li{align-items:flex-start}
+.hero-feats svg{margin-top:4px}
 @media(max-width:600px){
   .hero-feats{gap:4px 12px;font-size:11.5px;margin-top:14px}
   .hero-stats span{font-size:10px;padding:4px 9px}
@@ -457,6 +459,52 @@ mark{background:color-mix(in srgb,var(--accent) 32%,transparent);color:inherit;b
 .totop svg{width:18px;height:18px}
 .msg svg{width:26px;height:26px;display:block;margin:0 auto 8px;opacity:.6}
 .kbd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border:1px solid var(--line-strong);border-radius:5px;font:700 10px Arial,sans-serif;color:var(--muted)}
+
+/* ---- motion layer: gentle entrance and live feedback ---- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes softPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c,var(--accent)) 34%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
+@keyframes shimmer{from{background-position:-160% 0}to{background-position:260% 0}}
+.hero-copy{animation:fadeUp .55s var(--ease-out) both}
+.hero-art{animation:fadeUp .65s var(--ease-out) .08s both}
+.art-orbit.outer{animation:orbitSpin 46s linear infinite}
+.art-orbit.inner{animation:orbitSpin 30s linear infinite reverse}
+@keyframes orbitSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.art-card{transition:transform .35s var(--ease-out),box-shadow var(--dur-base)}
+.art-main{animation:floatY 6.5s ease-in-out infinite}
+@keyframes floatY{0%,100%{transform:translate(-50%,-50%) rotate(-8deg)}50%{transform:translate(-50%,calc(-50% - 7px)) rotate(-8deg)}}
+.art-a{animation:floatY2 7s ease-in-out .4s infinite}
+.art-b{animation:floatY2 8s ease-in-out 1.1s infinite}
+.art-c{animation:floatY2 7.5s ease-in-out .8s infinite}
+.art-d{animation:floatY2 8.5s ease-in-out .2s infinite}
+@keyframes floatY2{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.art-dot.dot-one{animation:twinkle 3.4s ease-in-out infinite}
+.art-dot.dot-two{animation:twinkle 4.2s ease-in-out 1s infinite}
+@keyframes twinkle{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
+.stat{animation:popIn .32s var(--ease-out) both}
+.stat:nth-child(2){animation-delay:.04s}.stat:nth-child(3){animation-delay:.08s}.stat:nth-child(4){animation-delay:.12s}.stat:nth-child(5){animation-delay:.16s}
+.stat b{transition:color var(--dur-base)}
+.row{animation:fadeUp .24s var(--ease-out) both}
+.row:hover{transform:translateY(-1px);box-shadow:0 8px 22px -16px rgba(0,0,0,.6)}
+.row,.c{transition:border-color var(--dur-fast),background var(--dur-fast),transform var(--dur-fast),box-shadow var(--dur-fast)}
+.st.pending,.st.checking{--c:var(--mute)}
+.st.pending svg{animation:softPulse 2.2s ease-in-out infinite}
+.checking .st svg,.st.checking svg{animation:sp .9s linear infinite}
+.chip{transition:all var(--dur-fast) var(--ease-out)}
+.chip.on{animation:popIn .2s var(--ease-out) both}
+.bar i{background-image:linear-gradient(90deg,var(--accent-deep),var(--accent),var(--accent2),var(--accent));background-size:200% 100%;animation:shimmer 2.4s linear infinite}
+.msg{animation:fadeUp .3s var(--ease-out) both}
+mark{animation:markFlash .5s var(--ease-out) both}
+@keyframes markFlash{from{background-color:transparent}to{background-color:color-mix(in srgb,var(--accent) 32%,transparent)}}
+.menu:not([hidden]){animation:popIn .16s var(--ease-out) both;transform-origin:top left}
+.toast.on{animation:rise .22s var(--ease-out)}
+.btn.pri{border-radius:11px}
+.btn.pri:hover{box-shadow:0 10px 26px -10px #4f46e5}
+.hero-action.primary{box-shadow:0 10px 24px -14px rgba(165,180,252,.9)}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy,.hero-art,.stat,.row,.chip.on,.msg,mark,.menu:not([hidden]),.toast.on,.art-main,.art-a,.art-b,.art-c,.art-d,.art-orbit,.art-dot,.st.pending svg,.bar i{animation:none!important}
+  .row:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -684,7 +732,7 @@ function workerMain(){
       if(!id&&proto==='snell')id=q.get('psk')||'';
       if(!id&&proto==='wireguard')id=q.get('privatekey')||q.get('private_key')||'';
       const c=mk(proto,raw,name,g[2],g[3],id);
-      c.net=q.get('type')||q.get('network')||'';c.sec=q.get('security')||(proto==='trojan'||proto==='hysteria2'||proto==='hysteria'||proto==='tuic'||proto==='anytls'||proto==='juicity'||proto==='snell'||proto==='naive'?'tls':'');c.sni=q.get('sni')||q.get('peer')||q.get('host')||q.get('servername')||'';c.udp=c.udp||c.net==='kcp'||c.net==='quic';return c;
+      c.net=String(q.get('type')||q.get('network')||'').toLowerCase();c.sec=q.get('security')||(proto==='trojan'||proto==='hysteria2'||proto==='hysteria'||proto==='tuic'||proto==='anytls'||proto==='juicity'||proto==='snell'||proto==='naive'?'tls':'');c.sni=q.get('sni')||q.get('peer')||q.get('host')||q.get('servername')||'';c.udp=c.udp||c.net==='kcp'||c.net==='quic';return c;
     }catch(e){const c=mk(proto,raw,name,'',0,'');c.issues=['struct_bad'];return c}
   }
   function scanLinks(t){
@@ -703,7 +751,7 @@ function workerMain(){
     const u=o.users&&o.users[0];
     const id=o.uuid||o.id||o.password||o.private_key||o.privatekey||o.psk||(u&&(u.uuid||u.id||u.password||u.name))||'';
     const c=mk(proto||'?',JSON.stringify(o),o.name||o.tag||'',o.server||o.address||o.peer||o.host,o.port||o.server_port,id);
-    c.net=o.network||o.net||o.transport||'';c.sni=o.servername||o.sni||o.peer||o.host||'';c.sec=(o.tls===true||o.tls==='true')?'tls':(o.security||'');
+    c.net=String(o.network||o.net||o.transport||'').toLowerCase();c.sni=o.servername||o.sni||o.peer||o.host||'';c.sec=(o.tls===true||o.tls==='true')?'tls':(o.security||'');
     if(proto==='ss'&&o.method&&!SS_CIPHERS.has(String(o.method).toLowerCase()))c.issues.push('ss_method');
     if(!proto)c.issues.push('proto_unknown');return c;
   }
@@ -1053,7 +1101,9 @@ $('back').innerHTML=IC.back;$('dopen').innerHTML=IC.open;$('dre').innerHTML=IC.r
 /* theme */
 const eff=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 const themeIcon=()=>{$('theme').innerHTML=eff()==='dark'?IC.sun:IC.moon};
-$('theme').onclick=()=>{const t=eff()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sc_theme',t)}catch(e){}themeIcon()};
+$('theme').onclick=()=>{const t=eff()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sc_theme',t)}catch(e){}themeIcon();syncThemeColor()};
+function syncThemeColor(){const m=$('themeColor');if(m)m.content=eff()==='dark'?'#0c0d0d':'#f4f5f8'}
+syncThemeColor();
 matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',themeIcon);
 themeIcon();
 
@@ -1068,7 +1118,8 @@ const call=m=>new Promise(res=>{m.id=++mid;pend.set(m.id,res);wk.postMessage(m)}
 let items=[],byUrl=new Map(),vis=[],removed=new Set(ls.get('sc_removed',[])),extras=ls.get('sc_extra',[]);
 let T=null,loadState='loading',running=false,stopReq=false,filter='all',dnsOn=ls.get('sc_dns',false),listY=0,D=null;
 $('dnsOn').checked=dnsOn;
-$('hero-run').addEventListener('click',()=>{document.getElementById('list').scrollIntoView({behavior:'smooth'});document.getElementById('run').click()});
+const REDUCE=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('hero-run').addEventListener('click',()=>{document.getElementById('list').scrollIntoView({behavior:REDUCE()?'auto':'smooth'});document.getElementById('run').click()});
 
 /* helpers */
 let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -1201,9 +1252,8 @@ function computeVis(){
   else if(s==='st')v.sort((a,b)=>ORD[a.status]-ORD[b.status]);
   vis=v;
 }
-function rowHtml(i){
+function rowHtml(i,q){
   let host=i.url,path='';try{const u=new URL(i.fetchUrl);host=u.host;path=u.pathname+u.search}catch(e){}
-  const q=norm($('q').value);
   const pr=Object.entries(i.protos||{}).slice(0,3).map(([k,x])=>`<span class="pr">${esc(k)} ${nf(x)}</span>`).join('');
   const m=i.total?`<span class="v" title="${tr('valid')}">${IC.tick}${nf(i.valid)}</span><span class="t" title="${tr('total_cfg')}">${IC.list}${nf(i.total)}</span>`:'';
   const ms=i.ms!=null?`<span class="ms">${nf(i.ms)}ms</span>`:'';
@@ -1225,7 +1275,8 @@ function paint(){
   const start=Math.max(0,Math.floor((scrollY-top)/RH)-4);
   const cnt=Math.ceil(innerHeight/RH)+10;
   $('win').style.transform=`translateY(${start*RH}px)`;
-  $('win').innerHTML=vis.slice(start,start+cnt).map(rowHtml).join('');
+  const q=norm($('q').value);
+  $('win').innerHTML=vis.slice(start,start+cnt).map(i=>rowHtml(i,q)).join('');
   if(!$('menu').hidden&&menuKey){const b=menuBtnNow();if(b)b.setAttribute('aria-expanded','true')}
 }
 function render(){
@@ -1533,7 +1584,8 @@ syncTop();
 document.addEventListener('keydown',e=>{
   const t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
   if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('detail').hidden?$('q').focus():$('dq').focus()}
-  else if(e.key==='Escape'&&t&&t.id==='q'&&t.value){t.value='';render();t.blur()}
+  else if(e.key==='Escape'&&t&&t.id==='q'&&t.value){t.value='';syncHash();render();t.blur()}
+  else if(e.key==='Escape'&&t&&t.id==='dq'&&t.value){t.value='';D&&(D.q='');detSched()}
 });
 addEventListener('resize',()=>{if(!$('detail').hidden)detSched();else paintSched()});
 
@@ -1590,9 +1642,14 @@ $('dtest').onclick=runTest;
 document.querySelectorAll('#detail .dh .act button,#detail .dh .act a').forEach(b=>b.classList.add('sticky-act'));
 
 /* init */
+const setMeta=(id,v)=>{const m=$(id);if(m){if(m.tagName==='META')m.content=v;else m.textContent=v}};
 function applyLang(){
   const d=document.documentElement;d.lang=lang;d.dir=lang==='fa'?'rtl':'ltr';
   document.title=tr('doc_title');
+  setMeta('ogTitle',tr('doc_title'));setMeta('twTitle',tr('doc_title'));
+  setMeta('ogDesc',tr('hero_desc')+' '+tr('trust_note'));setMeta('twDesc',tr('hero_desc'));
+  setMeta('ogLocale',lang==='fa'?'fa_IR':'en_US');
+  const dm=document.querySelector('meta[name=description]');if(dm)dm.content=tr('hero_desc')+' '+tr('list_sub')+' '+tr('trust_note');
   document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=tr(e.dataset.i18n)});
   document.querySelectorAll('[data-i18n-ph]').forEach(e=>{e.placeholder=tr(e.dataset.i18nPh)});
   document.querySelectorAll('[data-i18n-title]').forEach(e=>{e.title=tr(e.dataset.i18nTitle)});
