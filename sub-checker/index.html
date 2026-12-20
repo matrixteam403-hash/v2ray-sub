@@ -1103,6 +1103,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  d_missing:'Domain not found',d_failed:'DNS failed',d_total:'Total configs',d_valid:'Valid',d_invalid:'Invalid',d_resp:'Response',
  all_protos:'All protocols',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status',share:'Share',share_copied:'Link to this view copied',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
  n_unknown:'Unknown format',n_allbad:'All configs are invalid',n_invalid:'{n} invalid',n_html:'Returned an HTML page (not a subscription)',
+ n_timeout:'No answer in time (10 s); the server may be slow, blocked or offline',n_network:'The browser could not connect; the site may be down, blocked or offline',n_cors:'The site answered, but the browser blocked the content (CORS)',n_http:'Server refused the request (HTTP {code})',
  i_addr_empty:'Empty address',i_addr_local:'Local address',i_addr_private:'Private address',i_addr_bad:'Invalid address',i_port_bad:'Invalid port',i_uuid_bad:'Invalid UUID',i_pass_empty:'Empty password',
  i_struct_partial:'Incomplete structure',i_ss_method:'Invalid cipher method',i_struct_bad:'Invalid structure',i_proto_unknown:'Unknown protocol',i_vmess_net:'Invalid network type',
  copy_cfg:'Copy config',check_domain:'Check domain',
@@ -1133,6 +1134,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  d_missing:'دامنه ناموجود',d_failed:'DNS ناموفق',d_total:'کل کانفیگ‌ها',d_valid:'معتبر',d_invalid:'نامعتبر',d_resp:'پاسخ',
  all_protos:'همه پروتکل‌ها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت',share:'اشتراک‌گذاری',share_copied:'لینک این نما کپی شد',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
  n_unknown:'فرمت ناشناخته',n_allbad:'همه کانفیگ‌ها نامعتبر',n_invalid:'{n} نامعتبر',n_html:'یک صفحه‌ی HTML برگرداند (نه سابسکریپشن)',
+ n_timeout:'در مهلت ۱۰ ثانیه پاسخی نداد؛ شاید سرور کند، مسدود یا خاموش است',n_network:'مرورگر نتوانست وصل شود؛ شاید سایت خاموش، مسدود یا بدون اینترنت است',n_cors:'سایت پاسخ داد، اما مرورگر محتوا را مسدود کرد (CORS)',n_http:'سرور درخواست را رد کرد (HTTP {code})',
  i_addr_empty:'آدرس خالی',i_addr_local:'آدرس محلی',i_addr_private:'آدرس خصوصی',i_addr_bad:'آدرس نامعتبر',i_port_bad:'پورت نامعتبر',i_uuid_bad:'UUID نامعتبر',i_pass_empty:'رمز خالی',
  i_struct_partial:'ساختار ناقص',i_ss_method:'روش رمزنگاری نامعتبر',i_struct_bad:'ساختار نامعتبر',i_proto_unknown:'پروتکل نامشخص',i_vmess_net:'نوع شبکه نامعتبر',
  copy_cfg:'کپی کانفیگ',check_domain:'بررسی دامنه',
@@ -1145,7 +1147,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
 const tr=(k,p)=>{let v=I18N[lang][k]??I18N.en[k]??k;if(p)for(const x in p)v=v.replace('{'+x+'}',p[x]);return v};
 const renderFeats=()=>{$('heroFeats').innerHTML=['feat_read','feat_local','feat_filter','feat_detail'].map(k=>`<li>${IC.tick}<span>${esc(tr(k))}</span></li>`).join('')};
 const nf=n=>Number(n).toLocaleString(lang==='fa'?'fa-IR':'en-US');
-const noteText=n=>{if(!n)return'';if(n==='unknown')return tr('n_unknown');if(n==='allbad')return tr('n_allbad');if(n==='html')return tr('n_html');const m=n.match(/^bad:(\d+)$/);return m?tr('n_invalid',{n:nf(m[1])}):n};
+const noteText=n=>{if(!n)return'';if(n==='unknown')return tr('n_unknown');if(n==='allbad')return tr('n_allbad');if(n==='html')return tr('n_html');if(n==='timeout')return tr('n_timeout');if(n==='network')return tr('n_network');if(n==='CORS')return tr('n_cors');const m=n.match(/^bad:(\d+)$/);if(m)return tr('n_invalid',{n:nf(m[1])});const h=n.match(/^HTTP (\d+)$/);return h?tr('n_http',{code:h[1]}):n};
 const issueText=c=>tr('i_'+c);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
