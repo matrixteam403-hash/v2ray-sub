@@ -216,7 +216,7 @@ html[dir=rtl] .hero:before{-webkit-mask-image:radial-gradient(85% 90% at 35% 50%
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-deep),var(--accent));transition:width .25s}
 
 .tools{position:sticky;top:70px;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;margin:0 0 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px}
-.search{position:relative;flex:1 1 12rem}
+.search{position:relative;flex:1 1 12rem;display:flex;align-items:center;gap:8px}
 .search svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
 input[type=search],select,textarea{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:11px;height:40px;padding:0 12px;transition:border-color var(--dur-fast),box-shadow var(--dur-fast)}
 input[type=search]:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -547,8 +547,9 @@ mark{background:color-mix(in srgb,var(--accent) 32%,transparent);color:inherit;b
 .art-dot.dot-one{animation:twinkle 3.4s ease-in-out infinite}
 .art-dot.dot-two{animation:twinkle 4.2s ease-in-out 1s infinite}
 @keyframes twinkle{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
-.stat{animation:popIn .32s var(--ease-out) both}
-.stat:nth-child(2){animation-delay:.04s}.stat:nth-child(3){animation-delay:.08s}.stat:nth-child(4){animation-delay:.12s}.stat:nth-child(5){animation-delay:.16s}
+/* the pop plays once per first paint: re-renders while checking must not restart it */
+.stats-in .stat{animation:popIn .32s var(--ease-out) both}
+.stats-in .stat:nth-child(2){animation-delay:.04s}.stats-in .stat:nth-child(3){animation-delay:.08s}.stats-in .stat:nth-child(4){animation-delay:.12s}.stats-in .stat:nth-child(5){animation-delay:.16s}
 .stat b{transition:color var(--dur-base)}
 .row{animation:fadeUp .24s var(--ease-out) both}
 .row:hover{transform:translateY(-1px)}
@@ -589,7 +590,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
 .btn.pri:hover{box-shadow:0 10px 26px -10px #4f46e5}
 .hero-action.primary{box-shadow:0 10px 24px -14px rgba(165,180,252,.9)}
 @media(prefers-reduced-motion:reduce){
-  .hero-copy,.hero-art,.stat,.row,.win .row,.win .c,#dwin.fade-out,#list:not([hidden]),#detail:not([hidden]),#about:not([hidden]),.chip.on,.msg,mark,.menu:not([hidden]),.toast.on,.art-main,.art-a,.art-b,.art-c,.art-d,.art-orbit,.art-dot,.st.pending svg,.bar i{animation:none!important}
+  .hero-copy,.hero-art,.stats-in .stat,.row,.win .row,.win .c,#dwin.fade-out,#list:not([hidden]),#detail:not([hidden]),#about:not([hidden]),.chip.on,.msg,mark,.menu:not([hidden]),.toast.on,.art-main,.art-a,.art-b,.art-c,.art-d,.art-orbit,.art-dot,.st.pending svg,.bar i{animation:none!important}
   .row:hover{transform:none}
 }
 </style>
@@ -670,7 +671,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
     <div class="chips" id="chips"></div>
   </div>
   <div class="vl" id="vl" role="region" aria-label="Subscription links" data-i18n-aria="list_title"><div class="win" id="win"></div></div>
-  <div class="msg" id="msg" role="status" aria-live="polite">Loading…</div>
+  <div class="msg" id="msg" role="status" aria-live="polite" data-i18n="loading">Loading…</div>
 </section>
 
 <section id="about" hidden aria-labelledby="about-title">
@@ -1439,7 +1440,8 @@ function parseReadme(md){
 async function checkItem(it){
   it.status='checking';it.note='';it.total=it.valid=0;it.protos={};sched();
   const r=await call({t:'check',url:it.url,fetchUrl:it.fetchUrl,dns:dnsOn,skipHttp:location.protocol==='https:'});
-  Object.assign(it,r);sched();if(D&&D.it===it)detSched();
+  // gen changes with the data, so a detail window drawn while the link was still checking re-draws after the result lands
+  Object.assign(it,r);it.gen=(it.gen||0)+1;sched();if(D&&D.it===it)detSched();
 }
 async function runAll(){
   if(running){stopReq=true;return}
@@ -1490,7 +1492,11 @@ function rowHtml(i,q){
       <button class="btn sm ic" data-a="more" data-menu title="${tr('more')}" aria-label="${tr('more')}: ${esc(host)}">${IC.more}</button>
     </div></article>`;
 }
-let lastStart=-1;
+let lastStart=-1,statsIn=false,dStatsIn=false;
+// the pop is one-shot per view: the class comes off after the last card lands, but the latch stays,
+// so re-renders (every 150 ms while checking) never re-arm it
+$('stats').addEventListener('animationend',e=>{if(e.target===$('stats').lastElementChild)$('stats').classList.remove('stats-in')});
+$('dstats').addEventListener('animationend',e=>{if(e.target===$('dstats').lastElementChild)$('dstats').classList.remove('stats-in')});
 function paint(){
   if($('list').hidden)return;
   const vl=$('vl');
@@ -1511,10 +1517,12 @@ function render(){
   const c=s=>S[s]||0;
   const done=n-c('pending')-c('checking');
   const prob=c('dead')+c('empty')+c('invalid');
+  // the card pop plays only on the first paint, not on every 150 ms re-render while checking
+  if(!statsIn){statsIn=true;$('stats').classList.add('stats-in')}
   $('stats').innerHTML=[['',nf(n),'',tr('s_total')],['ok',nf(c('alive')),'',tr('s_alive')],['bad',nf(prob),'',tr('s_problem')],['mute',nf(c('opaque')),'',tr('s_opaque')],['',nf(vc),`<i>${IC.list}${nf(tc)}</i>`,tr('s_valid')]]
     .map(([k,v,x,l])=>`<div class="stat ${k}"><b>${v}${x}</b><span>${l}</span></div>`).join('');
   $('prog').style.width=(n?done/n*100:0)+'%';
-  $('run').innerHTML=running?IC.stop+'<span class="lb">'+tr('b_stop')+'</span>':IC.play+`<span>${done===n&&n&&done>0?tr('b_again'):tr('b_start')}</span>`;
+  $('run').innerHTML=running?IC.stop+'<span class="lb">'+tr('b_stop')+'</span>':IC.play+`<span class="lb">${done===n&&n&&done>0?tr('b_again'):tr('b_start')}</span>`;
   const hard=items.reduce((a,i)=>a+(PROBLEM.has(i.status)&&!isSoft(i)?1:0),0);
   $('purge').innerHTML=IC.trash+'<span class="lb">'+tr('b_purge')+'</span>'+(hard?`<span>${nf(hard)}</span>`:'');$('purge').disabled=!hard;
   $('copy').innerHTML=IC.copy+'<span class="lb">'+tr('b_copy')+'</span>';$('copy').dataset.menu=1;
@@ -1532,7 +1540,7 @@ function render(){
   if(!vis.length){
     const qv0=$('q').value.trim();
     let m;
-    if(!n)m=loadState==='loading'?'Loading…':loadState==='fail'?tr('readme_fail'):tr('no_links');
+    if(!n)m=loadState==='loading'?tr('loading'):loadState==='fail'?tr('readme_fail'):tr('no_links');
     else if(qv0)m=tr('none_found_q',{q:qv0});
     else if(filter!=='all')m=tr('none_filter');
     else m=tr('none_found');
@@ -1748,6 +1756,8 @@ let draf=0;const detSched=()=>{cancelAnimationFrame(draf);draf=requestAnimationF
 // one short group fade per view change, not per row paint
 function groupIn(){const w=$('dwin');if(!w||REDUCE())return;w.classList.remove('grp-in');void w.offsetWidth;w.classList.add('grp-in');clearTimeout(groupIn.t);groupIn.t=setTimeout(()=>w.classList.remove('grp-in'),340)}
 let detStart=-1,detSig='';
+// a filter change re-draws the rows: bring the detail under the sticky header instead of jumping to the top of the page
+const detToTop=()=>{const h=$('siteHeader').offsetHeight,y=$('detail').getBoundingClientRect().top+scrollY-h-8;if(scrollY>y)scrollTo(0,Math.max(0,y))};
 async function detLoad(){
   if(!D||$('detail').hidden)return;
   const box=$('dvl');
@@ -1758,7 +1768,8 @@ async function detLoad(){
   $('dwin').classList.toggle('scrolling',scrolling);
   const lim=Math.ceil(innerHeight/DRH)+14;
   // a scroll that keeps the same window (and the same filters) must not redraw the rows
-  const sig=[first,lim,D.filter,D.q,D.proto,D.sort].join('|');
+  // the url and the item generation go in the sig: a fresh link, or the same link with new data (check/test/dns finished), must redraw
+  const sig=[D.it.url,first,lim,D.filter,D.q,D.proto,D.sort,D.it.gen||0].join('|');
   if(sig===detSig)return;
   const tok=++D.tok,q=D.q;
   let r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,sort:D.sort,offset:first,limit:lim});
@@ -1771,6 +1782,8 @@ async function detLoad(){
   detSig=sig;
   box.style.height=r.count*DRH+'px';
   $('dwin').style.transform=`translateY(${first*DRH}px)`;
+  // a filter change shrank the list after the first detToTop ran: correct the position now that the height is known
+  if(D.needTop){D.needTop=false;detToTop()}
   $('dwin').innerHTML=r.rows.map(cRow).join('');
   // the Filters button shows how many filters are on (here: the rows are drawn, so it is never stale)
   const nfOn=(D.q?1:0)+(D.proto?1:0)+(D.filter!=='all'?1:0);
@@ -1796,8 +1809,15 @@ function detHeader(){
   st.innerHTML=IC[STI[it.status]]+'<span class="lb">'+LBL(it.status)+'</span>';
   st.setAttribute('aria-label',tr('status_label',{s:LBL(it.status)}));
   $('dopen').href=it.url;
-  $('dstats').innerHTML=[['',nf(it.total),tr('d_total')],['ok',nf(it.alive||0),tr('d_alive')],['bad',nf(it.dead||0),tr('d_dead')],['mute',nf(it.none||0),tr('d_none')]]
-    .map(([k,v,l])=>`<div class="stat ${k}"><b>${v||'&nbsp;'}</b><span>${l}</span></div>`).join('');
+  // same one-shot pop as the list stats: the per-step re-renders of a test must not restart it
+  const dsv=[['',nf(it.total),tr('d_total')],['ok',nf(it.alive||0),tr('d_alive')],['bad',nf(it.dead||0),tr('d_dead')],['mute',nf(it.none||0),tr('d_none')]];
+  if($('dstats').classList.contains('stats-in')&&$('dstats').children.length===dsv.length){
+    // the pop is in flight: fresh nodes would restart it, so update the numbers in place
+    for(let k=0;k<dsv.length;k++)$('dstats').children[k].firstElementChild.innerHTML=dsv[k][1]||'&nbsp;';
+  }else{
+    if(!dStatsIn){dStatsIn=true;$('dstats').classList.add('stats-in')}
+    $('dstats').innerHTML=dsv.map(([k,v,l])=>`<div class="stat ${k}"><b>${v||'&nbsp;'}</b><span>${l}</span></div>`).join('');
+  }
   $('dchips').innerHTML=[['all',tr('f_all'),it.total],['alive',tr('d_alive'),it.alive||0],['dead',tr('d_dead'),it.dead||0],['none',tr('d_none'),it.none||0]]
     .map(([k,l,x])=>`<button type="button" class="chip ${D.filter===k?'on':''}" data-df="${k}" aria-pressed="${D.filter===k}">${l}<em>${nf(x)}</em></button>`).join('');
   const acd=document.activeElement,df=acd&&acd.dataset?acd.dataset.df:null;
@@ -1809,7 +1829,10 @@ function detHeader(){
   $('dp').hidden=ps.length<2;
   // with one protocol the "all" option would show the same configs twice, so drop it
   if(ps.length===1){const o=$('dp').querySelector('option[value=""]');if(o)o.remove();if(!cur)$('dp').value=ps[0][0]}
-  $('dtest').innerHTML=T?IC.stop+'<span>'+tr('t_stop')+'</span>':IC.play+'<span>'+tr('t_start')+'</span>';
+  const tLab=T?tr('t_stop'):tr('t_start');
+  // lb so the button goes icon-only with the rest of the compact bar (title + aria keep its name)
+  $('dtest').innerHTML=T?IC.stop+'<span class="lb">'+tLab+'</span>':IC.play+'<span class="lb">'+tLab+'</span>';
+  $('dtest').title=tLab;$('dtest').setAttribute('aria-label',tLab);
 }
 async function showDetail(it){
   // keep the list position so a keyboard user returns to the same row, and remember the row that opened it
@@ -1817,6 +1840,8 @@ async function showDetail(it){
   const same=D&&D.it===it;
   // remember which row opened the detail (the row is redrawn, so keep its url, not the element)
   if(!same){const a=document.activeElement;lastOpener=a&&a.closest?a.closest('.row')?.dataset.u||null:null}
+  // a different link re-arms the stat pop; closing the detail can pause the animation, so never rely on animationend alone
+  if(!same){dStatsIn=false;$('dstats').classList.remove('stats-in')}
   $('list').hidden=true;$('detail').hidden=false;
   setMore(false);
   if(!same)groupIn();
@@ -1922,21 +1947,25 @@ function showKbdHelp(){
 }
 addEventListener('resize',()=>{if(!$('detail').hidden)detSched();else paintSched()});
 
-$('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){D.filter=D.filter===b.dataset.df&&b.dataset.df!=='all'?'all':b.dataset.df;detHeader();scrollTo(0,0);detSched()}};
-$('dq').oninput=e=>{D.q=e.target.value.trim();scrollTo(0,0);detSched()};
-$('dp').onchange=e=>{D.proto=e.target.value;scrollTo(0,0);detSched()};
+$('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){  D.filter=D.filter===b.dataset.df&&b.dataset.df!=='all'?'all':b.dataset.df;D.needTop=true;detHeader();detToTop();detSched()}};
+// needTop re-applies detToTop after the async redraw, when the list height is known
+$('dq').oninput=e=>{D.q=e.target.value.trim();D.needTop=true;detToTop();detSched()};
+$('dp').onchange=e=>{D.proto=e.target.value;D.needTop=true;detToTop();detSched()};
 // a phone shows one compact row of the detail bar; the Filters button opens the rest
 const setMore=(on)=>{$('dtools').classList.toggle('more',on);$('dfilters').setAttribute('aria-expanded',on)};
 $('dfilters').onclick=()=>setMore(!$('dtools').classList.contains('more'));
 // compact again when the detail closes, or when the screen grows past the phone width
 $('back').addEventListener('click',()=>setMore(false));
-matchMedia('(max-width:600px)').addEventListener('change',e=>{if(!e.matches)setMore(false)});
+// resizing across the phone width must re-sync the compact-bar class, not only the "more" state
+matchMedia('(max-width:600px)').addEventListener('change',e=>{document.body.classList.toggle('f-collapsed',e.matches);if(!e.matches)setMore(false)});
 $('dre').onclick=e=>{const b=e.currentTarget;b.disabled=true;checkItem(D.it).finally(()=>{b.disabled=false})};
 function openGone(raw){
   const url=decUrl(raw);
   const it={url,fetchUrl:url,status:'invalid',note:'',ms:null,kind:'',total:0,valid:0,protos:{}};
   $('list').hidden=true;$('detail').hidden=false;D={it,filter:'all',q:'',proto:'',sort:'',tok:0};
   $('dq').value='';$('dsort').value='';
+  // the gone link is not in the list, so there is no view to share (mirrors showDetail)
+  $('dshare').hidden=$('dshnote').hidden=true;
   detHeader();
   $('dvl').style.height='0px';$('dwin').innerHTML='';
   $('dmsg').hidden=false;$('dmsg').textContent=tr('link_gone');
@@ -1946,7 +1975,7 @@ async function runDns(idxs){
   const iv=setInterval(detSched,700);
   const r=await call({t:'dns',url:it.url,idxs});
   clearInterval(iv);
-  if(r){Object.assign(it,r);sched()}
+  if(r){Object.assign(it,r);it.gen=(it.gen||0)+1;sched()}
   detHeader();detSched();
 }
 // FIX: ddns button label restore is safe because we don't outerHTML-replace it
@@ -1962,7 +1991,7 @@ $('dcopy').onclick=e=>{
     mk(tr('m_view'),IC.search,null,{filter:D.filter,q:D.q,proto:D.proto,sort:D.sort},'view-configs.txt')
   ]);
 };
-$('dsort').onchange=e=>{D.sort=e.target.value;scrollTo(0,0);detSched();syncHash()};
+$('dsort').onchange=e=>{D.sort=e.target.value;D.needTop=true;detToTop();detSched();syncHash()};
 $('dshare').onclick=()=>{
   const it=D.it,q=D.q;
   // keep the protocol, status filter and sort in the shared link too, so the other tab sees the same view
@@ -1987,12 +2016,12 @@ async function runTest(){
   if(T){T.stop=true;return}
   const it=D&&D.it;if(!it||!it.total)return;
   T={stop:false};const me=T;detHeader();
-  Object.assign(it,await call({t:'tinit',url:it.url}));detHeader();detSched();
+  Object.assign(it,await call({t:'tinit',url:it.url}));it.gen=(it.gen||0)+1;detHeader();detSched();
   let err=false;
   while(!me.stop){
     const r=await call({t:'tstep',url:it.url,n:16});
     if(!r||r.err){err=true;break}
-    Object.assign(it,r);$('dprog').style.width=(r.tt?r.tp/r.tt*100:100)+'%';detHeader();detSched();
+    Object.assign(it,r);it.gen=(it.gen||0)+1;$('dprog').style.width=(r.tt?r.tp/r.tt*100:100)+'%';detHeader();detSched();
     if(r.done)break;
   }
   T=null;$('dprog').style.width='0';detHeader();detSched();
