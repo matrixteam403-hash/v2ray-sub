@@ -256,9 +256,9 @@ select option{background:var(--panel);color:var(--ink)}
 @keyframes rowIn{from{opacity:0;transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){#dwin.grp-in .c{animation:none}}
 .win .row,.win .c{animation:winIn .26s var(--ease-out) both}
-/* a short stagger makes a fresh list feel like it settles in; capped so late rows never wait */
-.win .row:nth-child(2){animation-delay:14ms}.win .row:nth-child(3){animation-delay:28ms}.win .row:nth-child(4){animation-delay:42ms}.win .row:nth-child(5){animation-delay:56ms}.win .row:nth-child(6){animation-delay:70ms}.win .row:nth-child(7){animation-delay:84ms}.win .row:nth-child(8){animation-delay:98ms}
-.win .row:nth-child(n+9){animation-delay:98ms}
+/* a short stagger makes a fresh view feel like it settles in; capped so late rows never wait */
+.win .row:nth-child(2),.win .c:nth-child(2),#dwin.grp-in .c:nth-child(2){animation-delay:14ms}.win .row:nth-child(3),.win .c:nth-child(3),#dwin.grp-in .c:nth-child(3){animation-delay:28ms}.win .row:nth-child(4),.win .c:nth-child(4),#dwin.grp-in .c:nth-child(4){animation-delay:42ms}.win .row:nth-child(5),.win .c:nth-child(5),#dwin.grp-in .c:nth-child(5){animation-delay:56ms}.win .row:nth-child(6),.win .c:nth-child(6),#dwin.grp-in .c:nth-child(6){animation-delay:70ms}.win .row:nth-child(7),.win .c:nth-child(7),#dwin.grp-in .c:nth-child(7){animation-delay:84ms}.win .row:nth-child(8),.win .c:nth-child(8),#dwin.grp-in .c:nth-child(8){animation-delay:98ms}
+.win .row:nth-child(n+9),.win .c:nth-child(n+9),#dwin.grp-in .c:nth-child(n+9){animation-delay:98ms}
 /* scrolling re-renders rows; do not replay the entrance there */
 .win.scrolling .row,.win.scrolling .c{animation:none}
 @keyframes winIn{from{opacity:0;transform:translateY(4px)}}
@@ -1437,11 +1437,12 @@ function parseReadme(md){
   }
   return out;
 }
+// Object.assign + a generation bump, so an open detail window re-draws when the data changes
+const upd=(it,r)=>{Object.assign(it,r);it.gen=(it.gen||0)+1};
 async function checkItem(it){
   it.status='checking';it.note='';it.total=it.valid=0;it.protos={};sched();
   const r=await call({t:'check',url:it.url,fetchUrl:it.fetchUrl,dns:dnsOn,skipHttp:location.protocol==='https:'});
-  // gen changes with the data, so a detail window drawn while the link was still checking re-draws after the result lands
-  Object.assign(it,r);it.gen=(it.gen||0)+1;sched();if(D&&D.it===it)detSched();
+  upd(it,r);sched();if(D&&D.it===it)detSched();
 }
 async function runAll(){
   if(running){stopReq=true;return}
@@ -1776,7 +1777,8 @@ async function detLoad(){
   // the detail view must never stay empty: retry a failed reply (null) once, then give up quietly
   if(!r){await new Promise(res=>setTimeout(res,250));if(!D||tok!==D.tok)return;r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,sort:D.sort,offset:first,limit:lim});}
   if(!D||tok!==D.tok||!r)return; // a failed worker reply must not throw here
-  if(!r.count&&first>0){ // after a scroll the box can be taller than the rows: go back to the top instead of showing an empty window
+  // only once the data has arrived: while a check is still running the smooth scroll from showDetail is on its way, and yanking to the box top would push the header out of view
+  if(!r.count&&first>0&&D.it.total){
     scrollTo(0,Math.max(0,top));detSched();return;
   }
   detSig=sig;
@@ -1810,13 +1812,13 @@ function detHeader(){
   st.setAttribute('aria-label',tr('status_label',{s:LBL(it.status)}));
   $('dopen').href=it.url;
   // same one-shot pop as the list stats: the per-step re-renders of a test must not restart it
-  const dsv=[['',nf(it.total),tr('d_total')],['ok',nf(it.alive||0),tr('d_alive')],['bad',nf(it.dead||0),tr('d_dead')],['mute',nf(it.none||0),tr('d_none')]];
-  if($('dstats').classList.contains('stats-in')&&$('dstats').children.length===dsv.length){
+  const ds=$('dstats'),dsv=[['',nf(it.total),tr('d_total')],['ok',nf(it.alive||0),tr('d_alive')],['bad',nf(it.dead||0),tr('d_dead')],['mute',nf(it.none||0),tr('d_none')]];
+  if(ds.classList.contains('stats-in')&&ds.children.length===dsv.length){
     // the pop is in flight: fresh nodes would restart it, so update the numbers in place
-    for(let k=0;k<dsv.length;k++)$('dstats').children[k].firstElementChild.innerHTML=dsv[k][1]||'&nbsp;';
+    for(let k=0;k<dsv.length;k++)ds.children[k].firstElementChild.innerHTML=dsv[k][1]||'&nbsp;';
   }else{
-    if(!dStatsIn){dStatsIn=true;$('dstats').classList.add('stats-in')}
-    $('dstats').innerHTML=dsv.map(([k,v,l])=>`<div class="stat ${k}"><b>${v||'&nbsp;'}</b><span>${l}</span></div>`).join('');
+    if(!dStatsIn){dStatsIn=true;ds.classList.add('stats-in')}
+    ds.innerHTML=dsv.map(([k,v,l])=>`<div class="stat ${k}"><b>${v||'&nbsp;'}</b><span>${l}</span></div>`).join('');
   }
   $('dchips').innerHTML=[['all',tr('f_all'),it.total],['alive',tr('d_alive'),it.alive||0],['dead',tr('d_dead'),it.dead||0],['none',tr('d_none'),it.none||0]]
     .map(([k,l,x])=>`<button type="button" class="chip ${D.filter===k?'on':''}" data-df="${k}" aria-pressed="${D.filter===k}">${l}<em>${nf(x)}</em></button>`).join('');
@@ -1947,10 +1949,10 @@ function showKbdHelp(){
 }
 addEventListener('resize',()=>{if(!$('detail').hidden)detSched();else paintSched()});
 
-$('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){  D.filter=D.filter===b.dataset.df&&b.dataset.df!=='all'?'all':b.dataset.df;D.needTop=true;detHeader();detToTop();detSched()}};
+$('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){  D.filter=D.filter===b.dataset.df&&b.dataset.df!=='all'?'all':b.dataset.df;D.needTop=true;detHeader();detSched()}};
 // needTop re-applies detToTop after the async redraw, when the list height is known
-$('dq').oninput=e=>{D.q=e.target.value.trim();D.needTop=true;detToTop();detSched()};
-$('dp').onchange=e=>{D.proto=e.target.value;D.needTop=true;detToTop();detSched()};
+$('dq').oninput=e=>{D.q=e.target.value.trim();D.needTop=true;detSched()};
+$('dp').onchange=e=>{D.proto=e.target.value;D.needTop=true;detSched()};
 // a phone shows one compact row of the detail bar; the Filters button opens the rest
 const setMore=(on)=>{$('dtools').classList.toggle('more',on);$('dfilters').setAttribute('aria-expanded',on)};
 $('dfilters').onclick=()=>setMore(!$('dtools').classList.contains('more'));
@@ -1975,7 +1977,7 @@ async function runDns(idxs){
   const iv=setInterval(detSched,700);
   const r=await call({t:'dns',url:it.url,idxs});
   clearInterval(iv);
-  if(r){Object.assign(it,r);it.gen=(it.gen||0)+1;sched()}
+  if(r){upd(it,r);sched()}
   detHeader();detSched();
 }
 // FIX: ddns button label restore is safe because we don't outerHTML-replace it
@@ -1991,7 +1993,7 @@ $('dcopy').onclick=e=>{
     mk(tr('m_view'),IC.search,null,{filter:D.filter,q:D.q,proto:D.proto,sort:D.sort},'view-configs.txt')
   ]);
 };
-$('dsort').onchange=e=>{D.sort=e.target.value;D.needTop=true;detToTop();detSched();syncHash()};
+$('dsort').onchange=e=>{D.sort=e.target.value;D.needTop=true;detSched();syncHash()};
 $('dshare').onclick=()=>{
   const it=D.it,q=D.q;
   // keep the protocol, status filter and sort in the shared link too, so the other tab sees the same view
@@ -2016,12 +2018,12 @@ async function runTest(){
   if(T){T.stop=true;return}
   const it=D&&D.it;if(!it||!it.total)return;
   T={stop:false};const me=T;detHeader();
-  Object.assign(it,await call({t:'tinit',url:it.url}));it.gen=(it.gen||0)+1;detHeader();detSched();
+  upd(it,await call({t:'tinit',url:it.url}));detHeader();detSched();
   let err=false;
   while(!me.stop){
     const r=await call({t:'tstep',url:it.url,n:16});
     if(!r||r.err){err=true;break}
-    Object.assign(it,r);it.gen=(it.gen||0)+1;$('dprog').style.width=(r.tt?r.tp/r.tt*100:100)+'%';detHeader();detSched();
+    upd(it,r);$('dprog').style.width=(r.tt?r.tp/r.tt*100:100)+'%';detHeader();detSched();
     if(r.done)break;
   }
   T=null;$('dprog').style.width='0';detHeader();detSched();
