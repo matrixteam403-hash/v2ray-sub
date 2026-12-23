@@ -313,6 +313,14 @@ html[dir=ltr] #back svg{transform:scaleX(-1)}
 .mi.dis:hover,.btn.dis:hover{background:transparent;border-color:var(--line)}
 dialog{width:min(34rem,92vw);color:var(--ink);background:var(--panel);border:1px solid var(--line-strong);border-radius:20px;padding:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(5,6,15,.6);backdrop-filter:blur(3px)}
+/* older browsers without backdrop-filter: the glass bars and the dialog backdrop fall back to
+   solid fills, so the text underneath stays readable */
+@supports not (backdrop-filter:blur(1px)){
+  .site-header{background-color:#0c0d0d}
+  :root[data-theme=light] .site-header{background-color:#fff}
+  .tools{background-color:var(--bg)}
+  dialog::backdrop{background-color:rgba(5,6,15,.82)}
+}
 dialog h2{margin:0 0 12px;font-size:16px;font-weight:800}
 textarea{width:100%;height:9rem;padding:10px 12px;direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;border-radius:12px}
 .df{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
@@ -1858,12 +1866,15 @@ function detHeader(){
   const acd=document.activeElement,df=acd&&acd.dataset?acd.dataset.df:null;
   if(df){const nb=$('dchips').querySelector(`[data-df="${df}"]`);if(nb)nb.focus()}
   const ps=Object.entries(it.protos||{});
+  // with one protocol the "all" option would show the same configs twice, so the select holds
+  // only that protocol — and the state follows the select, or a re-check that changes the
+  // protocol mix would leave the rows filtered by a protocol the select no longer offers
+  if(ps.length===1&&D.proto!==ps[0][0])D.proto=ps[0][0];
   const cur=D.proto;
   $('dp').innerHTML=`<option value="">${tr('all_protos')}</option>`+ps.map(([k,x])=>`<option value="${esc(k)}" ${k===cur?'selected':''}>${esc(k)} (${nf(x)})</option>`).join('');
   // a select with one option and no label reads as a bare chevron: show it only when it can filter
   $('dp').hidden=ps.length<2;
-  // with one protocol the "all" option would show the same configs twice, so drop it
-  if(ps.length===1){const o=$('dp').querySelector('option[value=""]');if(o)o.remove();if(!cur)$('dp').value=ps[0][0]}
+  if(ps.length===1){const o=$('dp').querySelector('option[value=""]');if(o)o.remove()}
   const tLab=T?tr('t_stop'):tr('t_start');
   // lb so the button goes icon-only with the rest of the compact bar (title + aria keep its name)
   $('dtest').innerHTML=T?IC.stop+'<span class="lb">'+tLab+'</span>':IC.play+'<span class="lb">'+tLab+'</span>';
