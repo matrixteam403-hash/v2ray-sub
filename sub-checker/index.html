@@ -1226,7 +1226,7 @@ const typo=t=>{
 };
 const hasStar=q=>q.includes('*');
 const globHit=(h,t)=>{if(!t.includes('*'))return h.includes(t);const re=new RegExp(t.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'));return re.test(h)};
-const qMatch=(hay,q)=>{if(!q)return true;const h=norm(hay);return h.includes(q)||q.split(' ').every(t=>globHit(h,t))};
+const qMatch=(hay,q)=>{if(!q)return true;const h=norm(hay);return h.includes(q)||q.split(' ').every(t=>globHit(h,t)||globHit(h,typo(t)))};
 /* ranges [start,end) of the query tokens inside s; overlapping ranges are merged */
 function matchRanges(s,q){
   const n=norm(s),rs=[];
@@ -1957,13 +1957,16 @@ document.addEventListener('keydown',e=>{
   // back from a detail view: the first Tab starts again at the row that opened it
   if(e.key==='Tab'&&returnFocus&&!$('list').hidden){const el=$('win').querySelector(returnFocus);returnFocus=null;if(el){el.focus({preventScroll:true});e.preventDefault();return}}
   const t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
-  if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('detail').hidden?$('q').focus():$('dq').focus()}
+  // while a dialog is open the shortcuts would act on the view behind it (focus the hidden search box,
+  // flip the theme, re-open the help); Esc is already guarded by the dialog listener, so these three wait
+  const dlg=!!document.querySelector('dialog[open]');
+  if(e.key==='/'&&!typing&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('detail').hidden?$('q').focus():$('dq').focus()}
   else if(e.key==='Escape'&&t&&t.id==='q'&&t.value){t.value='';syncHash();render();t.blur()}
   else if(e.key==='Escape'&&t&&t.id==='dq'&&t.value){t.value='';D&&(D.q='');syncHash();detSched()}
   else if(e.key==='Escape'&&!$('about').hidden&&!e.defaultPrevented){$('aboutBack').click()}
   else if(e.key==='Escape'&&!$('detail').hidden&&!e.defaultPrevented){$('back').click()}
-  else if(e.key==='?'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();showKbdHelp()}
-  else if((e.key==='t'||e.key==='T')&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('theme').click()}
+  else if(e.key==='?'&&!typing&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();showKbdHelp()}
+  else if((e.key==='t'||e.key==='T')&&!typing&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('theme').click()}
 });
 /* keyboard help: a small dialog that lists the shortcuts */
 function showKbdHelp(){
