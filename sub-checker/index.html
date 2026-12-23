@@ -1547,6 +1547,9 @@ function paint(){
   $('win').innerHTML=vis.slice(start,start+cnt).map(i=>rowHtml(i,q)).join('');
     if(!$('menu').hidden&&menuKey){const b=menuBtnNow();if(b)b.setAttribute('aria-expanded','true')}
 }
+// a filter change, search or sort can shrink the list below the current scroll position:
+// bring the list under the sticky toolbar instead of leaving the user staring at empty space
+const listToTop=()=>{const vl=$('vl');if(!vl||$('list').hidden)return;const h=$('siteHeader').offsetHeight,y=vl.getBoundingClientRect().top+scrollY-h-8;if(scrollY>y)scrollTo(0,Math.max(0,y))};
 function render(){
   const n=items.length;const S={};let tc=0,vc=0;
   for(const i of items){S[i.status]=(S[i.status]||0)+1;tc+=i.total;vc+=i.valid}
@@ -1605,7 +1608,7 @@ $('win').onclick=async e=>{
     {label:tr('remove_item'),icon:IC.trash,danger:1,fn:()=>{removeItems([it]);sched();toast(tr('removed_t'))}}
   ]);
 };
-$('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b&&b.dataset.f!==filter){chipsArmed=true;filter=b.dataset.f;ls.set('sc_filter',filter);render()}};
+$('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b&&b.dataset.f!==filter){chipsArmed=true;filter=b.dataset.f;ls.set('sc_filter',filter);render();listToTop()}};
 $('chips').onkeydown=e=>{
   const k=e.key;if(k!=='ArrowRight'&&k!=='ArrowLeft'&&k!=='Home'&&k!=='End')return;
   const all=[...$('chips').querySelectorAll('[data-f]')],i=all.indexOf(document.activeElement);
@@ -1613,10 +1616,10 @@ $('chips').onkeydown=e=>{
   const rtl=getComputedStyle($('chips')).direction==='rtl';
   const step=k==='ArrowRight'?(rtl?-1:1):k==='ArrowLeft'?(rtl?1:-1):0;
   const n=k==='Home'?0:k==='End'?all.length-1:(i+step+all.length)%all.length;
-  all[n].focus();if(all[n].dataset.f!==filter){chipsArmed=true;filter=all[n].dataset.f;ls.set('sc_filter',filter);render()}
+  all[n].focus();if(all[n].dataset.f!==filter){chipsArmed=true;filter=all[n].dataset.f;ls.set('sc_filter',filter);render();listToTop()}
 };
 $('run').onclick=runAll;
-$('q').oninput=()=>{syncHash();render()};$('sort').onchange=()=>{ls.set('sc_sort',$('sort').value);render()};
+$('q').oninput=()=>{syncHash();render();listToTop()};$('sort').onchange=()=>{ls.set('sc_sort',$('sort').value);render();listToTop()};
 function syncHash(){
   // while the detail is open the hash carries its view (search, protocol, filter, sort),
   // so a copied URL reopens exactly that view instead of the default one
@@ -1810,6 +1813,10 @@ const dnsBusy=new Set();
 // one short group fade per view change, not per row paint
 function groupIn(){const w=$('dwin');if(!w||REDUCE())return;w.classList.remove('grp-in');void w.offsetWidth;w.classList.add('grp-in');clearTimeout(groupIn.t);groupIn.t=setTimeout(()=>w.classList.remove('grp-in'),340)}
 let detStart=-1,detSig='';
+// live counter for an in-flight domain check: each of runDns' 700 ms ticks bumps it, so the sig
+// below changes every tick while a check runs — the rows re-draw live (pending → ok/bad)
+// instead of only after the final update bumps gen and the whole view repaints at once
+let dnsTick=0;
 // a filter change re-draws the rows: bring the detail under the sticky header instead of jumping to the top of the page
 const detToTop=()=>{const h=$('siteHeader').offsetHeight,y=$('detail').getBoundingClientRect().top+scrollY-h-8;if(scrollY>y)scrollTo(0,Math.max(0,y))};
 async function detLoad(){
@@ -1823,7 +1830,7 @@ async function detLoad(){
   const lim=Math.ceil(innerHeight/DRH)+14;
   // a scroll that keeps the same window (and the same filters) must not redraw the rows
   // the url and the item generation go in the sig: a fresh link, or the same link with new data (check/test/dns finished), must redraw
-  const sig=[D.it.url,first,lim,D.filter,D.q,D.proto,D.sort,D.it.gen||0].join('|');
+  const sig=[D.it.url,first,lim,D.filter,D.q,D.proto,D.sort,D.it.gen||0,dnsTick].join('|');
   if(sig===detSig)return;
   const tok=++D.tok,q=D.q;
   let r=await call({t:'list',url:D.it.url,filter:D.filter,q:D.q,proto:D.proto,sort:D.sort,offset:first,limit:lim});
@@ -1984,7 +1991,7 @@ function route(){
   showList();
 }
 function getHashQ(){const g=k=>{const m=location.hash.match(new RegExp('(?:&|#)'+k+'=([^&]*)'));if(!m)return null;try{return decodeURIComponent(m[1])}catch(e){return m[1]}};return{q:g('q'),p:g('p'),f:g('f'),s:g('s')}}
-$('msg').onclick=e=>{if(e.target.closest('[data-run]'))return $('run').click();if(e.target.closest('[data-reset]')){$('q').value='';chipsArmed=true;filter='all';ls.set('sc_filter','all');syncHash();render()}};
+$('msg').onclick=e=>{if(e.target.closest('[data-run]'))return $('run').click();if(e.target.closest('[data-reset]')){$('q').value='';chipsArmed=true;filter='all';ls.set('sc_filter','all');syncHash();render();listToTop()}};
 addEventListener('hashchange',route);
 // network changes: re-render so the message is right, and retry the README once when it comes back
 let wasOffline=!navigator.onLine;
@@ -2043,7 +2050,7 @@ function openGone(raw){
 }
 async function runDns(idxs){
   const it=D.it;if(!it.total){toast(tr('d_nothing_to_test'));return}
-  const iv=setInterval(detSched,700);
+  const iv=setInterval(()=>{dnsTick++;detSched()},700);
   const r=await call({t:'dns',url:it.url,idxs});
   clearInterval(iv);
   if(r){upd(it,r);sched()}
