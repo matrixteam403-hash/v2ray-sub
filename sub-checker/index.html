@@ -1146,7 +1146,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  rem_copy:'Copy links',rem_all:'Restore all',rem_clear:'Clear list',rd_copy:'Copy new README',rd_dl:'Download README',rd_edit:'Edit on GitHub',
  readme_copied:'New README copied, {n} links removed',clear_confirm:'Clear the removed list? Do this after updating the README, otherwise README links will show up again.',
  d_missing:'Domain not found',d_failed:'DNS failed',d_total:'Total configs',d_valid:'Valid',d_invalid:'Invalid',d_resp:'Response',
- all_protos:'All protocols',filters:'Filters',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status', share:'Share',share_copied:'Link to this view copied',share_note:'The link shows the subscription address.',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',
+ all_protos:'All protocols',filters:'Filters',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status', share:'Share',share_copied:'Link to this view copied',share_note:'The link shows the subscription address.',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',d_nothing_to_test:'No configs to test in this link',
  n_unknown:'Unknown format',n_allbad:'All configs are invalid',n_invalid:'{n} invalid',n_html:'Returned an HTML page (not a subscription)',
  n_timeout:'No answer in time (10 s); the server may be slow, blocked or offline',n_network:'The browser could not connect; the site may be down, blocked or offline',n_cors:'The site answered, but the browser blocked the content (CORS)',n_http:'Server refused the request (HTTP {code})',
  i_addr_empty:'Empty address',i_addr_local:'Local address',i_addr_private:'Private address',i_addr_bad:'Invalid address',i_port_bad:'Invalid port',i_uuid_bad:'Invalid UUID',i_pass_empty:'Empty password',
@@ -1177,7 +1177,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  rem_copy:'کپی لینک‌ها',rem_all:'بازگردانی همه',rem_clear:'پاک‌کردن لیست',rd_copy:'کپی README جدید',rd_dl:'دانلود README',rd_edit:'ویرایش در GitHub',
  readme_copied:'README جدید کپی شد، {n} لینک حذف شد',clear_confirm:'لیست حذف‌شده‌ها پاک شود؟ این کار را بعد از آپدیت README انجام دهید، وگرنه لینک‌های README دوباره در لیست ظاهر می‌شوند.',
  d_missing:'دامنه ناموجود',d_failed:'DNS ناموفق',d_total:'کل کانفیگ‌ها',d_valid:'معتبر',d_invalid:'نامعتبر',d_resp:'پاسخ',
- all_protos:'همه پروتکل‌ها',filters:'فیلترها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت', share:'اشتراک‌گذاری',share_copied:'لینک این نما کپی شد',share_note:'لینک، آدرس سابسکریپشن را نشان می‌دهد.',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',
+ all_protos:'همه پروتکل‌ها',filters:'فیلترها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت', share:'اشتراک‌گذاری',share_copied:'لینک این نما کپی شد',share_note:'لینک، آدرس سابسکریپشن را نشان می‌دهد.',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',d_nothing_to_test:'این لینک کانفیگی برای تست ندارد',
  n_unknown:'فرمت ناشناخته',n_allbad:'همه کانفیگ‌ها نامعتبر',n_invalid:'{n} نامعتبر',n_html:'یک صفحه‌ی HTML برگرداند (نه سابسکریپشن)',
  n_timeout:'در مهلت ۱۰ ثانیه پاسخی نداد؛ شاید سرور کند، مسدود یا خاموش است',n_network:'مرورگر نتوانست وصل شود؛ شاید سایت خاموش، مسدود یا بدون اینترنت است',n_cors:'سایت پاسخ داد، اما مرورگر محتوا را مسدود کرد (CORS)',n_http:'سرور درخواست را رد کرد (HTTP {code})',
  i_addr_empty:'آدرس خالی',i_addr_local:'آدرس محلی',i_addr_private:'آدرس خصوصی',i_addr_bad:'آدرس نامعتبر',i_port_bad:'پورت نامعتبر',i_uuid_bad:'UUID نامعتبر',i_pass_empty:'رمز خالی',
@@ -1413,7 +1413,9 @@ $('menu').onclick=async e=>{
   if(row){const x=menuItems[+row.dataset.mi];if(x.href){closeMenu();return}if(x.count===0)return;closeMenu(true);if(x.get){const t=await x.get();t?copyText(t):toast(tr('worker_err'))}else x.fn()}
 };
 document.addEventListener('click',e=>{if(!$('menu').hidden&&!e.target.closest('#menu')&&!e.target.closest('[data-menu]'))closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});
+// an Esc that closes the menu must not also fire the next Esc behavior (back from the detail view);
+// stop it only while the menu is open, or every Esc press would swallow the search-clear and back actions
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){e.stopImmediatePropagation();closeMenu(true)}});
 
 /* items */
 function toFetchUrl(u){
@@ -1990,7 +1992,7 @@ function openGone(raw){
   $('dmsg').hidden=false;$('dmsg').textContent=tr('link_gone');
 }
 async function runDns(idxs){
-  const it=D.it;if(!it.total)return;
+  const it=D.it;if(!it.total){toast(tr('d_nothing_to_test'));return}
   const iv=setInterval(detSched,700);
   const r=await call({t:'dns',url:it.url,idxs});
   clearInterval(iv);
@@ -2042,7 +2044,7 @@ $('dwin').onclick=async e=>{
 /* Browser HTTPS probe only; not a proxy connectivity test. */
 async function runTest(){
   if(T){T.stop=true;return}
-  const it=D&&D.it;if(!it||!it.total)return;
+  const it=D&&D.it;if(!it||!it.total){if(it)toast(tr('d_nothing_to_test'));return}
   T={stop:false};const me=T;detHeader();
   upd(it,await call({t:'tinit',url:it.url}));detHeader();detSched();
   let err=false;
