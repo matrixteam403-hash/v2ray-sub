@@ -7,7 +7,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/matrixteam403-hash/v2ray-sub?style=flat-square)](https://github.com/matrixteam403-hash/v2ray-sub/commits/main)
 [![License](https://img.shields.io/github/license/matrixteam403-hash/v2ray-sub?style=flat-square)](LICENSE)
 
-A curated collection of **853 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
+A curated collection of **852 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
 
 Paste a subscription link into your client and import many **VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC** configs at once. Works with v2rayNG, Hiddify, Husi, NekoBox, Streisand, V2Box, v2rayN, NekoRay, Clash Verge and more.
 
@@ -134,7 +134,7 @@ python3 -m http.server 8000
 
 ## Mixed Subscription Links
 
-All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **575 links.**
+All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **574 links.**
 
 ```
 https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt
@@ -161,7 +161,6 @@ https://raw.githubusercontent.com/youfoundamin/V2rayCollector/main/mixed_iran.tx
 https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_RAW.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_SS+All_RUS.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt
-https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-checked.txt
 https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-1.txt
 https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-2.txt
 https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/mini/m1n1-5ub-3.txt
@@ -1213,7 +1212,7 @@ This repository only aggregates links that are publicly available on the interne
 
 این مخزن مجموعه‌ای از **لینک‌های سابسکریپشن رایگان V2Ray** شامل **VLESS، VMess، Trojan، Shadowsocks، Hysteria2 و TUIC** و پروفایل‌های Clash و sing-box است که از ریپوهای عمومی گیت‌هاب جمع‌آوری شده. هر لینک هنگام به‌روزرسانی از نظر در دسترس بودن بررسی شده و نام سازنده در خود لینک مشخصه.
 
-**آخرین به‌روزرسانی: 2026/12/16**
+**آخرین به‌روزرسانی: 2026/12/23**
 
 ### طرز استفاده از لینک ساب (کانفیگ رایگان V2Ray)
 
