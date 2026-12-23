@@ -244,6 +244,8 @@ select option{background:var(--panel);color:var(--ink)}
 .btn.danger:hover{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
 .btn.sm{min-height:32px;height:32px;padding:0 10px;font-size:11.5px;border-radius:9px}
 .btn.sm.ic{width:32px;padding:0}
+/* the manual-copy dialog lives in the top layer, so its button is the only feedback the user can see */
+.btn.ok{border-color:var(--ok);color:var(--ok)}
 
 /* Link rows */
 .vl{position:relative}
@@ -1378,8 +1380,12 @@ function askConfirm({title,msg,ok,danger=true}){
   });
 }
 function askCopy(t){
-  $('cpT').textContent=tr('copy_title');$('cpSel').textContent=tr('select_all');$('cpA').value=t;
-  $('cpSel').onclick=()=>{$('cpA').focus();$('cpA').select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok)toast(tr('copied'))};
+  // the toast is below the top layer, so while this dialog is open it would be hidden:
+  // the button itself confirms the copy instead
+  const sel=$('cpSel');
+  $('cpT').textContent=tr('copy_title');sel.textContent=tr('select_all');$('cpA').value=t;
+  sel.onclick=()=>{sel.textContent='…';$('cpA').focus();$('cpA').select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    sel.textContent=ok?tr('copied'):tr('select_all');if(ok)sel.classList.add('ok');clearTimeout(sel.r);sel.r=setTimeout(()=>{sel.textContent=tr('select_all');sel.classList.remove('ok')},1600)};
   $('dCopy').showModal();$('cpA').select();
 }
 function download(text,name){
@@ -1843,6 +1849,10 @@ async function detLoad(){
 }
 // FIX: no outerHTML — update className + innerHTML in place so listeners stay alive
 function detHeader(){
+  // runTest and runDns reach here after an await, by which time a Back press has already
+  // closed the detail and set D to null; without this guard the redraw throws and the
+  // rest of the finish line (progress bar, toast) never runs
+  if(!D)return;
   const it=D.it;
   let host=it.url,path='';try{const u=new URL(it.fetchUrl);host=u.host;path=u.pathname+u.search}catch(e){}
   $('dhost').textContent=host;$('dpath').textContent=path;$('dpath').title=it.url;$('dhost').title=host;
