@@ -1315,6 +1315,8 @@ $('nclose').onclick=hideNudge;$('nstar').onclick=()=>{$('nudge').hidden=true;ls.
 if(matchMedia('(max-width:600px)').matches)document.body.classList.add('f-collapsed');
 $('dfilico').innerHTML=IC.filter;
 $('back').innerHTML=IC.back;$('aboutBack').innerHTML=IC.back;$('dopen').innerHTML=IC.open;$('dre').innerHTML=IC.refresh;$('ddns').innerHTML=IC.globe;$('dcopy').innerHTML=IC.copy;
+// these icon-only buttons carry their name only in the title: give them an aria-label for screen readers
+[['back',tr('back')],['aboutBack',tr('back')],['dopen',tr('open_link')],['dre',tr('recheck')],['ddns',tr('check_domains')],['dcopy',tr('copy')]].forEach(([id,t])=>{$(id).setAttribute('aria-label',t)});
 
 /* theme */
 const eff=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
@@ -1927,7 +1929,8 @@ function route(){
     showAbout();return}
   const m=location.hash.match(/^#v=(.+)$/);
   const q=getHashQ().q;
-  if(q!=null&&$('q').value!==q)$('q').value=q;
+  // a #v= hash carries the detail view's search, not the list's: don't leak it into the list search box
+  if(q!=null&&m==null&&$('q').value!==q)$('q').value=q;
   if(m){const raw=m[1].split('&')[0];
     let it=byUrl.get(decUrl(raw));if(!it)it=items.find(x=>x.url===raw||decUrl(x.url)===decUrl(raw));
     if(it){const g=getHashQ();
