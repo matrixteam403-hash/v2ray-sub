@@ -1137,7 +1137,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  valid:'Valid',total_cfg:'Total configs',configs:'Configs',open:'Open',more:'More',
  copy_link:'Copy link',remove_item:'Remove from list',removed_t:'Removed',
  m_alive:'Healthy ones',m_bad:'Problematic ones',m_all:'All',m_view:'Current view',
- found_problems:'{n} problem links found',all_fine:'Everything looks fine',
+ found_problems:'{n} problem links found',all_fine:'Everything looks fine',stopped:'Check stopped',
  purge_confirm:'Remove {n} broken links from the list?',purge_soft:'{n} links are kept because of network errors or timeouts (they may just be blocked on your connection).',
  rem_info:'{n} of these links were found in the README and will be removed in the new version',rem_noreadme:'README has not been read yet',
  restore:'Restore',list_empty:'The list is empty',
@@ -1168,7 +1168,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  valid:'معتبر',total_cfg:'کل کانفیگ‌ها',configs:'کانفیگ‌ها',open:'باز کردن',more:'بیشتر',
  copy_link:'کپی لینک',remove_item:'حذف از لیست',removed_t:'حذف شد',
  m_alive:'سالم‌ها',m_bad:'مشکل‌دارها',m_all:'همه',m_view:'نمایش فعلی',
- found_problems:'{n} لینک مشکل‌دار پیدا شد',all_fine:'همه چیز سالم است',
+ found_problems:'{n} لینک مشکل‌دار پیدا شد',all_fine:'همه چیز سالم است',stopped:'بررسی متوقف شد',
  purge_confirm:'{n} لینک خراب از لیست حذف شود؟',purge_soft:'{n} لینک به‌خاطر خطای شبکه یا timeout نگه داشته می‌شود (ممکن است روی اینترنت شما فیلتر باشد).',
  rem_info:'{n} لینک از این لیست در README پیدا شد و در نسخه‌ی جدید حذف می‌شود',rem_noreadme:'README هنوز خوانده نشده',
  restore:'بازگردانی',list_empty:'لیست خالی است',
@@ -1449,9 +1449,11 @@ async function runAll(){
   running=true;stopReq=false;
   items.forEach(i=>{i.status='pending';i.note='';i.ms=null;i.total=i.valid=0;i.protos={}});sched();
   await pool(items,CONC,checkItem,()=>stopReq);
-  running=false;stopReq=false;sched();
-  const p=items.filter(i=>PROBLEM.has(i.status)).length;
-  toast(p?tr('found_problems',{n:nf(p)}):tr('all_fine'));
+  running=false;
+  const stopped=stopReq;stopReq=false;sched();
+  // a stopped run is not finished: most links may still be untested, so don't claim all is fine
+  if(stopped)toast(tr('stopped'));
+  else{const p=items.filter(i=>PROBLEM.has(i.status)).length;toast(p?tr('found_problems',{n:nf(p)}):tr('all_fine'))}
   if(!ls.get('sc_nudge',false)&&items.length)setTimeout(()=>{$('nudge').hidden=false},1800);
 }
 function removeItems(list){
