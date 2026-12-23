@@ -1626,9 +1626,13 @@ $('q').oninput=()=>{syncHash();render();listToTop()};$('sort').onchange=()=>{ls.
 function syncHash(){
   // while the detail is open the hash carries its view (search, protocol, filter, sort),
   // so a copied URL reopens exactly that view instead of the default one
-  const h=location.hash,base=h.startsWith('#v=')?h.split('&')[0]:'';
-  const parts=[];if(base)parts.push(base.slice(1));
+  const h=location.hash;
+  const parts=[];
   if(D&&D.it){
+    // the hash holds the address, not the protocol: an http:// link on an https page is checked
+    // as "skip", so its #v= part can vanish from the hash while the detail is open — re-anchor it
+    // from the item, or a copied URL would carry the view parameters without any subscription
+    parts.push('v='+encodeURIComponent(D.it.url));
     if(D.q)parts.push('q='+encodeURIComponent(D.q));
     if(D.proto)parts.push('p='+encodeURIComponent(D.proto));
     if(D.filter&&D.filter!=='all')parts.push('f='+encodeURIComponent(D.filter));
@@ -1638,7 +1642,12 @@ function syncHash(){
     if(q)parts.push('q='+encodeURIComponent(q));
   }
   const next=parts.length?'#'+parts.join('&'):'';
-  if(next!==h)history.replaceState(null,'',next||location.pathname+location.search);
+  if(next!==h){
+    // clearing the hash: restore the page URL as-is (a static path keeps its trailing slash,
+    // so the canonical link and the footer link stay byte-identical)
+    const base=location.href.split('#')[0];
+    history.replaceState(null,'',next?base+next:base);
+  }
 }
 $('dnsOn').onchange=e=>{dnsOn=e.target.checked;ls.set('sc_dns',dnsOn)};
 $('copy').onclick=e=>{
