@@ -1516,12 +1516,15 @@ function rowHtml(i,q){
   const m=i.total?`<span class="v" title="${tr('valid')}">${IC.tick}${nf(i.valid)}</span><span class="t" title="${tr('total_cfg')}">${IC.list}${nf(i.total)}</span>`:'';
   const ms=i.ms!=null?`<span class="ms">${nf(i.ms)}ms</span>`:'';
   const nt=!i.total&&i.note?`<span class="nt">${esc(noteText(i.note))}</span>`:'';
+  // the button is drawn from item state, not from a flag on the DOM element: rows are redrawn
+  // every 150 ms while checking, and a redrawed button would come back enabled and start a second check
+  const busy=i.status==='checking';
   return`<article class="row" data-u="${esc(i.url)}">${stPill(i.status)}
     <a class="u" href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.url)}${i.note?'\n'+esc(noteText(i.note)):''}"><b>${hl(host,q)}</b><small>${hl(path,q)}</small></a>
     <div class="m">${m}${nt}${ms}</div><div class="prs">${pr}</div>
     <div class="act">
       <a class="btn sm ic" data-view href="#v=${encodeURIComponent(i.url)}" title="${tr('configs')}" aria-label="${tr('configs')}: ${esc(host)}">${IC.list}</a>
-      <button class="btn sm ic" data-a="check" title="${tr('recheck')}" aria-label="${tr('recheck')}: ${esc(host)}">${IC.refresh}</button>
+      <button class="btn sm ic" data-a="check"${busy?' disabled':''} title="${tr('recheck')}" aria-label="${tr('recheck')}: ${esc(host)}">${busy?IC.spin:IC.refresh}</button>
       <a class="btn sm ic ropen" href="${esc(i.url)}" target="_blank" rel="noopener" title="${tr('open')}" aria-label="${tr('open')}: ${esc(host)}">${IC.open}</a>
       <button class="btn sm ic" data-a="more" data-menu title="${tr('more')}" aria-label="${tr('more')}: ${esc(host)}">${IC.more}</button>
     </div></article>`;
@@ -1602,7 +1605,7 @@ $('win').onclick=async e=>{
   if(e.target.closest('[data-view]')){listY=scrollY;return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const it=byUrl.get(b.closest('.row').dataset.u);if(!it)return;
-  if(b.dataset.a==='check'){b.disabled=true;checkItem(it).finally(()=>{b.disabled=false})}
+  if(b.dataset.a==='check'){if(it.status==='checking')return;b.disabled=true;checkItem(it).finally(()=>{b.disabled=false})}
   else if(b.dataset.a==='more')openMenu(b,[
     {label:tr('copy_link'),icon:IC.copy,fn:()=>copyText(it.url)},
     {label:tr('remove_item'),icon:IC.trash,danger:1,fn:()=>{removeItems([it]);sched();toast(tr('removed_t'))}}
