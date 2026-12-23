@@ -709,7 +709,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
   <div class="bar"><i id="dprog"></i></div>
   <div class="tools" id="dtools">
     <button type="button" class="btn pri" id="dtest"></button>
-    <div class="search"><span id="dsico"></span><input type="search" id="dq" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"></div>
+    <div class="search"><span id="dsico"></span><input type="search" id="dq" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><output class="qcount" id="dqcount" for="dq"></output></div>
     <button type="button" class="btn" id="dfilters" aria-expanded="false" aria-controls="dmore"><span id="dfilico"></span><span data-i18n="filters">Filters</span><em id="dfiln"></em></button>
     <div id="dmore">
     <div class="chips" id="dchips" style="flex:0 1 auto"></div>
@@ -1416,6 +1416,9 @@ document.addEventListener('click',e=>{if(!$('menu').hidden&&!e.target.closest('#
 // an Esc that closes the menu must not also fire the next Esc behavior (back from the detail view);
 // stop it only while the menu is open, or every Esc press would swallow the search-clear and back actions
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){e.stopImmediatePropagation();closeMenu(true)}});
+// an Esc that closes an open dialog (shortcut list, add links, manual copy, confirm) must not also run
+// the next Esc behavior (back from the detail or about view); stop it only while a dialog is open
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('dialog[open]'))e.stopImmediatePropagation()});
 
 /* items */
 function toFetchUrl(u){
@@ -1812,6 +1815,8 @@ async function detLoad(){
   // highlight the query in config names with text nodes, never by re-parsing HTML
   if(q)for(const el of $('dwin').querySelectorAll('b[data-hl]'))el.replaceChildren(markNode(el.textContent,q));
   const none=!r.count;
+  // how many configs the search or filters keep, like the list view's counter
+  $('dqcount').textContent=(nfOn&&D.it.total)?tr('shown_of',{v:nf(r.count),n:nf(D.it.total)}):'';
   $('dmsg').hidden=!none;
   if(none){
     const it=D.it;
