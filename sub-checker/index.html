@@ -943,9 +943,9 @@ function workerMain(){
   }
   const pc=new Map();
   async function once(h,p){
-    const t0=performance.now();
     const tryPath=async(path,ms)=>{
-      const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+      // measure each path on its own: a timed-out first probe must not inflate the retry's ms
+      const t0=performance.now(),ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
       try{await fetch(`https://${h.includes(':')?'['+h+']':h}:${p}${path}`,{mode:'no-cors',cache:'no-store',signal:ac.signal})}
       catch(e){clearTimeout(t);if(e.name==='TimeoutError'||e.name==='AbortError')return{ms:null,why:'timeout'};return{ms:null,why:'network'}}
       clearTimeout(t);return{ms:Math.round(performance.now()-t0),why:'ok'}
@@ -1515,8 +1515,10 @@ function paint(){
   if($('list').hidden)return;
   const vl=$('vl');
   const top=vl.getBoundingClientRect().top+scrollY;
-  const start=Math.max(0,Math.floor((scrollY-top)/RH)-4);
   const cnt=Math.ceil(innerHeight/RH)+10;
+  // if the list shrank below the current scroll position (filter/search changed, a re-check),
+  // the window would point past the end and draw blank — clamp it to the last rows
+  const start=Math.min(Math.max(0,Math.floor((scrollY-top)/RH)-4),Math.max(0,vis.length-cnt));
   $('win').style.transform=`translateY(${start*RH}px)`;
   const q=norm($('q').value);
   // a scroll just redraws the window: skip the entrance animation then, and restart it on a new list
