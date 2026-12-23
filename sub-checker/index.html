@@ -1624,7 +1624,7 @@ $('chips').onkeydown=e=>{
   all[n].focus();if(all[n].dataset.f!==filter){chipsArmed=true;filter=all[n].dataset.f;ls.set('sc_filter',filter);render();listToTop()}
 };
 $('run').onclick=runAll;
-$('q').oninput=()=>{syncHash();render();listToTop()};$('sort').onchange=()=>{ls.set('sc_sort',$('sort').value);render();listToTop()};
+$('q').oninput=()=>{syncHash();render();listToTop()};$('sort').onchange=()=>{ls.set('sc_sort',$('sort').value);syncHash();render();listToTop()};
 function syncHash(){
   // while the detail is open the hash carries its view (search, protocol, filter, sort),
   // so a copied URL reopens exactly that view instead of the default one
@@ -1642,6 +1642,9 @@ function syncHash(){
   }else{
     const q=$('q').value.trim();
     if(q)parts.push('q='+encodeURIComponent(q));
+    // the list sort travels in the URL too, so a copied "Fastest" list reopens in that order
+    const s=$('sort').value;
+    if(s)parts.push('s='+encodeURIComponent(s));
   }
   const next=parts.length?'#'+parts.join('&'):'';
   if(next!==h){
@@ -1787,11 +1790,22 @@ function remRender(){
   $('remList').innerHTML=[...removed].map(u=>`<div><span>${esc(u)}</span><button class="btn sm ic" data-r="${esc(u)}" title="${tr('restore')}">${IC.undo}</button></div>`).join('')||`<div class="msg">${tr('list_empty')}</div>`;
 }
 $('rem').onclick=()=>{remRender();$('dRem').showModal()};
-$('remList').onclick=e=>{
-  const b=e.target.closest('[data-r]');if(!b)return;
-  removed.delete(b.dataset.r);ls.set('sc_removed',[...removed]);addLinks([b.dataset.r]);remRender();render();
+// restoring must put the link back into extras as well: removeItems takes it out of extras, and
+// on reload only the README and extras are re-read, so a user link that is restored without its
+// extras entry is gone for good. A README link needs no extras entry — the README re-adds it.
+// "covered by the README" = addLinks would actually add it from the README (a line with a
+// trailing comment is not a link to addLinks, so a link like that still needs an extras entry)
+const inReadme=u=>!!readmeText&&parseReadme(readmeText).some(l=>{const x=l.split('#')[0];return x===u&&/^https?:\/\/\S+$/.test(x)});
+const restoreLinks=list=>{
+  list.forEach(u=>removed.delete(u));
+  ls.set('sc_removed',[...removed]);
+  addLinks(list);
+  extras=[...new Set([...extras,...list.filter(u=>!inReadme(u))])];
+  ls.set('sc_extra',extras);
+  remRender();render();
 };
-$('remAll').onclick=()=>{const l=[...removed];removed.clear();ls.set('sc_removed',[]);addLinks(l);remRender();render()};
+$('remList').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;restoreLinks([b.dataset.r])};
+$('remAll').onclick=()=>restoreLinks([...removed]);
 $('remCopy').onclick=()=>copyText([...removed].join('\n'));
 $('rdCopy').onclick=()=>{if(!readmeText)return toast(tr('rem_noreadme'));const r=cleanReadme();copyText(r.text,tr('readme_copied',{n:nf(r.dropped)}))};
 $('rdDl').onclick=()=>{if(!readmeText)return toast(tr('rem_noreadme'));download(cleanReadme().text,'README.md')};
@@ -1994,9 +2008,14 @@ function route(){
     showAbout.clicked=false;
     showAbout();return}
   const m=location.hash.match(/^#v=(.+)$/);
-  const q=getHashQ().q;
-  // a #v= hash carries the detail view's search, not the list's: don't leak it into the list search box
-  if(q!=null&&m==null&&$('q').value!==q)$('q').value=q;
+  const g=getHashQ();
+  // a #v= hash carries the detail view's search, not the list's: don't leak it into the list search box.
+  // Same for #s=: a shared sort applies to the list's select for that view only (the saved sort
+  // preference is left alone), and an unknown value is ignored
+  if(m==null){
+    if(g.q!=null&&$('q').value!==g.q)$('q').value=g.q;
+    if(g.s&&['cfg','ms','st'].includes(g.s)&&$('sort').value!==g.s)$('sort').value=g.s;
+  }
   if(m){const raw=m[1].split('&')[0];
     let it=byUrl.get(decUrl(raw));if(!it)it=items.find(x=>x.url===raw||decUrl(x.url)===decUrl(raw));
     if(it){const g=getHashQ();
