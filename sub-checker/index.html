@@ -767,7 +767,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
 </dialog>
 <dialog id="dAdd" aria-labelledby="addT">
   <h2 id="addT" data-i18n="add_title">Add links</h2>
-  <textarea id="extra" placeholder="One link per line" data-i18n-ph="extra_ph"></textarea>
+  <textarea id="extra" autofocus placeholder="One link per line" data-i18n-ph="extra_ph"></textarea>
   <div class="df"><button class="btn pri" id="addOk" data-i18n="add_ok">Add</button><button class="btn" data-close data-i18n="close">Close</button></div>
 </dialog>
 <dialog id="dRem" aria-labelledby="remT">
@@ -1551,8 +1551,10 @@ function paint(){
     if(!$('menu').hidden&&menuKey){const b=menuBtnNow();if(b)b.setAttribute('aria-expanded','true')}
 }
 // a filter change, search or sort can shrink the list below the current scroll position:
-// bring the list under the sticky toolbar instead of leaving the user staring at empty space
-const listToTop=()=>{const vl=$('vl');if(!vl||$('list').hidden)return;const h=$('siteHeader').offsetHeight,y=vl.getBoundingClientRect().top+scrollY-h-8;if(scrollY>y)scrollTo(0,Math.max(0,y))};
+// bring the list under the sticky toolbar instead of leaving the user staring at empty space.
+// Only when the position is actually past the end of the list: a search keystroke that keeps the
+// list longer than the user's position must not yank them back to the first rows
+const listToTop=()=>{const vl=$('vl');if(!vl||$('list').hidden)return;const h=$('siteHeader').offsetHeight,top=vl.getBoundingClientRect().top+scrollY;if(scrollY-top>vis.length*RH)scrollTo(0,Math.max(0,top-h-8))};
 function render(){
   const n=items.length;const S={};let tc=0,vc=0;
   for(const i of items){S[i.status]=(S[i.status]||0)+1;tc+=i.total;vc+=i.valid}
@@ -1829,8 +1831,10 @@ let detStart=-1,detSig='';
 // below changes every tick while a check runs — the rows re-draw live (pending → ok/bad)
 // instead of only after the final update bumps gen and the whole view repaints at once
 let dnsTick=0;
-// a filter change re-draws the rows: bring the detail under the sticky header instead of jumping to the top of the page
-const detToTop=()=>{const h=$('siteHeader').offsetHeight,y=$('detail').getBoundingClientRect().top+scrollY-h-8;if(scrollY>y)scrollTo(0,Math.max(0,y))};
+// a filter change re-draws the rows: bring the detail under the sticky header instead of jumping
+// to the top of the page — but only when the position is past the end of the rows, so a search
+// keystroke that keeps enough rows does not yank a user deep in a long list back to the first rows
+const detToTop=()=>{const h=$('siteHeader').offsetHeight,box=$('dvl');const top=$('detail').getBoundingClientRect().top+scrollY,end=box.getBoundingClientRect().top+scrollY+box.offsetHeight;if(scrollY>end)scrollTo(0,Math.max(0,top-h-8))};
 async function detLoad(){
   if(!D||$('detail').hidden)return;
   const box=$('dvl');
