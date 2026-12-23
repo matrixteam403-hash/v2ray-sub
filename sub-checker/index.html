@@ -1580,8 +1580,19 @@ $('chips').onkeydown=e=>{
 $('run').onclick=runAll;
 $('q').oninput=()=>{syncHash();render()};$('sort').onchange=()=>{ls.set('sc_sort',$('sort').value);render()};
 function syncHash(){
-  const q=$('q').value.trim(),h=location.hash,base=h.startsWith('#v=')?h.split('&')[0]:'';
-  const parts=[];if(base)parts.push(base.slice(1));if(q)parts.push('q='+encodeURIComponent(q));
+  // while the detail is open the hash carries its view (search, protocol, filter, sort),
+  // so a copied URL reopens exactly that view instead of the default one
+  const h=location.hash,base=h.startsWith('#v=')?h.split('&')[0]:'';
+  const parts=[];if(base)parts.push(base.slice(1));
+  if(D&&D.it){
+    if(D.q)parts.push('q='+encodeURIComponent(D.q));
+    if(D.proto)parts.push('p='+encodeURIComponent(D.proto));
+    if(D.filter&&D.filter!=='all')parts.push('f='+encodeURIComponent(D.filter));
+    if(D.sort)parts.push('s='+encodeURIComponent(D.sort));
+  }else{
+    const q=$('q').value.trim();
+    if(q)parts.push('q='+encodeURIComponent(q));
+  }
   const next=parts.length?'#'+parts.join('&'):'';
   if(next!==h)history.replaceState(null,'',next||location.pathname+location.search);
 }
@@ -1935,7 +1946,7 @@ document.addEventListener('keydown',e=>{
   const t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
   if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('detail').hidden?$('q').focus():$('dq').focus()}
   else if(e.key==='Escape'&&t&&t.id==='q'&&t.value){t.value='';syncHash();render();t.blur()}
-  else if(e.key==='Escape'&&t&&t.id==='dq'&&t.value){t.value='';D&&(D.q='');detSched()}
+  else if(e.key==='Escape'&&t&&t.id==='dq'&&t.value){t.value='';D&&(D.q='');syncHash();detSched()}
   else if(e.key==='Escape'&&!$('about').hidden&&!e.defaultPrevented){$('aboutBack').click()}
   else if(e.key==='Escape'&&!$('detail').hidden&&!e.defaultPrevented){$('back').click()}
   else if(e.key==='?'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();showKbdHelp()}
@@ -1949,10 +1960,10 @@ function showKbdHelp(){
 }
 addEventListener('resize',()=>{if(!$('detail').hidden)detSched();else paintSched()});
 
-$('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){  D.filter=D.filter===b.dataset.df&&b.dataset.df!=='all'?'all':b.dataset.df;D.needTop=true;detHeader();detSched()}};
+$('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){  D.filter=D.filter===b.dataset.df&&b.dataset.df!=='all'?'all':b.dataset.df;D.needTop=true;detHeader();detSched();syncHash()}};
 // needTop re-applies detToTop after the async redraw, when the list height is known
-$('dq').oninput=e=>{D.q=e.target.value.trim();D.needTop=true;detSched()};
-$('dp').onchange=e=>{D.proto=e.target.value;D.needTop=true;detSched()};
+$('dq').oninput=e=>{D.q=e.target.value.trim();D.needTop=true;syncHash();detSched()};
+$('dp').onchange=e=>{D.proto=e.target.value;D.needTop=true;detSched();syncHash()};
 // a phone shows one compact row of the detail bar; the Filters button opens the rest
 const setMore=(on)=>{$('dtools').classList.toggle('more',on);$('dfilters').setAttribute('aria-expanded',on)};
 $('dfilters').onclick=()=>setMore(!$('dtools').classList.contains('more'));
@@ -1960,7 +1971,7 @@ $('dfilters').onclick=()=>setMore(!$('dtools').classList.contains('more'));
 $('back').addEventListener('click',()=>setMore(false));
 // resizing across the phone width must re-sync the compact-bar class, not only the "more" state
 matchMedia('(max-width:600px)').addEventListener('change',e=>{document.body.classList.toggle('f-collapsed',e.matches);if(!e.matches)setMore(false)});
-$('dre').onclick=e=>{const b=e.currentTarget;b.disabled=true;checkItem(D.it).finally(()=>{b.disabled=false})};
+$('dre').onclick=e=>{const b=e.currentTarget;b.disabled=true;b.innerHTML=IC.spin;checkItem(D.it).finally(()=>{b.disabled=false;b.innerHTML=IC.refresh})};
 function openGone(raw){
   const url=decUrl(raw);
   const it={url,fetchUrl:url,status:'invalid',note:'',ms:null,kind:'',total:0,valid:0,protos:{}};
