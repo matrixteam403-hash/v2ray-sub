@@ -42,7 +42,7 @@ The checker in [`sub-checker/`](sub-checker/) is a static page, hosted on GitHub
 - **Flags bad configs:** empty address, private or local address, bad port, bad UUID, unknown cipher, incomplete structure.
 - **Per-link detail:** protocol mix, config count, valid count, and a filterable config list with copy buttons. You can also sort the list (name, protocol, server or status), search it (matches are highlighted in each config name, and one typo in a protocol word still finds it: "vmss" finds vmess), and filter it by protocol or by state (a chip that is on can be pressed again to clear it). A copy button shows a tick when the config is copied.
 - **Share a view:** the Share button copies a link that reopens the same link detail in another tab or for another person, with the search text, protocol filter, status filter and sort order you had set. A short note next to the button says that the link shows the subscription address.
-- **Optional DNS check:** resolves config domains with DNS over HTTPS to find dead domains.
+- **Optional DNS check:** resolves config domains with DNS over HTTPS to find dead domains. The globe button on a config row shows a spinner while its domain is resolving, so the press is never silent.
 - **Browser HTTPS probe:** shows which hosts answer (this is not a proxy test; see the note in the page).
 - **Privacy:** no upload, no account, and no tracking. The list and the removed links stay in your browser's local storage.
 - **Shareable view:** the search text is kept in the URL (`#q=`), and a link to one subscription opens as `#v=`. If the link is no longer in the list, the page says so clearly (with the address it tried) instead of a short toast, and the back button returns to the list.

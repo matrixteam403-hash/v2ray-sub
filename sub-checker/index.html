@@ -2010,7 +2010,8 @@ $('dwin').onclick=async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const i=+b.dataset.i;
   if(b.dataset.a==='ccopy'){b.disabled=true;const r=await call({t:'raws',url:D.it.url,idx:i});await copyText(r.text);b.innerHTML=IC.tick;b.classList.add('ok');setTimeout(()=>{b.innerHTML=IC.copy;b.classList.remove('ok');b.disabled=false},1200)}
-  else if(b.dataset.a==='ccheck')runDns([i]);
+  else if(b.dataset.a==='ccheck'){ // show a spinner at once: the row only re-draws when the answer lands
+    b.disabled=true;b.innerHTML=IC.spin;await runDns([i]);b.innerHTML=IC.globe;b.disabled=false}
 };
 
 /* Browser HTTPS probe only; not a proxy connectivity test. */
