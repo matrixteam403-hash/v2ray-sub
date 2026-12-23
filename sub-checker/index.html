@@ -1509,7 +1509,9 @@ function computeVis(){
   vis=v;
 }
 function rowHtml(i,q){
-  let host=i.url,path='';try{const u=new URL(i.fetchUrl);host=u.host;path=u.pathname+u.search}catch(e){}
+  // fetchUrl is where the check actually reads from (github blob becomes raw.githubusercontent); if it
+  // ever fails to parse, fall back to the item's own url — never the raw url string as a "host"
+  let host='',path='';try{const u=new URL(i.fetchUrl);host=u.host;path=u.pathname+u.search}catch(e){try{const u2=new URL(i.url);host=u2.host;path=u2.pathname+u2.search}catch(e2){host=i.url}}
   const pr=Object.entries(i.protos||{}).slice(0,3).map(([k,x])=>`<span class="pr">${esc(k)} ${nf(x)}</span>`).join('');
   const m=i.total?`<span class="v" title="${tr('valid')}">${IC.tick}${nf(i.valid)}</span><span class="t" title="${tr('total_cfg')}">${IC.list}${nf(i.total)}</span>`:'';
   const ms=i.ms!=null?`<span class="ms">${nf(i.ms)}ms</span>`:'';
@@ -1781,11 +1783,11 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
 /* ---------- detail view ---------- */
-function cRow(r){
+function cRow(r,busy){
   const dt=r.d==='bad'?tag('bad',IC.x+tr('d_missing'))
     :r.d==='ok'||r.d==='ip'?tag('ok',IC.globe,'DNS')
     :r.d==='err'?tag('wn',IC.alert+tr('d_failed'))
-    :r.d==='pending'?tag('mu',IC.spin):'';
+    :r.d==='pending'?tag('mu',IC.spin,tr('d_checking')):'';
   const iss=r.issues.length?tag('bad',IC.alert+'<span class="tt">'+esc(issueText(r.issues[0]))+'</span>',r.issues.map(issueText).join(lang==='fa'?'، ':', ')):'';
   const L=r.l;
   const lv=L?(L.s==='ok'?tag(L.ms<250?'ok':L.ms<700?'wn':'bad',IC.okc+nf(L.ms)+'ms',tr('t_alive')):
@@ -1797,10 +1799,14 @@ function cRow(r){
     <div class="cn"><b title="${esc(r.name||r.host)}" data-hl="${r.i}">${esc(r.name||r.host)}</b><small>${esc(r.host)}${r.port?':'+r.port:''}</small></div>
     ${r.net?`<span class="pr x">${esc(r.net)}</span>`:''}${r.sec?`<span class="pr x">${esc(r.sec)}</span>`:''}
     ${iss}${dt}${lv}${ok}
-    <button class="btn sm ic" data-a="ccheck" data-i="${r.i}" title="${tr('check_domain')}" aria-label="${tr('check_domain')}">${IC.globe}</button>
+    <button class="btn sm ic" data-a="ccheck" data-i="${r.i}"${busy?' disabled':''} title="${tr('check_domain')}" aria-label="${tr('check_domain')}">${busy?IC.spin:IC.globe}</button>
     <button class="btn sm ic" data-a="ccopy" data-i="${r.i}" title="${tr('copy_cfg')}" aria-label="${tr('copy_cfg')}">${IC.copy}</button></div>`;
 }
 let draf=0;const detSched=()=>{cancelAnimationFrame(draf);draf=requestAnimationFrame(detLoad)};
+// a single-config domain check in flight: the rows re-draw while it runs (the 700 ms interval),
+// so the busy state lives here, on the page — a redraw must keep the spinner and the disabled
+// button, and a second press on the redone row must not start a second check
+const dnsBusy=new Set();
 // one short group fade per view change, not per row paint
 function groupIn(){const w=$('dwin');if(!w||REDUCE())return;w.classList.remove('grp-in');void w.offsetWidth;w.classList.add('grp-in');clearTimeout(groupIn.t);groupIn.t=setTimeout(()=>w.classList.remove('grp-in'),340)}
 let detStart=-1,detSig='';
@@ -1833,7 +1839,7 @@ async function detLoad(){
   $('dwin').style.transform=`translateY(${first*DRH}px)`;
   // a filter change shrank the list after the first detToTop ran: correct the position now that the height is known
   if(D.needTop){D.needTop=false;detToTop()}
-  $('dwin').innerHTML=r.rows.map(cRow).join('');
+  $('dwin').innerHTML=r.rows.map(r=>cRow(r,dnsBusy.has(r.i))).join('');
   // the Filters button shows how many filters are on (here: the rows are drawn, so it is never stale)
   const nfOn=(D.q?1:0)+(D.proto?1:0)+(D.filter!=='all'?1:0);
   $('dfiln').textContent=nfOn||'';$('dfilters').classList.toggle('on',!!nfOn);
@@ -2081,8 +2087,11 @@ $('dwin').onclick=async e=>{
     }else{b.innerHTML=IC.xc;b.classList.add('no');setTimeout(()=>{b.innerHTML=IC.copy;b.classList.remove('no')},1200);toast(tr('worker_err'))}
     b.disabled=false;
   }
-  else if(b.dataset.a==='ccheck'){ // show a spinner at once: the row only re-draws when the answer lands
-    b.disabled=true;b.innerHTML=IC.spin;await runDns([i]);b.innerHTML=IC.globe;b.disabled=false}
+  else if(b.dataset.a==='ccheck'){
+    if(dnsBusy.has(i))return;
+    dnsBusy.add(i);b.disabled=true;b.innerHTML=IC.spin;
+    await runDns([i]);
+    dnsBusy.delete(i);b.innerHTML=IC.globe;b.disabled=false}
 };
 
 /* Browser HTTPS probe only; not a proxy connectivity test. */
