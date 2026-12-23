@@ -1238,7 +1238,7 @@ function matchRanges(s,q){
         const fx=typo(tok0);
         if(fx!==tok0){tok=fx;j=0;while((j=n.indexOf(tok,j))>=0){rs.push([j,j+tok.length]);j+=tok.length}}
       }
-    else{const re=new RegExp(tok.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'),'g');for(const mm of n.matchAll(re))if(mm[0])rs.push([mm.index,mm.index+mm[0].length])}
+      else{const re=new RegExp(tok0.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'),'g');for(const mm of n.matchAll(re))if(mm[0])rs.push([mm.index,mm.index+mm[0].length])}
   if(!rs.length)return rs;
   rs.sort((a,b)=>a[0]-b[0]);const mg=[rs[0]];
   for(const r of rs.slice(1)){const l=mg[mg.length-1];if(r[0]<=l[1])l[1]=Math.max(l[1],r[1]);else mg.push(r)}
@@ -1967,7 +1967,7 @@ document.addEventListener('keydown',e=>{
   const dlg=!!document.querySelector('dialog[open]');
   if(e.key==='/'&&!typing&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('detail').hidden?$('q').focus():$('dq').focus()}
   else if(e.key==='Escape'&&t&&t.id==='q'&&t.value){t.value='';syncHash();render();t.blur()}
-  else if(e.key==='Escape'&&t&&t.id==='dq'&&t.value){t.value='';D&&(D.q='');syncHash();detSched()}
+  else if(e.key==='Escape'&&t&&t.id==='dq'&&t.value){t.value='';D&&(D.q='');syncHash();detSched();t.blur()}
   else if(e.key==='Escape'&&!$('about').hidden&&!e.defaultPrevented){$('aboutBack').click()}
   else if(e.key==='Escape'&&!$('detail').hidden&&!e.defaultPrevented){$('back').click()}
   else if(e.key==='?'&&!typing&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();showKbdHelp()}
