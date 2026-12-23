@@ -1916,6 +1916,10 @@ async function showDetail(it){
   if(!same){const a=document.activeElement;lastOpener=a&&a.closest?a.closest('.row')?.dataset.u||null:null}
   // a different link re-arms the stat pop; closing the detail can pause the animation, so never rely on animationend alone
   if(!same){dStatsIn=false;$('dstats').classList.remove('stats-in')}
+  // a new link starts with an empty test bar; a test still running on the previous link is stopped here,
+  // or its steps and its 100% finish would keep writing into this link's bar
+  if(!same&&T){T.stop=true;T=null}
+  if(!same)$('dprog').style.width='0';
   $('list').hidden=true;$('detail').hidden=false;
   setMore(false);
   if(!same)groupIn();
@@ -2042,6 +2046,8 @@ function openGone(raw){
   const it={url,fetchUrl:url,status:'invalid',note:'',ms:null,kind:'',total:0,valid:0,protos:{}};
   $('list').hidden=true;$('detail').hidden=false;D={it,filter:'all',q:'',proto:'',sort:'',tok:0};
   $('dq').value='';$('dsort').value='';
+  // same as showDetail: the previous link's test stops and its bar clears
+  if(T){T.stop=true;T=null}$('dprog').style.width='0';
   // the gone link is not in the list, so there is no view to share (mirrors showDetail)
   $('dshare').hidden=$('dshnote').hidden=true;
   detHeader();
