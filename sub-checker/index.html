@@ -309,6 +309,8 @@ html[dir=ltr] #back svg{transform:scaleX(-1)}
 .mi .ml{flex:1;display:flex;align-items:center;gap:8px}
 .mi em{font-style:normal;color:var(--muted);font-size:11px}
 .mi.dg{color:var(--bad)}
+.mi.dis,.btn.dis{opacity:.45;cursor:default}
+.mi.dis:hover,.btn.dis:hover{background:transparent;border-color:var(--line)}
 dialog{width:min(34rem,92vw);color:var(--ink);background:var(--panel);border:1px solid var(--line-strong);border-radius:20px;padding:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(5,6,15,.6);backdrop-filter:blur(3px)}
 dialog h2{margin:0 0 12px;font-size:16px;font-weight:800}
@@ -1083,7 +1085,7 @@ function workerMain(){
     }
     if(m.t==='raws'){
       const it=store.get(m.url);if(!it)return{text:''};
-      if(m.idx!=null)return{text:it.configs[m.idx].raw};
+      if(m.idx!=null){const c=it.configs[m.idx];return{text:c?c.raw:''}}
       return{text:filt(m).map(i=>it.configs[i].raw).join('\n')};
     }
     if(m.t==='tinit'){pc.clear();
@@ -1390,23 +1392,25 @@ function openMenu(btn,its){
   menuKey=btn.closest('.row')&&btn.dataset.a?btn.closest('.row').dataset.u+'|'+btn.dataset.a:null;
   btn.setAttribute('aria-haspopup','menu');
   menuItems=its;menuBtn=btn;const m=$('menu');
-  m.innerHTML=its.map((x,i)=>x.href
+  m.innerHTML=its.map((x,i)=>{const off=x.count===0;
+    return x.href
     ?`<a class="mi" data-mi="${i}" href="${esc(x.href)}" target="_blank" rel="noopener"><span class="ml">${x.icon||''}${x.label}</span></a>`
     :x.get
-    ?`<div class="mirow"><button type="button" class="mi" data-mi="${i}"><span class="ml">${x.icon||''}${x.label}</span><em>${x.count!=null?nf(x.count):''}</em></button><button type="button" class="btn sm ic" data-dl="${i}" title="${tr('download')}" aria-label="${tr('download')}">${IC.dl}</button></div>`
-    :`<button type="button" class="mi ${x.danger?'dg':''}" data-mi="${i}"><span class="ml">${x.icon||''}${x.label}</span></button>`).join('');
+    ?`<div class="mirow"><button type="button" class="mi${off?' dis':''}" data-mi="${i}"${off?' disabled':''}><span class="ml">${x.icon||''}${x.label}</span><em>${x.count!=null?nf(x.count):''}</em></button><button type="button" class="btn sm ic${off?' dis':''}" data-dl="${i}"${off?' disabled':''} title="${tr('download')}" aria-label="${tr('download')}">${IC.dl}</button></div>`
+    :`<button type="button" class="mi ${x.danger?'dg':''}" data-mi="${i}"><span class="ml">${x.icon||''}${x.label}</span></button>`}).join('');
   m.hidden=false;
   btn.setAttribute('aria-expanded','true');
   const r=btn.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
   m.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-h-8))+'px';
   m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';
-  const f=m.querySelector('button,a');if(f)f.focus();
+  // a disabled first item cannot take focus; move to the first live one
+  const f=[...m.querySelectorAll('button,a')].find(x=>!x.disabled);if(f)f.focus();
 }
 const closeMenu=(refocus=false)=>{const m=$('menu');if(m.hidden)return;m.hidden=true;const b=menuBtnNow();if(b)b.setAttribute('aria-expanded','false');if(refocus&&b&&document.contains(b))b.focus();menuKey=null};
 $('menu').onclick=async e=>{
   const dl=e.target.closest('[data-dl]'),row=e.target.closest('[data-mi]');
-  if(dl){const x=menuItems[+dl.dataset.dl];closeMenu(true);download(await x.get(),x.file||'list.txt');return}
-  if(row){const x=menuItems[+row.dataset.mi];if(x.href){closeMenu();return}closeMenu(true);if(x.get)copyText(await x.get());else x.fn()}
+  if(dl){const x=menuItems[+dl.dataset.dl];if(x.count===0)return;closeMenu(true);const t=await x.get();t?download(t,x.file||'list.txt'):toast(tr('worker_err'));return}
+  if(row){const x=menuItems[+row.dataset.mi];if(x.href){closeMenu();return}if(x.count===0)return;closeMenu(true);if(x.get){const t=await x.get();t?copyText(t):toast(tr('worker_err'))}else x.fn()}
 };
 document.addEventListener('click',e=>{if(!$('menu').hidden&&!e.target.closest('#menu')&&!e.target.closest('[data-menu]'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});
@@ -1998,7 +2002,7 @@ $('ddns').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.innerHTML=
 $('dcopy').dataset.menu=1;
 $('dcopy').onclick=e=>{
   const it=D.it;
-  const mk=(label,icon,count,p,file)=>({label,icon,count,file,get:()=>call({t:'raws',url:it.url,...p}).then(r=>r.text)});
+  const mk=(label,icon,count,p,file)=>({label,icon,count,file,get:()=>call({t:'raws',url:it.url,...p}).then(r=>(r&&r.text)||'')});
   openMenu(e.currentTarget,[
     mk(tr('d_alive'),IC.okc,it.alive||0,{filter:'alive'},'alive-configs.txt'),
     mk(tr('d_dead'),IC.xc,it.dead||0,{filter:'dead'},'dead-configs.txt'),
@@ -2022,7 +2026,15 @@ $('dshare').onclick=()=>{
 $('dwin').onclick=async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const i=+b.dataset.i;
-  if(b.dataset.a==='ccopy'){b.disabled=true;const r=await call({t:'raws',url:D.it.url,idx:i});await copyText(r.text);b.innerHTML=IC.tick;b.classList.add('ok');setTimeout(()=>{b.innerHTML=IC.copy;b.classList.remove('ok');b.disabled=false},1200)}
+  if(b.dataset.a==='ccopy'){
+    b.disabled=true;b.innerHTML=IC.spin;
+    const r=await call({t:'raws',url:D.it.url,idx:i});
+    if(r&&r.text){
+      await copyText(r.text);
+      b.innerHTML=IC.tick;b.classList.add('ok');setTimeout(()=>{b.innerHTML=IC.copy;b.classList.remove('ok')},1200);
+    }else{b.innerHTML=IC.copy;toast(tr('worker_err'))}
+    b.disabled=false;
+  }
   else if(b.dataset.a==='ccheck'){ // show a spinner at once: the row only re-draws when the answer lands
     b.disabled=true;b.innerHTML=IC.spin;await runDns([i]);b.innerHTML=IC.globe;b.disabled=false}
 };
