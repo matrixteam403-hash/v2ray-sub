@@ -1798,7 +1798,10 @@ function syncReadmeDates(lines){
       Y=-1595+33*Math.floor(days/12053);days%=12053;Y+=4*Math.floor(days/1461);days%=1461;
       if(days>365){Y+=Math.floor((days-1)/365);days=(days-1)%365}
       if(days<186){M=1+Math.floor(days/31);D=1+days%31}else{M=7+Math.floor((days-186)/30);D=1+(days-186)%30}
-      h=teh.getUTCHours();mi=teh.getUTCMinutes();se=teh.getUTCSeconds();
+      // the 3.5 h offset only moves the date; the clock must move with it, or the stamp shows
+      // UTC hours (e.g. 07:00 at 10:30 Tehran time)
+      const tms=(now.getTime()+3.5*3600*1000)%864e5;
+      h=Math.floor(tms/36e5);mi=Math.floor(tms/6e4)%60;se=Math.floor(tms/1e3)%60;
     }else{
       Y=now.getUTCFullYear();M=now.getUTCMonth()+1;D=now.getUTCDate();
       h=now.getUTCHours();mi=now.getUTCMinutes();se=now.getUTCSeconds();
