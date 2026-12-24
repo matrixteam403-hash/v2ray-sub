@@ -1156,7 +1156,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  f_all:'All',f_alive:'Alive',f_problem:'Problems',f_weak:'Weak',f_opaque:'Unreadable',
  none_found:'Nothing found',none_found_q:'No link matches “{q}”',none_filter:'No link has this status yet. Start a check first, or choose All.',reset_view:'Clear search and filter',no_links:'No links loaded',readme_fail:'Could not read the README. Add links manually.',
  valid:'Valid',total_cfg:'Total configs',configs:'Configs',open:'Open',more:'More',
- copy_link:'Copy link',remove_item:'Remove from list',removed_t:'Removed',
+ copy_link:'Copy link',row_cfgs:'Copy configs',remove_item:'Remove from list',removed_t:'Removed',
  m_alive:'Healthy ones',m_bad:'Problematic ones',m_all:'All',m_view:'Current view',
  found_problems:'{n} problem links found',all_fine:'Everything looks fine',stopped:'Check stopped',
  purge_confirm:'Remove {n} broken links from the list?',purge_soft:'{n} links are kept because of network errors or timeouts (they may just be blocked on your connection).',
@@ -1187,7 +1187,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  f_all:'همه',f_alive:'سالم',f_problem:'مشکل‌دار',f_weak:'ضعیف',f_opaque:'غیرقابل خواندن',
  none_found:'موردی پیدا نشد',none_found_q:'هیچ لینکی با «{q}» جور نیست',none_filter:'هیچ لینکی هنوز این وضعیت را ندارد. اول بررسی را شروع کنید یا «همه» را بزنید.',reset_view:'پاک کردن جست‌وجو و فیلتر',no_links:'لینکی بارگذاری نشد',readme_fail:'خواندن README ناموفق بود؛ لینک‌ها را دستی اضافه کنید',
  valid:'معتبر',total_cfg:'کل کانفیگ‌ها',configs:'کانفیگ‌ها',open:'باز کردن',more:'بیشتر',
- copy_link:'کپی لینک',remove_item:'حذف از لیست',removed_t:'حذف شد',
+ copy_link:'کپی لینک',row_cfgs:'کپی کانفیگ‌ها',remove_item:'حذف از لیست',removed_t:'حذف شد',
  m_alive:'سالم‌ها',m_bad:'مشکل‌دارها',m_all:'همه',m_view:'نمایش فعلی',
  found_problems:'{n} لینک مشکل‌دار پیدا شد',all_fine:'همه چیز سالم است',stopped:'بررسی متوقف شد',
  purge_confirm:'{n} لینک خراب از لیست حذف شود؟',purge_soft:'{n} لینک به‌خاطر خطای شبکه یا timeout نگه داشته می‌شود (ممکن است روی اینترنت شما فیلتر باشد).',
@@ -1653,6 +1653,14 @@ $('win').onclick=async e=>{
   if(b.dataset.a==='check'){if(it.status==='checking')return;b.disabled=true;checkItem(it).finally(()=>{b.disabled=false})}
   else if(b.dataset.a==='more')openMenu(b,[
     {label:tr('copy_link'),icon:IC.copy,fn:()=>copyText(it.url)},
+    {label:tr('row_cfgs'),icon:IC.list,count:it.total,file:'configs.txt',get:async()=>{
+      // the worker keeps parsed configs in memory: when it does not have the link yet (e.g. after a
+      // reload) run the same check the detail view runs, so the copy never silently returns nothing
+      const r=await call({t:'list',url:it.url,offset:0,limit:1});
+      if(!r||!r.count)await checkItem(it);
+      const t=await call({t:'raws',url:it.url,filter:'all'});
+      return (t&&t.text)||''
+    }},
     {label:tr('remove_item'),icon:IC.trash,danger:1,fn:()=>{removeItems([it]);sched();toast(tr('removed_t'))}}
   ]);
 };
