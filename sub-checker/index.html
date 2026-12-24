@@ -2181,6 +2181,9 @@ $('dcopy').dataset.menu=1;
 $('dcopy').onclick=e=>{
   const it=D.it;
   const mk=(label,icon,count,p,file)=>({label,icon,count,file,get:()=>call({t:'raws',url:it.url,...p}).then(r=>(r&&r.text)||'')});
+  // the "no longer in the list" placeholder has no configs the worker can read, so its Copy menu
+  // would offer items that only error: on that page the link itself is the only copyable thing
+  if(it.gone){openMenu(e.currentTarget,[{label:tr('copy_link'),icon:IC.copy,fn:()=>copyText(it.url)}]);return}
   openMenu(e.currentTarget,[
     {label:tr('copy_link'),icon:IC.copy,fn:()=>copyText(it.url)},
     mk(tr('d_alive'),IC.okc,it.alive||0,{filter:'alive'},'alive-configs.txt'),
