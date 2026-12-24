@@ -1565,7 +1565,9 @@ function rowHtml(i,q){
       <button class="btn sm ic" data-a="more" data-menu title="${tr('more')}" aria-label="${tr('more')}: ${esc(host)}">${IC.more}</button>
     </div></article>`;
 }
-let lastStart=-1,statsIn=false,dStatsIn=false,chipsArmed=true;
+let lastStart=-1,statsIn=false,dStatsIn=false,chipsArmed=true,rowNav=null;
+// ArrowDown/ArrowUp at the rendered window edge remembers the target row (absolute vis index);
+// paint focuses it once the scroll has drawn the row into the window
 // the pop is one-shot per view: the class comes off after the last card lands, but the latch stays,
 // so re-renders (every 150 ms while checking) never re-arm it
 $('stats').addEventListener('animationend',e=>{if(e.target===$('stats').lastElementChild)$('stats').classList.remove('stats-in')});
@@ -1585,6 +1587,7 @@ function paint(){
   $('win').classList.toggle('scrolling',scrolling);
   $('win').innerHTML=vis.slice(start,start+cnt).map(i=>rowHtml(i,q)).join('');
     if(!$('menu').hidden&&menuKey){const b=menuBtnNow();if(b)b.setAttribute('aria-expanded','true')}
+  if(rowNav!=null){const rows=[...$('win').querySelectorAll('.row')],el=rows[rowNav-start]&&rows[rowNav-start].querySelector('[data-view]');if(el){el.focus({preventScroll:true});rowNav=null}else if(rowNav<0||rowNav>=vis.length)rowNav=null}
 }
 // a filter change, search or sort can shrink the list below the current scroll position:
 // bring the list under the sticky toolbar instead of leaving the user staring at empty space.
@@ -2038,7 +2041,7 @@ async function showDetail(it){
   setMore(false);
   if(!same)groupIn();
   if(!same)D={it,filter:'all',q:'',proto:'',sort:'',tok:0};
-  detNav=null;
+  detNav=null;rowNav=null;
   $('dq').value=D.q;$('dsort').value=D.sort;$('dp').value=D.proto;qclearSync();
   $('dshare').hidden=$('dshnote').hidden=![...byUrl.values()].some(x=>x===it);
   detHeader();
@@ -2088,7 +2091,7 @@ $('back').onclick=e=>{e.preventDefault();if(leaveT)return;
 let aboutFromApp=false; // true when the help page was opened from inside the app, not by a direct #about link
 function showAbout(){
   aboutFromApp=true;
-  $('list').hidden=true;$('detail').hidden=true;$('about').hidden=false;
+  $('list').hidden=true;$('detail').hidden=true;$('about').hidden=false;rowNav=null;
   scrollTo(0,0);
   const b=$('aboutBack');if(b)b.focus();
 }
@@ -2149,6 +2152,10 @@ document.addEventListener('keydown',e=>{
   // Enter over the list search opens the first result, the same as clicking its row:
   // it goes through the same hash navigation, so the back button and list position behave identically
   else if(e.key==='Enter'&&t&&t.id==='q'&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('list').hidden){const f=vis[0];if(f){e.preventDefault();listY=scrollY;location.hash='#v='+encodeURIComponent(f.url)}}
+  // arrows walk the list rows on their view links (Tab still reaches every row button), the
+  // same way the detail walks its config rows; at a window edge the target row is remembered
+  // and paint focuses it after the scroll draws the new window
+  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&t&&t.matches&&t.matches('#win .row [data-view]')){const dir=e.key==='ArrowDown'?1:-1,rows=[...$('win').querySelectorAll('.row')],i=rows.indexOf(t.closest('.row'));if(i>=0){const j=i+dir;if(j>=0&&j<rows.length){e.preventDefault();const el=rows[j].querySelector('[data-view]');if(el)el.focus({preventScroll:true})}else{const u=decodeURIComponent(t.getAttribute('href').slice(3)),ni=vis.findIndex(x=>x.url===u)+dir;if(ni<0){e.preventDefault();$('q').focus()}else if(ni<vis.length){e.preventDefault();const sy=scrollY;scrollBy(0,RH*8*dir);if(scrollY!==sy)rowNav=ni}}}}
   // ArrowDown in the list search focuses the first visible row, like the detail's ArrowDown:
   // a keyboard user reaches the rows without counting Tabs from the top of the page
   else if(e.key==='ArrowDown'&&t&&t.id==='q'&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('list').hidden){const f=vis[0];if(f){e.preventDefault();const el=$('win').querySelector('.row[data-u="'+CSS.escape(f.url)+'"] [data-view]');if(el)el.focus({preventScroll:true})}}
@@ -2189,7 +2196,7 @@ function openGone(raw){
   // fetchUrl goes through toFetchUrl like addLinks does, so the header shows the raw host for a
   // github.com blob link — the same one the row and the live detail showed before it left the list
   const it={url,fetchUrl:toFetchUrl(url),status:'invalid',note:'',ms:null,kind:'',total:0,valid:0,protos:{},gone:true};
-  $('list').hidden=true;$('detail').hidden=false;D={it,filter:'all',q:'',proto:'',sort:'',tok:0};detNav=null;$('back').focus({preventScroll:true});
+  $('list').hidden=true;$('detail').hidden=false;D={it,filter:'all',q:'',proto:'',sort:'',tok:0};detNav=null;rowNav=null;$('back').focus({preventScroll:true});
   $('dq').value='';$('dsort').value='';
   // the gone view never runs detLoad (the worker does not know this url), so the previous link's
   // search counter and Filters badge must be cleared here or they would linger beside the empty
