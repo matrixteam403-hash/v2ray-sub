@@ -1723,11 +1723,14 @@ $('addOk').onclick=()=>{
       l.forEach(u=>removed.delete(u));ls.set('sc_removed',[...removed]);
     try{extras=extras.filter(u=>!removed.has(u)||l.includes(u));ls.set('sc_extra',extras)}catch(e){}
   const before=items.length;addLinks(l);
+  const newUrls=new Set(items.slice(before).map(i=>i.url));
   extras=[...new Set([...extras,...items.slice(before).map(i=>i.url)])];ls.set('sc_extra',extras);
   $('extra').value='';$('dAdd').close();render();
   // the new rows are usually out of view after the dialog closes: say what happened
   const added=items.length-before;
   toast(added?tr('added_t',{n:nf(added)}):tr('add_none'));
+  // and show the first new row: jump to it if it survives the current filter and sort
+  if(added&&!$('list').hidden){const ni=vis.findIndex(x=>newUrls.has(x.url));if(ni>-1){const vl=$('vl'),top=vl.getBoundingClientRect().top+scrollY;scrollTo({top:Math.max(0,top+ni*RH-$('siteHeader').offsetHeight-8),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
 };
 let readmeText='';
 const URL_LINE=/^https?:\/\/\S+$/;
