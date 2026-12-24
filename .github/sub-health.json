@@ -1,58 +1,30 @@
 {
- "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-protocol/shadowsocks.txt": {
+ "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-NL.txt": {
   "count": 1,
+  "first": "2026-12-24",
+  "kind": "hard",
+  "last": "2026-12-24",
+  "reason": "HTTP 404"
+ },
+ "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-protocol/shadowsocks.txt": {
+  "count": 2,
   "first": "2026-12-23",
   "kind": "hard",
-  "last": "2026-12-23",
+  "last": "2026-12-24",
   "reason": "HTTP 404"
  },
  "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/refs/heads/main/Best-Results/proxies.txt": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-23",
   "kind": "hard",
-  "last": "2026-12-23",
+  "last": "2026-12-24",
   "reason": "empty"
  },
- "https://raw.githubusercontent.com/TelegaVPN/free-vpn-keys/main/sub/base64/all.txt": {
-  "count": 2,
-  "first": "2026-12-22",
-  "kind": "hard",
-  "last": "2026-12-23",
-  "reason": "HTTP 404"
- },
- "https://raw.githubusercontent.com/TelegaVPN/free-vpn-keys/main/sub/base64/vless.txt": {
-  "count": 2,
-  "first": "2026-12-22",
-  "kind": "hard",
-  "last": "2026-12-23",
-  "reason": "HTTP 404"
- },
- "https://raw.githubusercontent.com/TelegaVPN/free-vpn-keys/main/sub/singbox/all.json": {
-  "count": 2,
-  "first": "2026-12-22",
-  "kind": "hard",
-  "last": "2026-12-23",
-  "reason": "HTTP 404"
- },
- "https://raw.githubusercontent.com/TelegaVPN/free-vpn-keys/main/sub/v2raytun/all.txt": {
-  "count": 2,
-  "first": "2026-12-22",
-  "kind": "hard",
-  "last": "2026-12-23",
-  "reason": "HTTP 404"
- },
- "https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/site/configs.json": {
-  "count": 2,
-  "first": "2026-12-22",
-  "kind": "hard",
-  "last": "2026-12-23",
-  "reason": "HTTP 404"
- },
  "https://raw.githubusercontent.com/moneyfly1/collectSub/refs/heads/main/config_all_merged_nodes.txt": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-23",
   "kind": "hard",
-  "last": "2026-12-23",
+  "last": "2026-12-24",
   "reason": "HTTP 404"
  }
 }
