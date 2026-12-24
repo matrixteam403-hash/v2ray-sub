@@ -1739,13 +1739,18 @@ function syncReadmeDates(lines){
   const key=/(updat|آخرین|بروز|به‌?روز|آپدیت|تاریخ|last|modified|refresh)/i;
   const dateRe=/(?<!\d)(\d{4})([-/.])(\d{1,2})\2(\d{1,2})(?:([ T]+)(\d{1,2}):(\d{2})(?::(\d{2}))?)?(?!\d)/;
   const gdm=[0,31,59,90,120,151,181,212,243,273,304,334];
+  let inc=false;
   for(let k=0;k<lines.length;k++){
     const line=lines[k];
+    const t=line.trim();
+    if(t.startsWith('```')||t.startsWith('~~~')){inc=!inc;continue}
+    if(inc)continue;
     if(!key.test(line))continue;
     const ascii=toAsciiDigits(line);
     const m=ascii.match(dateRe);if(!m)continue;
     const y=+m[1],jal=y>=1300&&y<=1500;
     if(!jal&&(y<2000||y>2100))continue;
+    if(!(+m[3]>=1&&+m[3]<=12&&+m[4]>=1&&+m[4]<=31))continue;
     let Y,M,D,h,mi,se;
     if(jal){
       const gy=teh.getUTCFullYear(),gm=teh.getUTCMonth()+1,gd=teh.getUTCDate();
