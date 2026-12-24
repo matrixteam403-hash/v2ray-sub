@@ -60,7 +60,7 @@ The checker in [`sub-checker/`](sub-checker/) is a static page, hosted on GitHub
 - **Clear first steps:** the hero shows a short 3-step guide, and an empty list says what to do next (add a link, or start a check).
 - **Languages:** Persian (RTL, default) and English (LTR), remembered per browser.
 
-**How to use it:** open [matrixteam.cv/v2ray-sub/sub-checker](https://matrixteam.cv/v2ray-sub/sub-checker/), press *Start check* (or *Start check* in the empty list), then use the chips to show only alive, weak or problematic links. Open any link to see its configs.
+**How to use it:** open [matrixteam.cv/v2ray-sub/sub-checker](https://matrixteam.cv/v2ray-sub/sub-checker/), press *Start check* (or *Start check* in the empty list), then use the chips to show only alive, weak or problematic links — or just press one of the summary cards, which applies the matching filter and the chips show it is on. Open any link to see its configs.
 
 **Run it locally:**
 

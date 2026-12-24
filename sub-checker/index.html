@@ -212,6 +212,7 @@ html[dir=rtl] .hero:before{-webkit-mask-image:radial-gradient(85% 90% at 35% 50%
 .stat b i{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-weight:400;font-size:11px;color:var(--muted)}
 .stat span{color:var(--muted);font-size:11.5px}
 .stat.ok b{color:var(--ok)}.stat.bad b{color:var(--bad)}.stat.mute b{color:var(--mute)}
+.stat.clk{cursor:pointer}
 .bar{height:3px;background:var(--line);border-radius:3px;margin-bottom:12px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-deep),var(--accent));transition:width .25s}
 
@@ -1153,7 +1154,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  st_alive:'Alive',st_weak:'Weak',st_empty:'Empty',st_invalid:'Invalid',st_opaque:'Unreadable',st_dead:'Dead',st_skip:'Skipped',st_pending:'Pending',st_checking:'Checking',
  s_total:'Total links',s_alive:'Alive',s_problem:'Problems',s_opaque:'Unreadable',s_valid:'Valid configs',
  b_stop:'Stop',b_start:'Start check',b_again:'Check again',b_purge:'Remove broken',b_copy:'Copy list',b_add:'Add',b_removed:'Removed',
- f_all:'All',f_alive:'Alive',f_problem:'Problems',f_weak:'Weak',f_opaque:'Unreadable',
+ f_all:'All',f_alive:'Alive',f_problem:'Problems',f_weak:'Weak',f_opaque:'Unreadable',stat_filter:'Filter: {s}',
  none_found:'Nothing found',none_found_q:'No link matches “{q}”',none_filter:'No link has this status yet. Start a check first, or choose All.',reset_view:'Clear search and filter',no_links:'No links loaded',readme_fail:'Could not read the README. Add links manually.',
  valid:'Valid',total_cfg:'Total configs',configs:'Configs',open:'Open',more:'More',
  copy_link:'Copy link',row_cfgs:'Copy configs',remove_item:'Remove from list',removed_t:'Removed',
@@ -1184,7 +1185,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  st_alive:'سالم',st_weak:'ضعیف',st_empty:'خالی',st_invalid:'نامعتبر',st_opaque:'غیرقابل خواندن',st_dead:'خراب',st_skip:'ردشده',st_pending:'در انتظار',st_checking:'در حال بررسی',
  s_total:'کل لینک‌ها',s_alive:'سالم',s_problem:'مشکل‌دار',s_opaque:'غیرقابل خواندن',s_valid:'کانفیگ معتبر',
  b_stop:'توقف',b_start:'شروع بررسی',b_again:'بررسی دوباره',b_purge:'حذف مشکل‌دارها',b_copy:'کپی لیست',b_add:'افزودن',b_removed:'حذف‌شده‌ها',
- f_all:'همه',f_alive:'سالم',f_problem:'مشکل‌دار',f_weak:'ضعیف',f_opaque:'غیرقابل خواندن',
+ f_all:'همه',f_alive:'سالم',f_problem:'مشکل‌دار',f_weak:'ضعیف',f_opaque:'غیرقابل خواندن',stat_filter:'فیلتر: {s}',
  none_found:'موردی پیدا نشد',none_found_q:'هیچ لینکی با «{q}» جور نیست',none_filter:'هیچ لینکی هنوز این وضعیت را ندارد. اول بررسی را شروع کنید یا «همه» را بزنید.',reset_view:'پاک کردن جست‌وجو و فیلتر',no_links:'لینکی بارگذاری نشد',readme_fail:'خواندن README ناموفق بود؛ لینک‌ها را دستی اضافه کنید',
  valid:'معتبر',total_cfg:'کل کانفیگ‌ها',configs:'کانفیگ‌ها',open:'باز کردن',more:'بیشتر',
  copy_link:'کپی لینک',row_cfgs:'کپی کانفیگ‌ها',remove_item:'حذف از لیست',removed_t:'حذف شد',
@@ -1605,13 +1606,14 @@ function render(){
   // the card pop plays only on the first paint: while it is in flight the numbers are updated
   // in place, because the one-shot class is removed by the last card's animationend, which cannot
   // fire while a re-render replaces the nodes (every 150 ms while checking)
-  const sv=[['',nf(n),'',tr('s_total')],['ok',nf(c('alive')),'',tr('s_alive')],['bad',nf(prob),'',tr('s_problem')],['mute',nf(c('opaque')),'',tr('s_opaque')],['',nf(vc),`<i>${IC.list}${nf(tc)}</i>`,tr('s_valid')]];
+  // a fifth field: the status filter the card applies (the last card is not a filter)
+  const sv=[['',nf(n),'',tr('s_total'),'all'],['ok',nf(c('alive')),'',tr('s_alive'),'alive'],['bad',nf(prob),'',tr('s_problem'),'problem'],['mute',nf(c('opaque')),'',tr('s_opaque'),'opaque'],['',nf(vc),`<i>${IC.list}${nf(tc)}</i>`,tr('s_valid')]];
   const stEl=$('stats');
   if(stEl.classList.contains('stats-in')&&stEl.children.length===sv.length){
-    for(let k=0;k<sv.length;k++)stEl.children[k].firstElementChild.innerHTML=sv[k][1]+sv[k][2];
+    for(let k=0;k<sv.length;k++){stEl.children[k].firstElementChild.innerHTML=sv[k][1]+sv[k][2];if(sv[k][4])stEl.children[k].setAttribute('aria-pressed',filter===sv[k][4])}
   }else{
     if(!statsIn){statsIn=true;stEl.classList.add('stats-in')}
-    stEl.innerHTML=sv.map(([k,v,x,l])=>`<div class="stat ${k}"><b>${v}${x}</b><span>${l}</span></div>`).join('');
+    stEl.innerHTML=sv.map(([k,v,x,l,f])=>`<div class="stat ${k}${f?' clk':''}"${f?` data-f="${f}" role="button" tabindex="0" aria-pressed="${filter===f}" title="${tr('stat_filter',{s:tr('f_'+f)})}"`:''}><b>${v}${x}</b><span>${l}</span></div>`).join('');
   }
   $('prog').style.width=(n?done/n*100:0)+'%';
   $('run').innerHTML=running?IC.stop+'<span class="lb">'+tr('b_stop')+'</span>':IC.play+`<span class="lb">${done===n&&n&&done>0?tr('b_again'):tr('b_start')}</span>`;
@@ -1623,10 +1625,12 @@ function render(){
   const chips=[['all',tr('f_all'),n],['alive',tr('f_alive'),c('alive')],['problem',tr('f_problem'),prob],['weak',tr('f_weak'),c('weak')],['opaque',tr('f_opaque'),c('opaque')]];
   // the chip pop plays only when the selection actually changes, not on every 150 ms re-render while checking
   const arm=chipsArmed;chipsArmed=false;
-  const ac=document.activeElement,af=ac&&ac.dataset?ac.dataset.f:null;
+  const ac=document.activeElement,af=ac&&ac.dataset?ac.dataset.f:null,afInStats=!!(af&&ac.closest&&ac.closest('#stats'));
   $('chips').innerHTML=chips.map(([k,l,x])=>`<button type="button" class="chip ${filter===k?'on':''}" data-f="${k}" aria-pressed="${filter===k}">${l}<em>${nf(x)}</em></button>`).join('');
   $('chips').classList.toggle('chips-in',arm);
-  if(af){const nb=$('chips').querySelector(`[data-f="${af}"]`);if(nb)nb.focus()}
+  if(af&&!afInStats){const nb=$('chips').querySelector(`[data-f="${af}"]`);if(nb)nb.focus()}
+  // a re-render replaces the stat nodes: put focus back on the pressed card, as the chips do
+  if(af&&afInStats){const nb=stEl.querySelector(`[data-f="${af}"]`);if(nb)nb.focus()}
   computeVis();
   $('vl').style.height=vis.length*RH+'px';
   const qv=$('q').value.trim();
@@ -1670,6 +1674,9 @@ $('win').onclick=async e=>{
   ]);
 };
 $('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b&&b.dataset.f!==filter){chipsArmed=true;filter=b.dataset.f;ls.set('sc_filter',filter);render();listToTop()}};
+// the summary cards are the same filters in big type: a press applies the matching status filter
+$('stats').onclick=e=>{const b=e.target.closest('[data-f]');if(b&&b.dataset.f!==filter){chipsArmed=true;filter=b.dataset.f;ls.set('sc_filter',filter);render();listToTop()}};
+$('stats').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-f]')){e.preventDefault();e.target.closest('[data-f]').click()}};
 $('chips').onkeydown=e=>{
   const k=e.key;if(k!=='ArrowRight'&&k!=='ArrowLeft'&&k!=='Home'&&k!=='End')return;
   const all=[...$('chips').querySelectorAll('[data-f]')],i=all.indexOf(document.activeElement);
