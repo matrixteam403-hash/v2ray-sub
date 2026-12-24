@@ -2149,6 +2149,9 @@ document.addEventListener('keydown',e=>{
   // Enter over the list search opens the first result, the same as clicking its row:
   // it goes through the same hash navigation, so the back button and list position behave identically
   else if(e.key==='Enter'&&t&&t.id==='q'&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('list').hidden){const f=vis[0];if(f){e.preventDefault();listY=scrollY;location.hash='#v='+encodeURIComponent(f.url)}}
+  // ArrowDown in the list search focuses the first visible row, like the detail's ArrowDown:
+  // a keyboard user reaches the rows without counting Tabs from the top of the page
+  else if(e.key==='ArrowDown'&&t&&t.id==='q'&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('list').hidden){const f=vis[0];if(f){e.preventDefault();const el=$('win').querySelector('.row[data-u="'+CSS.escape(f.url)+'"] [data-view]');if(el)el.focus({preventScroll:true})}}
   // arrows walk the detail's config rows: from the config search box to the first row, then
   // between rows in the focused column; at the window edge detNav carries the target row into
   // the next scroll and detLoad focuses it once the new window has drawn the rows
