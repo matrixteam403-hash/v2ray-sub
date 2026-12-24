@@ -677,7 +677,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Check progress" data-i18n-aria="prog_label"><i id="prog"></i></div>
   <div class="tools">
     <button type="button" class="btn pri" id="run"></button>
-    <div class="search"><span id="sico"></span><input type="search" id="q" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><button type="button" class="qclear" id="qclear" hidden aria-label="Clear search" data-i18n-aria="clear_search"></button><output class="qcount" id="qcount" for="q"></output></div>
+    <div class="search"><span id="sico"></span><input type="search" id="q" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><button type="button" class="qclear" id="qclear" hidden aria-label="Clear search" data-i18n-aria="clear_search"></button><output class="qcount" id="qcount" for="q" aria-live="polite"></output></div>
     <select id="sort" aria-label="Sort" data-i18n-aria="sort">
       <option value="" data-i18n="sort_default">Default</option><option value="cfg" data-i18n="sort_cfg">Most configs</option><option value="ms" data-i18n="sort_ms">Fastest</option><option value="st" data-i18n="sort_st">Problems first</option>
     </select>
@@ -726,7 +726,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Check progress" data-i18n-aria="prog_label"><i id="dprog"></i></div>
   <div class="tools" id="dtools">
     <button type="button" class="btn pri" id="dtest"></button>
-    <div class="search"><span id="dsico"></span><input type="search" id="dq" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><button type="button" class="qclear" id="dqclear" hidden aria-label="Clear search" data-i18n-aria="clear_search"></button><output class="qcount" id="dqcount" for="dq"></output></div>
+    <div class="search"><span id="dsico"></span><input type="search" id="dq" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><button type="button" class="qclear" id="dqclear" hidden aria-label="Clear search" data-i18n-aria="clear_search"></button><output class="qcount" id="dqcount" for="dq" aria-live="polite"></output></div>
     <button type="button" class="btn" id="dfilters" aria-expanded="false" aria-controls="dmore"><span id="dfilico"></span><span data-i18n="filters">Filters</span><em id="dfiln"></em></button>
     <div id="dmore">
     <div class="chips" id="dchips" style="flex:0 1 auto"></div>
