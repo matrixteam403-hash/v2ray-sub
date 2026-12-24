@@ -1888,8 +1888,10 @@ async function detLoad(){
   $('dmsg').hidden=!none;
   if(none){
     const it=D.it;
-    const extra=(D.q||D.proto||D.filter!=='all')?tr('d_none_hint'):'';
-    $('dmsg').textContent=(it.status==='opaque'?tr('d_opaque'):(it.status==='checking'||it.status==='pending')?tr('d_checking'):(!it.total?(noteText(it.note)||LBL(it.status)):tr('none_found')))+extra;
+    // a shared link to a link that left the list says so, and a redraw (scroll, resize, a
+    // search keystroke) must keep that message, not replace it with the synthetic status word
+    const extra=(!it.gone&&(D.q||D.proto||D.filter!=='all'))?tr('d_none_hint'):'';
+    $('dmsg').textContent=(it.status==='opaque'?tr('d_opaque'):(it.status==='checking'||it.status==='pending')?tr('d_checking'):it.gone?tr('link_gone'):(!it.total?(noteText(it.note)||LBL(it.status)):tr('none_found')))+extra;
   }
 }
 // FIX: no outerHTML — update className + innerHTML in place so listeners stay alive
@@ -2078,7 +2080,9 @@ matchMedia('(max-width:600px)').addEventListener('change',e=>{document.body.clas
 $('dre').onclick=e=>{const b=e.currentTarget;b.disabled=true;b.innerHTML=IC.spin;checkItem(D.it).finally(()=>{b.disabled=false;b.innerHTML=IC.refresh})};
 function openGone(raw){
   const url=decUrl(raw);
-  const it={url,fetchUrl:url,status:'invalid',note:'',ms:null,kind:'',total:0,valid:0,protos:{}};
+  // gone marks the placeholder: detLoad must keep the "no longer in the list" message across
+  // redraws instead of naming the synthetic status (the item never went through a check)
+  const it={url,fetchUrl:url,status:'invalid',note:'',ms:null,kind:'',total:0,valid:0,protos:{},gone:true};
   $('list').hidden=true;$('detail').hidden=false;D={it,filter:'all',q:'',proto:'',sort:'',tok:0};
   $('dq').value='';$('dsort').value='';
   // same as showDetail: the previous link's test stops and its bar clears
@@ -2104,6 +2108,7 @@ $('dcopy').onclick=e=>{
   const it=D.it;
   const mk=(label,icon,count,p,file)=>({label,icon,count,file,get:()=>call({t:'raws',url:it.url,...p}).then(r=>(r&&r.text)||'')});
   openMenu(e.currentTarget,[
+    {label:tr('copy_link'),icon:IC.copy,fn:()=>copyText(it.url)},
     mk(tr('d_alive'),IC.okc,it.alive||0,{filter:'alive'},'alive-configs.txt'),
     mk(tr('d_dead'),IC.xc,it.dead||0,{filter:'dead'},'dead-configs.txt'),
     mk(tr('m_all'),IC.list,it.total,{filter:'all'},'all-configs.txt'),
