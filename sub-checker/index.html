@@ -2135,7 +2135,9 @@ function openGone(raw){
   const url=decUrl(raw);
   // gone marks the placeholder: detLoad must keep the "no longer in the list" message across
   // redraws instead of naming the synthetic status (the item never went through a check)
-  const it={url,fetchUrl:url,status:'invalid',note:'',ms:null,kind:'',total:0,valid:0,protos:{},gone:true};
+  // fetchUrl goes through toFetchUrl like addLinks does, so the header shows the raw host for a
+  // github.com blob link — the same one the row and the live detail showed before it left the list
+  const it={url,fetchUrl:toFetchUrl(url),status:'invalid',note:'',ms:null,kind:'',total:0,valid:0,protos:{},gone:true};
   $('list').hidden=true;$('detail').hidden=false;D={it,filter:'all',q:'',proto:'',sort:'',tok:0};
   $('dq').value='';$('dsort').value='';
   // same as showDetail: the previous link's test stops and its bar clears
