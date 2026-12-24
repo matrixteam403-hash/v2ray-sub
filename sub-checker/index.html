@@ -674,7 +674,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
     <p data-i18n="list_sub">لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.</p>
   </div>
   <section class="stats" id="stats"></section>
-  <div class="bar"><i id="prog"></i></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Check progress" data-i18n-aria="prog_label"><i id="prog"></i></div>
   <div class="tools">
     <button type="button" class="btn pri" id="run"></button>
     <div class="search"><span id="sico"></span><input type="search" id="q" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><button type="button" class="qclear" id="qclear" hidden aria-label="Clear search" data-i18n-aria="clear_search"></button><output class="qcount" id="qcount" for="q"></output></div>
@@ -723,7 +723,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
     </div>
   </div>
   <section class="stats" id="dstats"></section>
-  <div class="bar"><i id="dprog"></i></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Check progress" data-i18n-aria="prog_label"><i id="dprog"></i></div>
   <div class="tools" id="dtools">
     <button type="button" class="btn pri" id="dtest"></button>
     <div class="search"><span id="dsico"></span><input type="search" id="dq" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><button type="button" class="qclear" id="dqclear" hidden aria-label="Clear search" data-i18n-aria="clear_search"></button><output class="qcount" id="dqcount" for="dq"></output></div>
@@ -1166,7 +1166,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  rem_copy:'Copy links',rem_all:'Restore all',rem_clear:'Clear list',rd_copy:'Copy new README',rd_dl:'Download README',rd_edit:'Edit on GitHub',
  readme_copied:'New README copied, {n} links removed',clear_confirm:'Clear the removed list? Do this after updating the README, otherwise README links will show up again.',
  d_missing:'Domain not found',d_failed:'DNS failed',d_total:'Total configs',d_valid:'Valid',d_invalid:'Invalid',d_resp:'Response',
- all_protos:'All protocols',filters:'Filters',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status', share:'Share',share_copied:'Link to this view copied',share_note:'The link shows the subscription address.',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',d_nothing_to_test:'No configs to test in this link',dns_bad:'Domain check finished — {n} domain problem(s)',dns_ok:'Domain check finished — all domains OK',
+ all_protos:'All protocols',filters:'Filters',sort:'Sort configs',sort_def:'Default',sort_name:'Name',sort_proto:'Protocol',sort_host:'Server',sort_status:'Status', share:'Share',share_copied:'Link to this view copied',share_note:'The link shows the subscription address.',d_none_hint:' Clear the search, protocol or status filter to see all configs.',d_opaque:'The content of this link cannot be read by the browser; use the open button to check it.',d_checking:'Checking…',d_nothing_to_test:'No configs to test in this link',dns_bad:'Domain check finished — {n} domain problem(s)',dns_ok:'Domain check finished — all domains OK',prog_label:'Check progress',
  n_unknown:'Unknown format',n_allbad:'All configs are invalid',n_invalid:'{n} invalid',n_html:'Returned an HTML page (not a subscription)',
  n_timeout:'No answer in time (10 s); the server may be slow, blocked or offline',n_network:'The browser could not connect; the site may be down, blocked or offline',n_cors:'The site answered, but the browser blocked the content (CORS)',n_http:'Server refused the request (HTTP {code})',
  i_addr_empty:'Empty address',i_addr_local:'Local address',i_addr_private:'Private address',i_addr_bad:'Invalid address',i_port_bad:'Invalid port',i_uuid_bad:'Invalid UUID',i_pass_empty:'Empty password',
@@ -1197,7 +1197,7 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  rem_copy:'کپی لینک‌ها',rem_all:'بازگردانی همه',rem_clear:'پاک‌کردن لیست',rd_copy:'کپی README جدید',rd_dl:'دانلود README',rd_edit:'ویرایش در GitHub',
  readme_copied:'README جدید کپی شد، {n} لینک حذف شد',clear_confirm:'لیست حذف‌شده‌ها پاک شود؟ این کار را بعد از آپدیت README انجام دهید، وگرنه لینک‌های README دوباره در لیست ظاهر می‌شوند.',
  d_missing:'دامنه ناموجود',d_failed:'DNS ناموفق',d_total:'کل کانفیگ‌ها',d_valid:'معتبر',d_invalid:'نامعتبر',d_resp:'پاسخ',
- all_protos:'همه پروتکل‌ها',filters:'فیلترها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت', share:'اشتراک‌گذاری',share_copied:'لینک این نما کپی شد',share_note:'لینک، آدرس سابسکریپشن را نشان می‌دهد.',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',d_nothing_to_test:'این لینک کانفیگی برای تست ندارد',dns_bad:'بازرسی دامنه‌ها تمام شد — {n} مشکل دامنه',dns_ok:'بازرسی دامنه‌ها تمام شد — همه دامنه‌ها سالم',
+ all_protos:'همه پروتکل‌ها',filters:'فیلترها',sort:'مرتب‌سازی کانفیگ‌ها',sort_def:'پیش‌فرض',sort_name:'نام',sort_proto:'پروتکل',sort_host:'سرور',sort_status:'وضعیت', share:'اشتراک‌گذاری',share_copied:'لینک این نما کپی شد',share_note:'لینک، آدرس سابسکریپشن را نشان می‌دهد.',d_none_hint:' جست‌وجو، پروتکل یا فیلتر وضعیت را پاک کنید تا همه کانفیگ‌ها دیده شوند.',d_opaque:'محتوای این لینک از مرورگر قابل خواندن نیست؛ با دکمه‌ی باز کردن بررسی کنید.',d_checking:'در حال بررسی',d_nothing_to_test:'این لینک کانفیگی برای تست ندارد',dns_bad:'بازرسی دامنه‌ها تمام شد — {n} مشکل دامنه',dns_ok:'بازرسی دامنه‌ها تمام شد — همه دامنه‌ها سالم',prog_label:'پیشرفت بررسی',
  n_unknown:'فرمت ناشناخته',n_allbad:'همه کانفیگ‌ها نامعتبر',n_invalid:'{n} نامعتبر',n_html:'یک صفحه‌ی HTML برگرداند (نه سابسکریپشن)',
  n_timeout:'در مهلت ۱۰ ثانیه پاسخی نداد؛ شاید سرور کند، مسدود یا خاموش است',n_network:'مرورگر نتوانست وصل شود؛ شاید سایت خاموش، مسدود یا بدون اینترنت است',n_cors:'سایت پاسخ داد، اما مرورگر محتوا را مسدود کرد (CORS)',n_http:'سرور درخواست را رد کرد (HTTP {code})',
  i_addr_empty:'آدرس خالی',i_addr_local:'آدرس محلی',i_addr_private:'آدرس خصوصی',i_addr_bad:'آدرس نامعتبر',i_port_bad:'پورت نامعتبر',i_uuid_bad:'UUID نامعتبر',i_pass_empty:'رمز خالی',
@@ -1615,7 +1615,7 @@ function render(){
     if(!statsIn){statsIn=true;stEl.classList.add('stats-in')}
     stEl.innerHTML=sv.map(([k,v,x,l,f])=>`<div class="stat ${k}${f?' clk':''}"${f?` data-f="${f}" role="button" tabindex="0" aria-pressed="${filter===f}" title="${tr('stat_filter',{s:tr('f_'+f)})}"`:''}><b>${v}${x}</b><span>${l}</span></div>`).join('');
   }
-  $('prog').style.width=(n?done/n*100:0)+'%';
+  const pp=Math.round(n?done/n*100:0);$('prog').parentElement.setAttribute('aria-valuenow',pp);$('prog').style.width=pp+'%';
   $('run').innerHTML=running?IC.stop+'<span class="lb">'+tr('b_stop')+'</span>':IC.play+`<span class="lb">${done===n&&n&&done>0?tr('b_again'):tr('b_start')}</span>`;
   const hard=items.reduce((a,i)=>a+(PROBLEM.has(i.status)&&!isSoft(i)?1:0),0);
   $('purge').innerHTML=IC.trash+'<span class="lb">'+tr('b_purge')+'</span>'+(hard?`<span>${nf(hard)}</span>`:'');$('purge').disabled=!hard;
@@ -2040,7 +2040,7 @@ async function showDetail(it){
   // a new link starts with an empty test bar; a test still running on the previous link is stopped here,
   // or its steps and its 100% finish would keep writing into this link's bar
   if(!same&&T){T.stop=true;T=null}
-  if(!same)$('dprog').style.width='0';
+  if(!same){$('dprog').style.width='0';$('dprog').parentElement.setAttribute('aria-valuenow',0)}
   $('list').hidden=true;$('detail').hidden=false;
   // move focus into the detail bar: the row that opened it is hidden now, so without this a
   // keyboard user's next Tab starts at the page header, behind the view they just opened
@@ -2070,7 +2070,7 @@ function leaveDetail(done){
 }
 function hideDetailNow(){clearTimeout(leaveT);leaveT=0;$('dwin').classList.remove('fade-out');$('detail').hidden=true}
 function showList(){
-  if(T){T.stop=true;T=null;$('dprog').style.width='0'}
+  if(T){T.stop=true;T=null;$('dprog').style.width='0';$('dprog').parentElement.setAttribute('aria-valuenow',0)}
   const wasDetail=!$('detail').hidden||!$('about').hidden;
   hideDetailNow();$('about').hidden=true;$('list').hidden=false;D=null;
   render();
@@ -2216,7 +2216,7 @@ function openGone(raw){
   // search box on the "no longer in the list" page
   $('dqcount').textContent='';$('dfiln').textContent='';$('dfilters').classList.remove('on');
   // same as showDetail: the previous link's test stops and its bar clears
-  if(T){T.stop=true;T=null}$('dprog').style.width='0';
+  if(T){T.stop=true;T=null}$('dprog').style.width='0';$('dprog').parentElement.setAttribute('aria-valuenow',0);
   // the gone link is not in the list, so there is no view to share (mirrors showDetail)
   $('dshare').hidden=$('dshnote').hidden=true;
   detHeader();
@@ -2290,10 +2290,10 @@ async function runTest(){
   while(!me.stop){
     const r=await call({t:'tstep',url:it.url,n:16});
     if(!r||r.err){err=true;break}
-    upd(it,r);$('dprog').style.width=(r.tt?r.tp/r.tt*100:0)+'%';detHeader();detSched();
+    upd(it,r);const dp=Math.round(r.tt?r.tp/r.tt*100:0);$('dprog').parentElement.setAttribute('aria-valuenow',dp);$('dprog').style.width=dp+'%';detHeader();detSched();
     if(r.done)break;
   }
-  T=null;$('dprog').style.width=(err||me.stop)?'0':'100%';detHeader();detSched();
+  T=null;const dpx=(err||me.stop)?0:100;$('dprog').parentElement.setAttribute('aria-valuenow',dpx);$('dprog').style.width=dpx+'%';detHeader();detSched();
   if(err){toast(tr('api_err'))}else if(!me.stop)toast(tr('t_done',{a:nf(it.alive),d:nf(it.dead)}));
 }
 $('dtest').onclick=runTest;
