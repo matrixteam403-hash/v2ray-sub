@@ -2035,7 +2035,13 @@ function showList(){
 $('aboutLink').onclick=()=>{showAbout.clicked=true};
 $('aboutBack').onclick=e=>{e.preventDefault();
   // opened from the footer: go back in history; opened directly at #about: just show the list
-  if(!$('about').hidden){if(aboutFromApp&&history.length>1)history.back();if(!$('about').hidden){location.hash='';showList()}}};
+  if(!$('about').hidden){
+    // back() commits asynchronously: writing location.hash='' in the same tick would push a
+    // fresh entry, and the pending back would land on #about again — the about page would flash
+    // back and need a second click. So when back() is asked, let that navigation drive route().
+    if(aboutFromApp&&history.length>1)history.back();
+    else{location.hash='';showList()}
+  }};
 $('back').onclick=e=>{e.preventDefault();if(leaveT)return;
   // fade the rows out first, then close; if the hash is already empty, close directly
   leaveDetail(()=>{if(location.hash&&location.hash!=='#')location.hash='';else showList()})};
