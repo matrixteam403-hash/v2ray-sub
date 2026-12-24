@@ -1561,10 +1561,17 @@ function render(){
   const c=s=>S[s]||0;
   const done=n-c('pending')-c('checking');
   const prob=c('dead')+c('empty')+c('invalid');
-  // the card pop plays only on the first paint, not on every 150 ms re-render while checking
-  if(!statsIn){statsIn=true;$('stats').classList.add('stats-in')}
-  $('stats').innerHTML=[['',nf(n),'',tr('s_total')],['ok',nf(c('alive')),'',tr('s_alive')],['bad',nf(prob),'',tr('s_problem')],['mute',nf(c('opaque')),'',tr('s_opaque')],['',nf(vc),`<i>${IC.list}${nf(tc)}</i>`,tr('s_valid')]]
-    .map(([k,v,x,l])=>`<div class="stat ${k}"><b>${v}${x}</b><span>${l}</span></div>`).join('');
+  // the card pop plays only on the first paint: while it is in flight the numbers are updated
+  // in place, because the one-shot class is removed by the last card's animationend, which cannot
+  // fire while a re-render replaces the nodes (every 150 ms while checking)
+  const sv=[['',nf(n),'',tr('s_total')],['ok',nf(c('alive')),'',tr('s_alive')],['bad',nf(prob),'',tr('s_problem')],['mute',nf(c('opaque')),'',tr('s_opaque')],['',nf(vc),`<i>${IC.list}${nf(tc)}</i>`,tr('s_valid')]];
+  const stEl=$('stats');
+  if(stEl.classList.contains('stats-in')&&stEl.children.length===sv.length){
+    for(let k=0;k<sv.length;k++)stEl.children[k].firstElementChild.innerHTML=sv[k][1]+sv[k][2];
+  }else{
+    if(!statsIn){statsIn=true;stEl.classList.add('stats-in')}
+    stEl.innerHTML=sv.map(([k,v,x,l])=>`<div class="stat ${k}"><b>${v}${x}</b><span>${l}</span></div>`).join('');
+  }
   $('prog').style.width=(n?done/n*100:0)+'%';
   $('run').innerHTML=running?IC.stop+'<span class="lb">'+tr('b_stop')+'</span>':IC.play+`<span class="lb">${done===n&&n&&done>0?tr('b_again'):tr('b_start')}</span>`;
   const hard=items.reduce((a,i)=>a+(PROBLEM.has(i.status)&&!isSoft(i)?1:0),0);
