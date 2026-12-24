@@ -531,6 +531,9 @@ dialog.cp textarea{height:6.5rem}
 .toast{max-width:min(92vw,560px);width:max-content;text-align:center;white-space:normal}
 .qcount{font-size:12px;color:var(--muted);white-space:nowrap}
 .qcount:empty{display:none}
+.qclear{flex:0 0 auto;width:26px;height:26px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.qclear:hover{background:var(--line);color:var(--ink)}
+.qclear svg{position:static;transform:none;width:13px;height:13px}
 mark{background:color-mix(in srgb,var(--accent) 32%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 :root[data-theme=light] mark{background:#fde68a;color:#000}
 .dh .act{position:sticky;top:64px;z-index:3}
@@ -673,7 +676,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
   <div class="bar"><i id="prog"></i></div>
   <div class="tools">
     <button type="button" class="btn pri" id="run"></button>
-    <div class="search"><span id="sico"></span><input type="search" id="q" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><output class="qcount" id="qcount" for="q"></output></div>
+    <div class="search"><span id="sico"></span><input type="search" id="q" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><button type="button" class="qclear" id="qclear" hidden aria-label="Clear search" data-i18n-aria="clear_search"></button><output class="qcount" id="qcount" for="q"></output></div>
     <select id="sort" aria-label="Sort" data-i18n-aria="sort">
       <option value="" data-i18n="sort_default">Default</option><option value="cfg" data-i18n="sort_cfg">Most configs</option><option value="ms" data-i18n="sort_ms">Fastest</option><option value="st" data-i18n="sort_st">Problems first</option>
     </select>
@@ -722,7 +725,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
   <div class="bar"><i id="dprog"></i></div>
   <div class="tools" id="dtools">
     <button type="button" class="btn pri" id="dtest"></button>
-    <div class="search"><span id="dsico"></span><input type="search" id="dq" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><output class="qcount" id="dqcount" for="dq"></output></div>
+    <div class="search"><span id="dsico"></span><input type="search" id="dq" placeholder="Search" aria-label="Search" data-i18n-ph="search" data-i18n-aria="search"><button type="button" class="qclear" id="dqclear" hidden aria-label="Clear search" data-i18n-aria="clear_search"></button><output class="qcount" id="dqcount" for="dq"></output></div>
     <button type="button" class="btn" id="dfilters" aria-expanded="false" aria-controls="dmore"><span id="dfilico"></span><span data-i18n="filters">Filters</span><em id="dfiln"></em></button>
     <div id="dmore">
     <div class="chips" id="dchips" style="flex:0 1 auto"></div>
@@ -1143,7 +1146,7 @@ const REPO='https://github.com/matrixteam403-hash/v2ray-sub';
 let lang=(()=>{try{return localStorage.getItem('sc_lang')==='en'?'en':'fa'}catch(e){return'fa'}})();
 const I18N={
 en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',hero_browse:'Browse subscriptions',hero_check:'Start checking',hero_hint:'Press / to search, and open any link to see its configs.',hero_steps_label:'First steps',hero_step1:'Pick a link',hero_step2:'Press Start check',hero_step3:'Open it to see its configs',empty_next:'What to do next',no_links_hint:'Add a subscription link with the + button, or press Start check to try the example links.',readme_fail_hint:'Use the + button to add your own links.',hero_title_a:'Your subscription',hero_title_b:'toolkit.',hero_desc:'Explore, search and check public subscription links in one place. Every link is read in your browser: see which ones answer, how many configs they carry and what is inside each one.',list_title:'Subscription link directory',list_sub:'Search public links, check their health and inspect every config inside.',features_label:'What the checker does',feat_read:'Reads VLESS, VMess, Trojan, SS, Hysteria2 and Clash',feat_local:'Runs in your browser, nothing is uploaded',feat_filter:'Search, filter and sort every link',feat_detail:'Opens each link to inspect its configs',foot_note:'Free, open-source tools, configs and guides from Matrix Team.',about_link:'Help',about_title:'What this tool does',about_kicker:'Matrix Sub · short guide',about_intro:'Matrix Sub reads public subscription links in your browser. It shows which links answer, how many configs each one has, and what is inside every config.',about_steps_t:'Three steps',about_step1:'Pick a link in the list, or add your own with the + button.',about_step2:'Press Start check, or open one link to read it.',about_step3:'Filter the configs by protocol or status, then test or copy the ones you want.',about_keys_t:'Keyboard',about_privacy_t:'Privacy and limits',foot_repo:'GitHub repository',foot_dir:'VPN directory',foot_team:'Team site',trust_note:'A readable subscription is not proof that its servers work or are safe. Public proxies are untrusted; avoid sensitive traffic. Browser checks are limited by CORS and your network.',title:'Matrix Sub',star:'Star',star_title:'Star on GitHub',home:'Home',theme:'Theme',lang_to:'فارسی',contribute:'Contribute',back_top:'Back to top',status_label:'Status: {s}',shown_of:'{v} of {n}',link_gone:'That link is not in the list any more. It may have moved, or it was never in the README.',offline_msg:'You are offline, or the server cannot be reached. The page still works with the links it already has.',k_title:'Keyboard shortcuts',k_search:'Search',k_enter:'Open the first result',k_help:'This shortcut list',k_theme:'Switch theme',k_esc:'Close, clear or go back',
- search:'Search',sort:'Sort',sort_default:'Default',sort_cfg:'Most configs',sort_ms:'Fastest',sort_st:'Problems first',
+ search:'Search',clear_search:'Clear search',sort:'Sort',sort_default:'Default',sort_cfg:'Most configs',sort_ms:'Fastest',sort_st:'Problems first',
  dns_title:'Check config domains via DNS',loading:'Loading…',back:'Back',open_link:'Open link',recheck:'Check again',check_domains:'Check domains',
  copy:'Copy',protocol:'Protocol',add_title:'Add links',extra_ph:'One link per line',add_ok:'Add',added_t:'Added {n} link(s)',add_none:'No new links: they were already in the list',close:'Close',rem_title:'Removed links',
  nudge:'If this helped you, give it a star',download:'Download',copied:'Copied',copy_prompt:'Copy:',cancel:'Cancel',purge_title:'Remove broken links',purge_ok:'Remove',clear_title:'Clear the removed list',clear_ok:'Clear',copy_title:'Copy manually',select_all:'Select & copy',doc_title:'Matrix Sub – V2Ray Subscription Checker',worker_err:'Worker error',
@@ -1174,7 +1177,7 @@ en:{protocols:'Protocols',brand_name:'Matrix Sub',lang_label:'Choose language',h
  api_title:'Checker server',api_hint:'A real ping needs a TCP/TLS connection, which browsers cannot make. Run checker-server.js on your computer (node checker-server.js) and keep this address. The test then runs from your own network.',api_save:'Save',api_err:'Test failed',t_done:'{a} alive, {d} dead',
  test_note:'This checks whether the browser observes an HTTPS response from the host and port. It does not test TCP, UDP, proxy authentication, or traffic through the proxy. A failure may be caused by CORS, TLS, blocking, or browser restrictions. Test connections in a real client.'},
 fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_label:'انتخاب زبان',hero_browse:'مرور فهرست',hero_check:'شروع بررسی',hero_hint:'با / جست‌وجو کنید و هر لینک را باز کنید تا کانفیگ‌هایش را ببینید.',hero_steps_label:'قدم‌های اول',hero_step1:'یک لینک انتخاب کن',hero_step2:'بررسی را شروع کن',hero_step3:'بازش کن تا کانفیگ‌ها را ببینی',empty_next:'حالا چه کار کنم؟',no_links_hint:'با دکمه + یک لینک ساب اضافه کنید، یا بررسی را شروع کنید تا لینک‌های نمونه امتحان شوند.',readme_fail_hint:'با دکمه + لینک‌های خودتان را اضافه کنید.',hero_title_a:'دنیای سابسکریپشن،',hero_title_b:'یک‌جا.',hero_desc:'لینک‌های عمومی سابسکریپشن را در یک صفحه جست‌وجو و بررسی کنید. هر لینک در مرورگر خودتان خوانده می‌شود: کدام‌ها پاسخ می‌دهند، چند کانفیگ دارند و داخل هر کدام چیست.',list_title:'فهرست لینک‌های ساب',list_sub:'لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.',features_label:'این ابزار چه می‌کند',feat_read:'خواندن VLESS، VMess، Trojan، SS، Hysteria2 و Clash',feat_local:'اجرا در مرورگر شما؛ چیزی آپلود نمی‌شود',feat_filter:'جست‌وجو، فیلتر و مرتب‌سازی همه لینک‌ها',feat_detail:'باز کردن هر لینک برای دیدن کانفیگ‌ها',foot_note:'ابزارها، کانفیگ‌ها و راهنماهای رایگان و متن‌باز تیم ماتریکس.',about_link:'راهنما',about_title:'این ابزار چه می‌کند',about_kicker:'ماتریکس ساب · راهنمای کوتاه',about_intro:'ماتریکس ساب لینک‌های عمومی سابسکریپشن را در مرورگر شما می‌خواند. نشان می‌دهد کدام لینک‌ها پاسخ می‌دهند، هر کدام چند کانفیگ دارند و داخل هر کانفیگ چیست.',about_steps_t:'سه قدم',about_step1:'یک لینک از فهرست انتخاب کنید، یا با دکمه + لینک خودتان را اضافه کنید.',about_step2:'روی شروع بررسی بزنید، یا یک لینک را باز کنید تا خوانده شود.',about_step3:'کانفیگ‌ها را با پروتکل یا وضعیت فیلتر کنید، بعد هر کدام را که خواستید تست یا کپی کنید.',about_keys_t:'کیبورد',about_privacy_t:'حریم خصوصی و محدودیت‌ها',foot_repo:'مخزن گیت‌هاب',foot_dir:'دایرکتوری VPN',foot_team:'سایت تیم',trust_note:'خوانده‌شدن لینک به معنی سالم یا امن‌بودن سرورها نیست. از پراکسی عمومی برای اطلاعات حساس استفاده نکنید. نتایج مرورگر به محدودیت CORS و شبکه شما وابسته است.',title:'ماتریکس ساب',star:'ستاره',star_title:'ستاره در GitHub',home:'صفحه اصلی',theme:'تم',lang_to:'English',contribute:'مشارکت',back_top:'بازگشت به بالا',status_label:'وضعیت: {s}',shown_of:'{v} از {n}',link_gone:'این لینک دیگر در فهرست نیست. شاید جابه‌جا شده یا هیچ‌وقت در README نبوده است.',offline_msg:'آفلاین هستید یا سرور در دسترس نیست. صفحه با لینک‌هایی که از قبل دارد کار می‌کند.',k_title:'میان‌برهای کیبورد',k_search:'جست‌وجو',k_enter:'باز کردن اولین نتیجه',k_help:'همین فهرست میان‌برها',k_theme:'تغییر تم',k_esc:'بستن، پاک کردن یا بازگشت',
- search:'جست‌وجو',sort:'مرتب‌سازی',sort_default:'پیش‌فرض',sort_cfg:'بیشترین کانفیگ',sort_ms:'سریع‌ترین',sort_st:'مشکل‌دار اول',
+ search:'جست‌وجو',clear_search:'پاک کردن جست‌وجو',sort:'مرتب‌سازی',sort_default:'پیش‌فرض',sort_cfg:'بیشترین کانفیگ',sort_ms:'سریع‌ترین',sort_st:'مشکل‌دار اول',
  dns_title:'بررسی دامنه‌ی کانفیگ‌ها با DNS',loading:'در حال بارگذاری…',back:'بازگشت',open_link:'باز کردن لینک',recheck:'بررسی دوباره',check_domains:'بررسی دامنه‌ها',
  copy:'کپی',protocol:'پروتکل',add_title:'افزودن لینک',extra_ph:'هر خط یک لینک',add_ok:'افزودن',added_t:'{n} لینک اضافه شد',add_none:'لینک جدیدی اضافه نشد؛ همه قبلاً در فهرست بودند',close:'بستن',rem_title:'حذف‌شده‌ها',
  nudge:'اگه به دردت خورد، یه ستاره بزن',download:'دانلود',copied:'کپی شد',copy_prompt:'کپی کنید:',cancel:'انصراف',purge_title:'حذف لینک‌های خراب',purge_ok:'حذف کن',clear_title:'پاک کردن لیست حذف‌شده‌ها',clear_ok:'پاک کن',copy_title:'کپی دستی',select_all:'انتخاب و کپی',doc_title:'ماتریکس ساب – بررسی لینک‌های سابسکریپشن',worker_err:'خطا در پردازشگر',
@@ -1357,7 +1360,7 @@ $('nclose').onclick=hideNudge;$('nstar').onclick=()=>{$('nudge').hidden=true;ls.
   if(c){setStars(c.n);if(Date.now()-c.t<36e5)return}
   try{const r=await fetch('https://api.github.com/repos/matrixteam403-hash/v2ray-sub');const j=await r.json();
     if(typeof j.stargazers_count==='number'){ls.set('sc_stars',{n:j.stargazers_count,t:Date.now()});setStars(j.stargazers_count)}}catch(e){}
-})();$('home').innerHTML=IC.home;$('sico').innerHTML=IC.search;$('dsico').innerHTML=IC.search;
+})();$('home').innerHTML=IC.home;$('sico').innerHTML=IC.search;$('dsico').innerHTML=IC.search;$('qclear').innerHTML=IC.x;$('dqclear').innerHTML=IC.x;
 // a phone gets the compact bar with a Filters button; wider screens keep all controls in one row
 if(matchMedia('(max-width:600px)').matches)document.body.classList.add('f-collapsed');
 $('dfilico').innerHTML=IC.filter;
@@ -1664,7 +1667,11 @@ $('chips').onkeydown=e=>{
   all[n].focus();if(all[n].dataset.f!==filter){chipsArmed=true;filter=all[n].dataset.f;ls.set('sc_filter',filter);render();listToTop()}
 };
 $('run').onclick=runAll;
-$('q').oninput=()=>{syncHash();render();listToTop()};$('sort').onchange=()=>{ls.set('sc_sort',$('sort').value);syncHash();render();listToTop()};
+const qclearSync=()=>{const b=$('qclear'),d=$('dqclear');if(b)b.hidden=!$('q').value;if(d)d.hidden=!$('dq').value};
+// a visible clear button for people who do not reach for Esc: it mirrors the Esc-clear exactly, but keeps focus
+$('qclear').onclick=()=>{$('q').value='';qclearSync();syncHash();render();listToTop();$('q').focus()};
+$('dqclear').onclick=()=>{$('dq').value='';if(D){D.q='';D.needTop=true}qclearSync();syncHash();detSched();$('dq').focus()};
+$('q').oninput=()=>{qclearSync();syncHash();render();listToTop()};$('sort').onchange=()=>{ls.set('sc_sort',$('sort').value);syncHash();render();listToTop()};
 function syncHash(){
   // while the detail is open the hash carries its view (search, protocol, filter, sort),
   // so a copied URL reopens exactly that view instead of the default one
@@ -2007,7 +2014,7 @@ async function showDetail(it){
   setMore(false);
   if(!same)groupIn();
   if(!same)D={it,filter:'all',q:'',proto:'',sort:'',tok:0};
-  $('dq').value=D.q;$('dsort').value=D.sort;$('dp').value=D.proto;
+  $('dq').value=D.q;$('dsort').value=D.sort;$('dp').value=D.proto;qclearSync();
   $('dshare').hidden=$('dshnote').hidden=![...byUrl.values()].some(x=>x===it);
   detHeader();
   // the sticky header covers the top of the page, so scroll the detail under it (not the hero into view)
@@ -2073,6 +2080,7 @@ function route(){
   // preference is left alone), and an unknown value is ignored
   if(m==null){
     if(g.q!=null&&$('q').value!==g.q)$('q').value=g.q;
+    qclearSync();
     if(g.s&&['cfg','ms','st'].includes(g.s)&&$('sort').value!==g.s)$('sort').value=g.s;
   }
   if(m){const raw=m[1].split('&')[0];
@@ -2082,14 +2090,14 @@ function route(){
       const shared=g.q||g.p||g.f||g.s;
       if(D&&D.it!==it&&shared)D={it,filter:g.f||'all',q:g.q||'',proto:g.p||'',sort:g.s||'',tok:0};
       showDetail(it);
-      if(shared&&D&&D.it===it&&(D.q!==(g.q||'')||D.proto!==(g.p||'')||D.filter!==(g.f||'all')||D.sort!==(g.s||''))){D.q=g.q||'';D.proto=g.p||'';D.filter=g.f||'all';D.sort=g.s||'';$('dq').value=D.q;$('dsort').value=D.sort;detHeader();detSched()}
+      if(shared&&D&&D.it===it&&(D.q!==(g.q||'')||D.proto!==(g.p||'')||D.filter!==(g.f||'all')||D.sort!==(g.s||''))){D.q=g.q||'';D.proto=g.p||'';D.filter=g.f||'all';D.sort=g.s||'';$('dq').value=D.q;$('dsort').value=D.sort;qclearSync();detHeader();detSched()}
       return}
     if(loadState==='loading')return; // the list is still loading; route() runs again when it is ready
     if(navigator.onLine){openGone(raw);return}else toast(tr('offline_msg'));}
   showList();
 }
 function getHashQ(){const g=k=>{const m=location.hash.match(new RegExp('(?:&|#)'+k+'=([^&]*)'));if(!m)return null;try{return decodeURIComponent(m[1])}catch(e){return m[1]}};return{q:g('q'),p:g('p'),f:g('f'),s:g('s')}}
-$('msg').onclick=e=>{if(e.target.closest('[data-run]'))return $('run').click();if(e.target.closest('[data-reset]')){$('q').value='';chipsArmed=true;filter='all';ls.set('sc_filter','all');syncHash();render();listToTop()}};
+$('msg').onclick=e=>{if(e.target.closest('[data-run]'))return $('run').click();if(e.target.closest('[data-reset]')){$('q').value='';qclearSync();chipsArmed=true;filter='all';ls.set('sc_filter','all');syncHash();render();listToTop()}};
 addEventListener('hashchange',route);
 // network changes: re-render so the message is right, and retry the README once when it comes back
 let wasOffline=!navigator.onLine;
@@ -2108,8 +2116,8 @@ document.addEventListener('keydown',e=>{
   // flip the theme, re-open the help); Esc is already guarded by the dialog listener, so these three wait
   const dlg=!!document.querySelector('dialog[open]');
   if(e.key==='/'&&!typing&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('detail').hidden?$('q').focus():$('dq').focus()}
-  else if(e.key==='Escape'&&t&&t.id==='q'&&t.value){t.value='';syncHash();render();t.blur()}
-  else if(e.key==='Escape'&&t&&t.id==='dq'&&t.value){t.value='';D&&(D.q='');syncHash();detSched();t.blur()}
+  else if(e.key==='Escape'&&t&&t.id==='q'&&t.value){t.value='';qclearSync();syncHash();render();t.blur()}
+  else if(e.key==='Escape'&&t&&t.id==='dq'&&t.value){t.value='';D&&(D.q='');qclearSync();syncHash();detSched();t.blur()}
   else if(e.key==='Escape'&&!$('about').hidden&&!e.defaultPrevented){$('aboutBack').click()}
   else if(e.key==='Escape'&&!$('detail').hidden&&!e.defaultPrevented){$('back').click()}
   else if(e.key==='?'&&!typing&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();showKbdHelp()}
@@ -2128,7 +2136,7 @@ addEventListener('resize',()=>{if(!$('detail').hidden)detSched();else paintSched
 
 $('dchips').onclick=e=>{const b=e.target.closest('[data-df]');if(b){  D.filter=D.filter===b.dataset.df&&b.dataset.df!=='all'?'all':b.dataset.df;D.needTop=true;detHeader();detSched();syncHash()}};
 // needTop re-applies detToTop after the async redraw, when the list height is known
-$('dq').oninput=e=>{D.q=e.target.value.trim();D.needTop=true;syncHash();detSched()};
+$('dq').oninput=e=>{D.q=e.target.value.trim();D.needTop=true;qclearSync();syncHash();detSched()};
 $('dp').onchange=e=>{D.proto=e.target.value;D.needTop=true;detSched();syncHash()};
 // a phone shows one compact row of the detail bar; the Filters button opens the rest
 const setMore=(on)=>{$('dtools').classList.toggle('more',on);$('dfilters').setAttribute('aria-expanded',on)};
