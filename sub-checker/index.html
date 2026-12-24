@@ -1243,10 +1243,38 @@ const typo=t=>{
 const hasStar=q=>q.includes('*');
 const globHit=(h,t)=>{if(!t.includes('*'))return h.includes(t);const re=new RegExp(t.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'));return re.test(h)};
 const qMatch=(hay,q)=>{if(!q)return true;const h=norm(hay);return h.includes(q)||q.split(' ').every(t=>globHit(h,t)||globHit(h,typo(t)))};
-/* ranges [start,end) of the query tokens inside s; overlapping ranges are merged */
+/* norm can change the length (it drops tatweel, diacritics and ٬, turns ZWNJ into a space,
+   folds spaces and trims), so a range found in norm(s) points at the wrong characters of s.
+   Build a normalized copy char by char that stays aligned with s, search in it, and map the
+   ranges back — otherwise the mark on a Persian name covers the wrong characters */
+function normAligned(s){
+  const cont=[];let lastSp=false;
+  for(let i=0;i<s.length;i++){
+    // a lone ZWNJ normalizes to '' (the trim eats its space), but inside a string it is a space
+    let c=s[i]==='\u200c'?' ':(/\s/.test(s[i])?' ':norm(s[i]));
+    if(c===' '&&lastSp)c='';
+    lastSp=c===' ';
+    cont.push(c);
+  }
+  let l=-1,r=-1;
+  for(let i=0;i<cont.length;i++)if(cont[i]!==' '&&cont[i]!==''){l=i;break}
+  for(let i=cont.length-1;i>=0;i--)if(cont[i]!==' '&&cont[i]!==''){r=i;break}
+  const map=new Array(s.length).fill(-1);
+  if(l<0)return{n:'',map};
+  let k=0;const out=[];
+  for(let i=l;i<=r;i++)if(cont[i]!==''){out.push(cont[i]);map[i]=k++}
+  return{n:out.join(''),map};
+}
+/* ranges [start,end) of the query tokens inside s, in s' own coordinates; overlapping ranges are merged */
 function matchRanges(s,q){
-  const n=norm(s),rs=[];
-  if(!q)return rs;
+  s=String(s??'');
+  if(!q)return[];
+  const{n,map}=normAligned(s),rs=[];
+  // a range [a,b) in n maps back to the chars that produced it: the first char that produced
+  // position a, up to (and including) the last char that produced a position before b — so the
+  // dropped marks inside the match stay covered, but not the ones after it
+  const toO=a=>{let i=0;while(i<s.length&&map[i]<a)i++;return i};
+  const toE=b=>{let i=s.length-1;while(i>=0&&!(map[i]>=0&&map[i]<b))i--;return i+1};
       for(const tok0 of new Set(norm(q).split(' ').filter(Boolean)))
       if(!tok0.includes('*')){
         let tok=tok0,j=0;while((j=n.indexOf(tok,j))>=0){rs.push([j,j+tok.length]);j+=tok.length}
@@ -1255,9 +1283,11 @@ function matchRanges(s,q){
         if(fx!==tok0){tok=fx;j=0;while((j=n.indexOf(tok,j))>=0){rs.push([j,j+tok.length]);j+=tok.length}}
       }
       else{const re=new RegExp(tok0.split('*').map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*'),'g');for(const mm of n.matchAll(re))if(mm[0])rs.push([mm.index,mm.index+mm[0].length])}
-  if(!rs.length)return rs;
-  rs.sort((a,b)=>a[0]-b[0]);const mg=[rs[0]];
-  for(const r of rs.slice(1)){const l=mg[mg.length-1];if(r[0]<=l[1])l[1]=Math.max(l[1],r[1]);else mg.push(r)}
+  const out=[];
+  for(const [a,b] of rs){const os=toO(a),oe=toE(b);if(os<oe)out.push([os,oe])}
+  if(!out.length)return out;
+  out.sort((a,b)=>a[0]-b[0]);const mg=[out[0]];
+  for(const r of out.slice(1)){const lm=mg[mg.length-1];if(r[0]<=lm[1])lm[1]=Math.max(lm[1],r[1]);else mg.push(r)}
   return mg;
 }
 function hl(s,q){s=String(s??'');if(!q)return esc(s);
