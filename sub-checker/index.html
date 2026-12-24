@@ -1591,6 +1591,8 @@ function paint(){
 // Only when the position is actually past the end of the list: a search keystroke that keeps the
 // list longer than the user's position must not yank them back to the first rows
 const listToTop=()=>{const vl=$('vl');if(!vl||$('list').hidden)return;const h=$('siteHeader').offsetHeight,top=vl.getBoundingClientRect().top+scrollY;if(scrollY-top>vis.length*RH)scrollTo(0,Math.max(0,top-h-8))};
+// added and restored rows land out of view: jump to one of them (a no-op if the current filter or sort hides it)
+const jumpToRow=u=>{const ni=vis.findIndex(x=>x.url===u);if(ni<0||$('list').hidden)return;const vl=$('vl'),top=vl.getBoundingClientRect().top+scrollY;scrollTo({top:Math.max(0,top+ni*RH-$('siteHeader').offsetHeight-8),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 function render(){
   const n=items.length;const S={};let tc=0,vc=0;
   for(const i of items){S[i.status]=(S[i.status]||0)+1;tc+=i.total;vc+=i.valid}
@@ -1738,7 +1740,7 @@ $('addOk').onclick=()=>{
   const added=items.length-before;
   toast(added?tr('added_t',{n:nf(added)}):tr('add_none'));
   // and show the first new row: jump to it if it survives the current filter and sort
-  if(added&&!$('list').hidden){const ni=vis.findIndex(x=>newUrls.has(x.url));if(ni>-1){const vl=$('vl'),top=vl.getBoundingClientRect().top+scrollY;scrollTo({top:Math.max(0,top+ni*RH-$('siteHeader').offsetHeight-8),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+  const nw=vis.find(x=>newUrls.has(x.url));if(nw)jumpToRow(nw.url);
 };
 let readmeText='';
 const URL_LINE=/^https?:\/\/\S+$/;
@@ -1872,6 +1874,7 @@ const restoreLinks=list=>{
   extras=[...new Set([...extras,...list.filter(u=>!inReadme(u))])];
   ls.set('sc_extra',extras);
   remRender();render();
+  const rt=vis.find(x=>list.includes(x.url));if(rt)jumpToRow(rt.url);
 };
 $('remList').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;restoreLinks([b.dataset.r])};
 $('remAll').onclick=()=>restoreLinks([...removed]);
