@@ -837,6 +837,7 @@ function workerMain(){
       .replace(/\u0624/g,'و').replace(/[\u064B-\u065F\u0670\u0640]/g,'')
       .replace(/\u200c/g,' ')
       .replace(/[\u200B\u200D-\u200F\u202A-\u202E\u2066-\u2069]/g,'')
+      .replace(/[\u066C\u066B]/g,'') /* ٬ ٭ thousands separators: a copied displayed count (۱٬۲۳۴) must find 1234 */
       .replace(/[۰-۹٠-٩]/g,d=>String(NORM_D.indexOf(d)%10))
       .replace(/\s+/g,' ').trim();
   }
@@ -1217,6 +1218,7 @@ const norm=s=>String(s??'').toLowerCase()
   .replace(/\u0624/g,'و').replace(/[\u064B-\u065F\u0670\u0640]/g,'')
   .replace(/\u200c/g,' ')
   .replace(/[\u200B\u200D-\u200F\u202A-\u202E\u2066-\u2069]/g,'')
+  .replace(/[\u066C\u066B]/g,'') /* ٬ ٭ thousands separators: a copied displayed count (۱٬۲۳۴) must find 1234 */
   .replace(/[۰-۹٠-٩]/g,d=>String(NORM_D.indexOf(d)%10))
   .replace(/\s+/g,' ').trim();
 const decUrl=u=>{try{return decodeURIComponent(u)}catch(e){return u}};
