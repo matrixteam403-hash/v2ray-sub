@@ -1916,6 +1916,8 @@ let detStart=-1,detSig='',detNav=null;
 // focus a config row's button by its absolute index (stable across window redraws); if the
 // requested button is disabled (a check is in flight), fall back to that row's copy button
 const rowBtn=(ind,a)=>{const w=$('dwin');const b=w.querySelector('[data-a="'+a+'"][data-i="'+ind+'"]');return(b&&!b.disabled)?b:w.querySelector('[data-a="ccopy"][data-i="'+ind+'"]')||w.querySelector('[data-a="ccheck"][data-i="'+ind+'"]')};
+// the first rendered config row's button (or that row's copy button when a check has it busy)
+const firstCfgBtn=()=>{const f=$('dwin').querySelector('[data-a="ccheck"]');return f?(f.disabled?f.closest('.c').querySelector('[data-a="ccopy"]'):f):null};
 // live counter for an in-flight domain check: each of runDns' 700 ms ticks bumps it, so the sig
 // below changes every tick while a check runs — the rows re-draw live (pending → ok/bad)
 // instead of only after the final update bumps gen and the whole view repaints at once
@@ -2150,7 +2152,10 @@ document.addEventListener('keydown',e=>{
   // arrows walk the detail's config rows: from the config search box to the first row, then
   // between rows in the focused column; at the window edge detNav carries the target row into
   // the next scroll and detLoad focuses it once the new window has drawn the rows
-  else if(e.key==='ArrowDown'&&t&&t.id==='dq'&&!$('detail').hidden){const f=$('dwin').querySelector('[data-a="ccheck"]');if(f){e.preventDefault();(f.disabled?f.closest('.c').querySelector('[data-a="ccopy"]'):f).focus()}}
+  else if(e.key==='ArrowDown'&&t&&t.id==='dq'&&!$('detail').hidden){const f=firstCfgBtn();if(f){e.preventDefault();f.focus()}}
+  // Enter in the config search does what ArrowDown does: the list's Enter shortcut ("open the
+  // first result") carries over, and in the detail the first result is the first config row
+  else if(e.key==='Enter'&&t&&t.id==='dq'&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('detail').hidden){const f=firstCfgBtn();if(f){e.preventDefault();f.focus()}}
   else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&t&&t.closest&&t.closest('#dwin .c')){const dir=e.key==='ArrowDown'?1:-1,rows=[...$('dwin').querySelectorAll('.c')],i=rows.indexOf(t.closest('.c'));if(i>=0){const j=i+dir;if(j>=0&&j<rows.length){e.preventDefault();const b=rowBtn(+rows[j].querySelector('[data-i]').dataset.i,t.dataset.a);if(b)b.focus({preventScroll:true})}else if(dir>0){e.preventDefault();const sy=scrollY;scrollBy(0,DRH*8);if(scrollY>sy)detNav=+t.dataset.i+1}}}
   else if((e.key==='t'||e.key==='T')&&!typing&&!dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('theme').click()}
 });
