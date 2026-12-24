@@ -2147,6 +2147,9 @@ const syncTop=()=>{const on=scrollY>640;totop.hidden=!on;totop.classList.toggle(
 addEventListener('scroll',()=>{const h=$('siteHeader');if(h)h.classList.toggle('site-header--scrolled',scrollY>8);syncTop();if(!$('detail').hidden)detSched();else paintSched()},{passive:true});
 syncTop();
 document.addEventListener('keydown',e=>{
+  // while an input method is composing (Persian, Chinese, …) the keys confirm a candidate,
+  // not a command: Enter must not open the first result, / must not grab the search box
+  if(e.isComposing)return;
   // back from a detail view: the first Tab starts again at the row that opened it
   if(e.key==='Tab'&&returnFocus&&!$('list').hidden){const el=$('win').querySelector(returnFocus);returnFocus=null;if(el){el.focus({preventScroll:true});e.preventDefault();return}}
   const t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
