@@ -1,30 +1,30 @@
 {
  "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-NL.txt": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-24",
   "kind": "hard",
-  "last": "2026-12-24",
+  "last": "2026-12-25",
   "reason": "HTTP 404"
  },
- "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/splitted-by-protocol/shadowsocks.txt": {
-  "count": 2,
-  "first": "2026-12-23",
+ "https://raw.githubusercontent.com/Kolandone/v2raycollector/refs/heads/main/ss.txt": {
+  "count": 1,
+  "first": "2026-12-25",
   "kind": "hard",
-  "last": "2026-12-24",
-  "reason": "HTTP 404"
- },
- "https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/refs/heads/main/Best-Results/proxies.txt": {
-  "count": 2,
-  "first": "2026-12-23",
-  "kind": "hard",
-  "last": "2026-12-24",
+  "last": "2026-12-25",
   "reason": "empty"
  },
- "https://raw.githubusercontent.com/moneyfly1/collectSub/refs/heads/main/config_all_merged_nodes.txt": {
-  "count": 2,
-  "first": "2026-12-23",
+ "https://raw.githubusercontent.com/Kolandone/v2raycollector/refs/heads/main/vless.txt": {
+  "count": 1,
+  "first": "2026-12-25",
   "kind": "hard",
-  "last": "2026-12-24",
-  "reason": "HTTP 404"
+  "last": "2026-12-25",
+  "reason": "empty"
+ },
+ "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub1.txt": {
+  "count": 1,
+  "first": "2026-12-25",
+  "kind": "hard",
+  "last": "2026-12-25",
+  "reason": "empty"
  }
 }
