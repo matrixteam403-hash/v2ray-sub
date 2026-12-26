@@ -7,7 +7,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/matrixteam403-hash/v2ray-sub?style=flat-square)](https://github.com/matrixteam403-hash/v2ray-sub/commits/main)
 [![License](https://img.shields.io/github/license/matrixteam403-hash/v2ray-sub?style=flat-square)](LICENSE)
 
-A curated collection of **844 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
+A curated collection of **843 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
 
 Paste a subscription link into your client and import many **VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC** configs at once. Works with v2rayNG, Hiddify, Husi, NekoBox, Streisand, V2Box, v2rayN, NekoRay, Clash Verge and more.
 
@@ -134,7 +134,7 @@ python3 -m http.server 8000
 
 ## Mixed Subscription Links
 
-All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **570 links.**
+All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **569 links.**
 
 ```
 https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt
@@ -678,7 +678,6 @@ https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/country/BG.txt
 https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/country/BR.txt
 https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/snapshots/reachable/20260820T014930Z-85c62ad133f8/all.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Countrys/Germany.txt
-https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-NL.txt
 https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Base64/Sub29_base64.txt
 https://raw.githubusercontent.com/NiREvil/vless/main/edge/waste/All%20%20Warp%20Windscribe%20Poroton%20Hysteria
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Countrys/Canada.txt
@@ -1204,7 +1203,7 @@ This repository only aggregates links that are publicly available on the interne
 
 این مخزن مجموعه‌ای از **لینک‌های سابسکریپشن رایگان V2Ray** شامل **VLESS، VMess، Trojan، Shadowsocks، Hysteria2 و TUIC** و پروفایل‌های Clash و sing-box است که از ریپوهای عمومی گیت‌هاب جمع‌آوری شده. هر لینک هنگام به‌روزرسانی از نظر در دسترس بودن بررسی شده و نام سازنده در خود لینک مشخصه.
 
-**آخرین به‌روزرسانی: 2026/12/25**
+**آخرین به‌روزرسانی: 2026/12/26**
 
 ### طرز استفاده از لینک ساب (کانفیگ رایگان V2Ray)
 
