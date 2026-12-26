@@ -26,5 +26,12 @@
   "kind": "hard",
   "last": "2026-12-26",
   "reason": "noconfigs"
+ },
+ "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub1.txt": {
+  "count": 1,
+  "first": "2026-12-26",
+  "kind": "hard",
+  "last": "2026-12-26",
+  "reason": "empty"
  }
 }
