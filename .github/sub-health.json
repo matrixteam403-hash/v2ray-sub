@@ -1,37 +1,9 @@
 {
- "https://raw.githubusercontent.com/10ium/V2Hub3/refs/heads/main/Split/Normal/shadowsocks": {
+ "https://raw.githubusercontent.com/Shayanthn/V2ray-Tester-Pro/main/working_configs.json": {
   "count": 1,
-  "first": "2026-12-26",
+  "first": "2026-12-27",
   "kind": "hard",
-  "last": "2026-12-26",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/Kolandone/v2raycollector/refs/heads/main/ss.txt": {
-  "count": 2,
-  "first": "2026-12-25",
-  "kind": "hard",
-  "last": "2026-12-26",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/Kolandone/v2raycollector/refs/heads/main/vless.txt": {
-  "count": 2,
-  "first": "2026-12-25",
-  "kind": "hard",
-  "last": "2026-12-26",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/ss.txt": {
-  "count": 1,
-  "first": "2026-12-26",
-  "kind": "hard",
-  "last": "2026-12-26",
+  "last": "2026-12-27",
   "reason": "noconfigs"
- },
- "https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub1.txt": {
-  "count": 1,
-  "first": "2026-12-26",
-  "kind": "hard",
-  "last": "2026-12-26",
-  "reason": "empty"
  }
 }
