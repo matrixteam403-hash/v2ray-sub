@@ -1,9 +1,1 @@
-{
- "https://raw.githubusercontent.com/Shayanthn/V2ray-Tester-Pro/main/working_configs.json": {
-  "count": 1,
-  "first": "2026-12-27",
-  "kind": "hard",
-  "last": "2026-12-27",
-  "reason": "noconfigs"
- }
-}
+{}
