@@ -1,1 +1,23 @@
-{}
+{
+ "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/sinavm-SVM-vless.txt": {
+  "count": 1,
+  "first": "2026-12-29",
+  "kind": "hard",
+  "last": "2026-12-29",
+  "reason": "HTTP 404"
+ },
+ "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/clash/sinavm-SVM-vless.yaml": {
+  "count": 1,
+  "first": "2026-12-29",
+  "kind": "hard",
+  "last": "2026-12-29",
+  "reason": "HTTP 404"
+ },
+ "https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/sinavm-SVM-vless.txt": {
+  "count": 1,
+  "first": "2026-12-29",
+  "kind": "hard",
+  "last": "2026-12-29",
+  "reason": "HTTP 404"
+ }
+}
