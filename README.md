@@ -7,7 +7,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/matrixteam403-hash/v2ray-sub?style=flat-square)](https://github.com/matrixteam403-hash/v2ray-sub/commits/main)
 [![License](https://img.shields.io/github/license/matrixteam403-hash/v2ray-sub?style=flat-square)](LICENSE)
 
-A curated collection of **843 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
+A curated collection of **833 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
 
 Paste a subscription link into your client and import many **VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC** configs at once. Works with v2rayNG, Hiddify, Husi, NekoBox, Streisand, V2Box, v2rayN, NekoRay, Clash Verge and more.
 
@@ -134,7 +134,7 @@ python3 -m http.server 8000
 
 ## Mixed Subscription Links
 
-All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **569 links.**
+All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **567 links.**
 
 ```
 https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/best.txt
@@ -708,7 +708,7 @@ https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/subscriptions/r
 
 ## VLESS Subscription Links
 
-VLESS configs, including VLESS + Reality and VLESS + XHTTP/WS/gRPC where available. **59 links.**
+VLESS configs, including VLESS + Reality and VLESS + XHTTP/WS/gRPC where available. **57 links.**
 
 ```
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS.txt
@@ -772,7 +772,7 @@ https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Bas
 
 ## VMess Subscription Links
 
-VMess configs (WebSocket, TCP, gRPC and other transports). **27 links.**
+VMess configs (WebSocket, TCP, gRPC and other transports). **25 links.**
 
 ```
 https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/protocols/vm.txt
@@ -804,7 +804,7 @@ https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/vmess.t
 
 ## Trojan Subscription Links
 
-Trojan configs over TLS. **25 links.**
+Trojan configs over TLS. **23 links.**
 
 ```
 https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/protocols/tr.txt
@@ -834,7 +834,7 @@ https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/tr
 
 ## Shadowsocks Subscription Links
 
-Shadowsocks and ShadowsocksR configs. **32 links.**
+Shadowsocks and ShadowsocksR configs. **30 links.**
 
 ```
 https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/protocols/ss.txt
