@@ -7,7 +7,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/matrixteam403-hash/v2ray-sub?style=flat-square)](https://github.com/matrixteam403-hash/v2ray-sub/commits/main)
 [![License](https://img.shields.io/github/license/matrixteam403-hash/v2ray-sub?style=flat-square)](LICENSE)
 
-A curated collection of **833 free public V2Ray / Xray / sing-box subscription links** aggregated from **114 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
+A curated collection of **830 free public V2Ray / Xray / sing-box subscription links** aggregated from **107 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
 
 Paste a subscription link into your client and import many **VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC** configs at once. Works with v2rayNG, Hiddify, Husi, NekoBox, Streisand, V2Box, v2rayN, NekoRay, Clash Verge and more.
 
@@ -762,8 +762,6 @@ https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/configs/vless_s
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/zieng2-wl-vless_lite.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/v2rayN_PC/BLACK_VLESS_RUS_mobile_v2rayN.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Base64/PROXIES_ONLY/BLACK_VLESS_RUS_mobile_base64.txt
-https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/sinavm-SVM-vless.txt
-https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/sinavm-SVM-vless.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Base64/PROXIES_ONLY/BLACK_VLESS_RUS_base64.txt
 https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/ru-sni-local/vless.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/v2rayN_PC/Vless-Reality-White-Lists-Rus-Mobile-v2rayN.txt
@@ -949,7 +947,6 @@ https://raw.githubusercontent.com/Shayanthn/V2ray-Tester-Pro/main/subscriptions/
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/clash/F0rc3Run_shadowsocks.yaml
 https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/Config-jo.yaml
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/clash/10ium-V2Hub3-vmess.yaml
-https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/clash/sinavm-SVM-vless.yaml
 https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/main/alive_bs.yaml
 https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light-clash.yaml
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Clash/GLOBAL/BLACK_VLESS_RUS_mobile_clash_global.yaml
@@ -1026,7 +1023,7 @@ https://raw.githubusercontent.com/NiREvil/vless/main/edge/waste/All%20Guest%20SI
 These lists are collected from the public repositories below. Huge thanks to all of their maintainers. Please star their projects.
 
 <details>
-<summary>Show all 114 source repositories</summary>
+<summary>Show all 107 source repositories</summary>
 
 - [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config)
 - [sorenadev-dev/v2rayCollector](https://github.com/sorenadev-dev/v2rayCollector)
@@ -1050,7 +1047,6 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia)
 - [awesome-vpn/awesome-vpn](https://github.com/awesome-vpn/awesome-vpn)
 - [AzadNetCH/Clash](https://github.com/AzadNetCH/Clash)
-- [B3B3097/REMAININGCONNECTIONS](https://github.com/B3B3097/REMAININGCONNECTIONS)
 - [bamdad23/JavidnamanIran](https://github.com/bamdad23/JavidnamanIran)
 - [Barabama/FreeNodes](https://github.com/Barabama/FreeNodes)
 - [barry-far/V2ray-config](https://github.com/barry-far/V2ray-config)
@@ -1060,12 +1056,10 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [Created-By/Telegram-Eag1e_YT](https://github.com/Created-By/Telegram-Eag1e_YT)
 - [Danialsamadi/v2go](https://github.com/Danialsamadi/v2go)
 - [DarknessShade/Sub](https://github.com/DarknessShade/Sub)
-- [Delta-Kronecker/V2ray-Config](https://github.com/Delta-Kronecker/V2ray-Config)
 - [DiDiten/HiN-VPN](https://github.com/DiDiten/HiN-VPN)
 - [DiDiten/multi-proxy-config-fetcher](https://github.com/DiDiten/multi-proxy-config-fetcher)
 - [Diversan313/apex-parser](https://github.com/Diversan313/apex-parser)
 - [eliv2-ray/ELENA-config](https://github.com/eliv2-ray/ELENA-config)
-- [Epodonios/v2ray-configs](https://github.com/Epodonios/v2ray-configs)
 - [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
 - [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run)
 - [Farid-Karimi/Config-Collector](https://github.com/Farid-Karimi/Config-Collector)
@@ -1075,7 +1069,6 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [hamedcode/port-based-v2ray-configs](https://github.com/hamedcode/port-based-v2ray-configs)
 - [hans-thomas/v2ray-subscription](https://github.com/hans-thomas/v2ray-subscription)
 - [hello-world-1989/cn-news](https://github.com/hello-world-1989/cn-news)
-- [hidooch980/molidovpn-android](https://github.com/hidooch980/molidovpn-android)
 - [HosseinKoofi/GO_V2rayCollector](https://github.com/HosseinKoofi/GO_V2rayCollector)
 - [iboxz/free-v2ray-collector](https://github.com/iboxz/free-v2ray-collector)
 - [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
@@ -1103,7 +1096,6 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [miladtahanian/V2RayCFGDumper](https://github.com/miladtahanian/V2RayCFGDumper)
 - [mohamadfg-dev/telegram-v2ray-configs-collector](https://github.com/mohamadfg-dev/telegram-v2ray-configs-collector)
 - [MohammadBahemmat/V2ray-Collector](https://github.com/MohammadBahemmat/V2ray-Collector)
-- [moneyfly1/collectSub](https://github.com/moneyfly1/collectSub)
 - [Mosifree/-FREE2CONFIG](https://github.com/Mosifree/-FREE2CONFIG)
 - [MrTelepathic/v2ray-sub](https://github.com/MrTelepathic/v2ray-sub)
 - [ndsphonemy/proxy-sub](https://github.com/ndsphonemy/proxy-sub)
@@ -1127,7 +1119,6 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [sevcator/5ubscrpt10n](https://github.com/sevcator/5ubscrpt10n)
 - [ShatakVPN/ConfigForge-V2Ray](https://github.com/ShatakVPN/ConfigForge-V2Ray)
 - [Shayanthn/V2ray-Tester-Pro](https://github.com/Shayanthn/V2ray-Tester-Pro)
-- [sinavm/SVM](https://github.com/sinavm/SVM)
 - [snakem982/proxypool](https://github.com/snakem982/proxypool)
 - [SoliSpirit/SolVPN](https://github.com/SoliSpirit/SolVPN)
 - [SoliSpirit/v2ray-configs](https://github.com/SoliSpirit/v2ray-configs)
@@ -1135,7 +1126,6 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [Surfboardv2ray/TGParse](https://github.com/Surfboardv2ray/TGParse)
 - [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed)
 - [teknovpnhub/v2ray-subscription](https://github.com/teknovpnhub/v2ray-subscription)
-- [TelegaVPN/free-vpn-keys](https://github.com/TelegaVPN/free-vpn-keys)
 - [v2raynnodes/v2rayfree](https://github.com/v2raynnodes/v2rayfree)
 - [V2RayRoot/V2RayConfig](https://github.com/V2RayRoot/V2RayConfig)
 - [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd)
