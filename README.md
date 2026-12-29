@@ -345,7 +345,6 @@ https://raw.githubusercontent.com/Alirewa/V2ray-Configs/main/config.txt
 https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0001.txt
 https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/stable/v2ray-base64-0001.txt
 https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/v2ray-base64-0002.txt
-https://raw.githubusercontent.com/kasesm/Free-Config/main/all_raw.txt
 https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/19.txt
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-V2Hub3-merged
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-V2Hub3-merged
@@ -375,7 +374,6 @@ https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/all_serv
 https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/all/configs.txt
 https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/all/configs_base64.txt
 https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/30.txt
-https://raw.githubusercontent.com/kasesm/Free-Config/main/all_sub.txt
 https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/stable/v2ray-base64-0004.txt
 https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/stable/v2ray-base64-0003.txt
 https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/secure/configs.txt
@@ -739,14 +737,12 @@ https://raw.githubusercontent.com/Surfboardv2ray/TGParse/main/python/vless
 https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/protocols/vless.txt
 https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/protocols/vless_base64.txt
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/split/reality.txt
-https://raw.githubusercontent.com/kasesm/Free-Config/main/vless_raw.txt
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-V2Hub3-vless
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-V2Hub3-vless
 https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/servers/vless_servers.txt
 https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/protocols/vless.txt
 https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/protocols/vless_base64.txt
 https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/ru-sni/vless.txt
-https://raw.githubusercontent.com/kasesm/Free-Config/main/vless_sub.txt
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-V2Hub3-reality
 https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/vless.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Protocols/vless.txt
@@ -801,10 +797,8 @@ https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Protocols/vmess.txt
 https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/protocols/vmess.txt
 https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/protocols/vmess_base64.txt
 https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/servers/vmess_servers.txt
-https://raw.githubusercontent.com/kasesm/Free-Config/main/vmess_raw.txt
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/F0rc3Run_vmess
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/F0rc3Run_vmess
-https://raw.githubusercontent.com/kasesm/Free-Config/main/vmess_sub.txt
 https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/vmess.txt
 ```
 
@@ -833,9 +827,7 @@ https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-V2Hub3-t
 https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/trojan.txt
 https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan.txt
 https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan_sub.txt
-https://raw.githubusercontent.com/kasesm/Free-Config/main/trojan_raw.txt
 https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/servers/trojan_servers.txt
-https://raw.githubusercontent.com/kasesm/Free-Config/main/trojan_sub.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Protocols/trojan.txt
 https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/tr
 ```
@@ -866,12 +858,10 @@ https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-V2Hub3-s
 https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/ss
 https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/ss.txt
 https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/ss_sub.txt
-https://raw.githubusercontent.com/kasesm/Free-Config/main/ss_raw.txt
 https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/configs/ss.txt
 https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/configs/ss_sub.txt
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/F0rc3Run_shadowsocks
 https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/protocols/shadowsocks.txt
-https://raw.githubusercontent.com/kasesm/Free-Config/main/ss_sub.txt
 https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/servers/ss_servers.txt
 https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/shadowsocks.txt
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-HiN-VPN-ss
