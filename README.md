@@ -7,11 +7,11 @@
 [![Last commit](https://img.shields.io/github/last-commit/matrixteam403-hash/v2ray-sub?style=flat-square)](https://github.com/matrixteam403-hash/v2ray-sub/commits/main)
 [![License](https://img.shields.io/github/license/matrixteam403-hash/v2ray-sub?style=flat-square)](LICENSE)
 
-A curated collection of **713 free public V2Ray / Xray / sing-box subscription links** aggregated from **121 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
+A curated collection of **909 free public V2Ray / Xray / sing-box subscription links** aggregated from **203 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
 
 Paste a subscription link into your client and import many **VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC** configs at once. Works with v2rayNG, Hiddify, Husi, NekoBox, Streisand, V2Box, v2rayN, NekoRay, Clash Verge and more.
 
-**Original snapshot: 2026/11/30.** On 2026/12/29 the list was refreshed: 74 actively updated links from 35 repositories were added (each file had a commit in the previous 7 days and returned recognizable configs), and 203 links were removed (HTTP 404/5xx, deleted repositories, or files with no commit for more than 90 days); one duplicate was merged. This was not a proxy connectivity or safety test. Counts below change as links are added or removed; see [docs/health-check-2026-12-29.md](docs/health-check-2026-12-29.md) for the full result.
+**Original snapshot: 2026/11/30.** On 2026/12/29 the list was refreshed: 74 actively updated links from 35 repositories were added (each file had a commit in the previous 7 days and returned recognizable configs), and 203 links were removed (HTTP 404/5xx, deleted repositories, or files with no commit for more than 90 days); one duplicate was merged. On 2026/12/30, 200 more links from 139 repositories (79 of them new to this list) were added: each returned HTTP 200 with recognizable configs, its file had a commit within the previous 14 days and its repository is not archived; 4 links that now return HTTP 404 were removed. This was not a proxy connectivity or safety test. Counts below change as links are added or removed; see [docs/health-check-2026-12-29.md](docs/health-check-2026-12-29.md) and [docs/update-2026-12-30.md](docs/update-2026-12-30.md) for the full results.
 
 > Maintained by **Matrix Team**. Based on [mehdirzfx/v2ray-sub](https://github.com/mehdirzfx/v2ray-sub); the original Apache-2.0 license and upstream credits are retained.
 
@@ -136,7 +136,7 @@ python3 -m http.server 8000
 
 ## Mixed Subscription Links
 
-All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **424 links.**
+All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **500 links.**
 
 ```
 https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge_base64.txt
@@ -563,11 +563,87 @@ https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub6.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub7.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub8.txt
 https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/subscriptions/reachable-fast.txt
+https://raw.githubusercontent.com/Pawdroid/Free-servers/main/static/sub_ar
+https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt
+https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt
+https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/merged.txt
+https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Base64/Sub17_base64.txt
+https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Subscriptions/Sub16.txt
+https://raw.githubusercontent.com/cbusifabcap/daily_free_vpn/main/sub/V2Ray.yml
+https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/Best-Results/sub.txt
+https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix
+https://raw.githubusercontent.com/Argh94/Proxy-List/main/ShadowSocks.txt
+https://raw.githubusercontent.com/Surfboardv2ray/Proxy-sorter/main/submerge/converted.txt
+https://raw.githubusercontent.com/DukeMehdi/FreeList-V2ray-Configs/main/Configs/All-DukeMehdi-Configs.txt
+https://raw.githubusercontent.com/iboxz/free-v2ray-collector/main/main/mix.txt
+https://raw.githubusercontent.com/Danialsamadi/v2go/main/Sub2.txt
+https://raw.githubusercontent.com/Firmfox/Proxify/main/v2ray_configs/separated_by_protocol/mixed.txt
+https://raw.githubusercontent.com/histeenn/VLESS-PO-GRIBI/main/deploy/sub.txt
+https://raw.githubusercontent.com/wenxig/free-nodes-sub/main/data/sub.txt
+https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/subscriptions/mix-base64.txt
+https://raw.githubusercontent.com/lm705/vair/dev/all_alive.txt
+https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt
+https://raw.githubusercontent.com/liMilCo/v2r/main/all_configs.txt
+https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/all_configs.txt
+https://raw.githubusercontent.com/longlon/v2ray-config/main/All_Configs_base64_Sub.txt
+https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/Config_jo_Light.txt
+https://raw.githubusercontent.com/looomix/Node-Configs/main/configs/protocols/AllProtocols.b64.txt
+https://raw.githubusercontent.com/LoneKingCode/free-proxy-db/main/proxies/all.json
+https://raw.githubusercontent.com/ishalumi/proxy-node-collector/main/output/nodes_base64.txt
+https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/ru.txt
+https://raw.githubusercontent.com/twj0/subseek/master/data/sub_github_base64.txt
+https://raw.githubusercontent.com/thirtysixpw/v2ray-reaper/main/normal/mix
+https://raw.githubusercontent.com/cxddgtb/dljdsjq/main/output/nodes_base64.txt
+https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10Dream-VpnClashFaCollector-mixed.txt
+https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt
+https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/main/subscriptions/vless.txt
+https://raw.githubusercontent.com/Pasimand/v2ray-config-agg/main/config.txt
+https://raw.githubusercontent.com/ttanzj/chromego-py/main/outputs/sub_base64.txt
+https://raw.githubusercontent.com/10ium/V2ray-Config/main/All_Configs_Sub.txt
+https://raw.githubusercontent.com/T3stAcc/V2Ray/main/All_Configs_Sub.txt
+https://raw.githubusercontent.com/Areral/ScarletDevil/main/sub_all.txt
+https://raw.githubusercontent.com/AmazingCoderA/PypsCFG/main/output/merged_all.b64
+https://raw.githubusercontent.com/chenzhihan1751-cyber/node-sub-zixf/main/sub/base64.txt
+https://raw.githubusercontent.com/DaBao-Lee/get-node/main/base64
+https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/configs/mobile.txt
+https://raw.githubusercontent.com/jagger235711/V2rayCollector/main/results/mixed.txt
+https://raw.githubusercontent.com/LalatinaHub/LatinaSub/main/result/nodes
+https://raw.githubusercontent.com/Chm0kes/ssclprlist/main/sslist.txt
+https://raw.githubusercontent.com/nichecer/v2ray-node-share/main/sub.txt
+https://raw.githubusercontent.com/AyhanMansur/ayhan-meli-shecan/main/configs.txt
+https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs-Base64
+https://raw.githubusercontent.com/HamoonSoleimani/Pr0xySh4rk/main/Pr0xySh4rk_SubBase64.txt
+https://raw.githubusercontent.com/bushilian/bushilian/main/sub
+https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_not_ru.txt
+https://raw.githubusercontent.com/xituimao/spider-clash/main/output/subscribe_all.txt
+https://raw.githubusercontent.com/mirrorrepomagic/free-v2ray-public-list/main/all_extracted_configs.txt
+https://raw.githubusercontent.com/myominn062-svg/mk-studio-vpn-service/main/all_configs.txt
+https://raw.githubusercontent.com/10ium/V2Hub3/main/merged
+https://raw.githubusercontent.com/Zephyr236/freenode/main/proxies/all
+https://raw.githubusercontent.com/10ium/base64-encoder/main/encoded/whoahaow_rjsxrd_bypass_all.txt
+https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/Countries/Singapore.txt
+https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/v2ray.config.txt
+https://raw.githubusercontent.com/shaoyouvip/free/main/base64.txt
+https://raw.githubusercontent.com/NiREvil/vless/main/sub/cf-for-pattng.txt
+https://raw.githubusercontent.com/ermaozi01/free_clash_vpn/main/subscribe/v2ray.txt
+https://raw.githubusercontent.com/SoliSpirit/v2ray-configs/main/Subscriptions/Sub13.txt
+https://raw.githubusercontent.com/Surfboardv2ray/Proxy-sorter/main/submerge/US.txt
+https://raw.githubusercontent.com/lagzian/SS-Collector/main/configs/subscription-all.b64
+https://raw.githubusercontent.com/yy1588133/proxy-pool/main/v2ray.txt
+https://raw.githubusercontent.com/Kolandone/v2raycollector/main/config_lite.txt
+https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.txt
+https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Subscribes/sub10.txt
+https://raw.githubusercontent.com/passionsu-su/free-nodes/main/v2ray/all.txt
+https://raw.githubusercontent.com/ishalumi/proxy-node-collector/main/output/easy_proxy_chatgpt.txt
+https://raw.githubusercontent.com/twj0/subseek/master/data/sub_platform_base64.txt
+https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/main/output_configs/Singapore.txt
+https://raw.githubusercontent.com/Farid-Karimi/Config-Collector/main/ss_iran.txt
+https://raw.githubusercontent.com/cxddgtb/dljdsjq/main/output/easy_proxy_asia.txt
 ```
 
 ## VLESS Subscription Links
 
-VLESS configs, including VLESS + Reality and VLESS + XHTTP/WS/gRPC where available. **61 links.**
+VLESS configs, including VLESS + Reality and VLESS + XHTTP/WS/gRPC where available. **95 links.**
 
 ```
 https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/vless
@@ -625,17 +701,51 @@ https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/vless_s
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/zieng2-wl-vless_lite.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/v2rayN_PC/BLACK_VLESS_RUS_mobile_v2rayN.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Base64/PROXIES_ONLY/BLACK_VLESS_RUS_mobile_base64.txt
-https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/sinavm-SVM-vless.txt
-https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/sinavm-SVM-vless.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Base64/PROXIES_ONLY/BLACK_VLESS_RUS_base64.txt
 https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/ru-sni-local/vless.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/v2rayN_PC/Vless-Reality-White-Lists-Rus-Mobile-v2rayN.txt
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Base64/PROXIES_ONLY/Vless-Reality-White-Lists-Rus-Mobile-base64.txt
+https://raw.githubusercontent.com/Leon406/SubCrawler/main/sub/share/vless
+https://raw.githubusercontent.com/gslege/CloudflareIP/main/Vless.txt
+https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/at/vless.txt
+https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Vless.txt
+https://raw.githubusercontent.com/lagzian/SS-Collector/main/configs/mixed/vless.b64
+https://raw.githubusercontent.com/mheidari98/.proxy/main/vless
+https://raw.githubusercontent.com/luxxuria/harvester/main/non_ru.txt
+https://raw.githubusercontent.com/miladtahanian/V2RayScrapeByCountry/main/output_configs/Vless.txt
+https://raw.githubusercontent.com/wlunlocker/vpn-configs/main/blacklist_all.txt
+https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/other/protocols/vless/alive_plain_vless.txt
+https://raw.githubusercontent.com/ninjastrikers/nexus-nodes/main/configs/countries/ca/vless.txt
+https://raw.githubusercontent.com/Farid-Karimi/Config-Collector/main/vless_iran.txt
+https://raw.githubusercontent.com/Argh73/VpnConfigCollector/main/Base64/Sub10_base64.txt
+https://raw.githubusercontent.com/Darmioniks/proxy-and-vless-collector/main/vless.txt
+https://raw.githubusercontent.com/Andrejewild/hiddify-singbox-configs-ru/main/sub.txt
+https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub_base64.txt
+https://raw.githubusercontent.com/mehrtat/vless-collector/main/sub.txt
+https://raw.githubusercontent.com/Surfboardv2ray/xhttp-parser/main/output/xhttp.txt
+https://raw.githubusercontent.com/mani-moh/pattn/master/subs/protocols/vless-tested_base64.txt
+https://raw.githubusercontent.com/qubertuwu/whitelist/main/list.txt
+https://raw.githubusercontent.com/cybersecplayground/V2Hive/main/by-protocol/all_vless.txt
+https://raw.githubusercontent.com/happ-tmn/happ-tmn-subscriptions/main/sub/all.txt
+https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/main/base64.txt
+https://raw.githubusercontent.com/zae6ala/vless-subscriptions/main/all/vless.txt
+https://raw.githubusercontent.com/imnocrew/vpn-configs/master/top100-vless.txt
+https://raw.githubusercontent.com/3000S-HTTP/sNSub/main/output/configs_vless_vmess_base64.txt
+https://raw.githubusercontent.com/MahanKenway/Pusheen-V2Ray/main/subscriptions/all-vless.base64
+https://raw.githubusercontent.com/iboxz/free-v2ray-collector/main/main/vless
+https://raw.githubusercontent.com/Firmfox/Proxify/main/v2ray_configs/separated_by_protocol/vless.txt
+https://raw.githubusercontent.com/lm705/vair/dev/vless_alive.txt
+https://raw.githubusercontent.com/liMilCo/v2r/main/pro/vless.txt
+https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/regions/conf-FI.txt
+https://raw.githubusercontent.com/looomix/Node-Configs/main/configs/protocols/Vless.txt
+https://raw.githubusercontent.com/LoneKingCode/free-proxy-db/main/proxies/vless.json
+https://raw.githubusercontent.com/ninjastrikers/nexus-nodes/main/configs/countries/br/vless.txt
+https://raw.githubusercontent.com/Arianlavi/RebeldevConfig/main/RebelLink/vless_subscriptions.txt
 ```
 
 ## VMess Subscription Links
 
-VMess configs (WebSocket, TCP, gRPC and other transports). **29 links.**
+VMess configs (WebSocket, TCP, gRPC and other transports). **43 links.**
 
 ```
 https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/splitted/vmess.txt
@@ -667,11 +777,25 @@ https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/servers/
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/F0rc3Run_vmess
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/F0rc3Run_vmess
 https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/vmess.txt
+https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/vmess.txt
+https://raw.githubusercontent.com/mohamadfg-dev/telegram-v2ray-configs-collector/main/category/vmess.txt
+https://raw.githubusercontent.com/Kolandone/v2raycollector/main/vmess.txt
+https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/main/output_configs/Vmess.txt
+https://raw.githubusercontent.com/Mokafela/Config-Finder/master/split/sub-ALL.txt
+https://raw.githubusercontent.com/3yed-61/V2rayCollector/main/sub/vmess
+https://raw.githubusercontent.com/adop1344-bot/LetoVPN_free/main/protocols/VMESS.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/v2rayN_PC/BLACK_SS%2BAll_RUS_v2rayN.txt
+https://raw.githubusercontent.com/mheidari98/.proxy/main/vmess
+https://raw.githubusercontent.com/Danialsamadi/v2go/main/Sub4.txt
+https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/protocols/vmess.txt
+https://raw.githubusercontent.com/miladtahanian/V2RayScrapeByCountry/main/output_configs/Vmess.txt
+https://raw.githubusercontent.com/thirtysixpw/v2ray-reaper/main/protocol/vmess
+https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/vmess.txt
 ```
 
 ## Trojan Subscription Links
 
-Trojan configs over TLS. **26 links.**
+Trojan configs over TLS. **28 links.**
 
 ```
 https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/splitted/trojan.txt
@@ -700,18 +824,19 @@ https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan.
 https://raw.githubusercontent.com/MahanKenway/Freedom-V2Ray/main/configs/trojan_sub.txt
 https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/servers/trojan_servers.txt
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Protocols/trojan.txt
+https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/trojan.txt
+https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Trojan.txt
 ```
 
 ## Shadowsocks Subscription Links
 
-Shadowsocks and ShadowsocksR configs. **30 links.**
+Shadowsocks and ShadowsocksR configs. **37 links.**
 
 ```
 https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/splitted/ss.txt
 https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/ss
 https://raw.githubusercontent.com/Danialsamadi/v2go/main/Splitted-By-Protocol/ss.txt
 https://raw.githubusercontent.com/lagzian/SS-Collector/main/configs/mixed/ss.txt
-https://raw.githubusercontent.com/Idolvpn/Automate-V2ray-Config-Collector/main/configs/ss.txt
 https://raw.githubusercontent.com/pie-with-jam/5ubscrpt10n-Reborn/main/protocols/ss.txt
 https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/ShadowSocks.txt
 https://raw.githubusercontent.com/Kolandone/v2raycollector/refs/heads/main/ss.txt
@@ -737,11 +862,19 @@ https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/shado
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/base64/10ium-HiN-VPN-ss
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/normal/10ium-HiN-VPN-ss
 https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/main/public/ss.txt
+https://raw.githubusercontent.com/Arianlavi/RebeldevConfig/main/RebelLink/ss_subscriptions.txt
+https://raw.githubusercontent.com/amirkma/proxykma/main/mix.txt
+https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/splitted/ssr.txt
+https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/ssbase64
+https://raw.githubusercontent.com/histeenn/VLESS-PO-GRIBI/main/deploy/subscriptions/21.txt
+https://raw.githubusercontent.com/mohamadfg-dev/telegram-v2ray-configs-collector/main/category/ss.txt
+https://raw.githubusercontent.com/longlon/v2ray-config/main/Base64/Sub10_base64.txt
+https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/main/SS
 ```
 
 ## Hysteria2 and TUIC Subscription Links
 
-UDP-based protocols: Hysteria, Hysteria2 and TUIC. Needs a client with Hysteria2/TUIC support (Hiddify, Husi, NekoBox, sing-box based apps). **14 links.**
+UDP-based protocols: Hysteria, Hysteria2 and TUIC. Needs a client with Hysteria2/TUIC support (Hiddify, Husi, NekoBox, sing-box based apps). **18 links.**
 
 ```
 https://raw.githubusercontent.com/Argh94/Proxy-List/main/Hysteria2.txt
@@ -758,11 +891,15 @@ https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/kind/hysteria2.t
 https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/hysteria2.txt
 https://raw.githubusercontent.com/Surfboardv2ray/TGParse/main/splitted/hysteria2
 https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/hysteria2.txt
+https://raw.githubusercontent.com/WLget/V2Ray_configs_64/master/ConfigSub_list.txt
+https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/servers/hysteria_servers.txt
+https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/clean/hy2.txt
+https://raw.githubusercontent.com/wlunlocker/vpn-configs/main/blacklist_vpn2.txt
 ```
 
 ## Clash and Mihomo YAML Links
 
-YAML profiles for Clash, Clash Meta / Mihomo, Clash Verge and compatible clients. **84 links.**
+YAML profiles for Clash, Clash Meta / Mihomo, Clash Verge and compatible clients. **133 links.**
 
 ```
 https://raw.githubusercontent.com/mfuu/v2ray/master/sub.yaml
@@ -825,7 +962,6 @@ https://raw.githubusercontent.com/Shayanthn/V2ray-Tester-Pro/main/subscriptions/
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/clash/F0rc3Run_shadowsocks.yaml
 https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/Config-jo.yaml
 https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/clash/10ium-V2Hub3-vmess.yaml
-https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/clash/sinavm-SVM-vless.yaml
 https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/main/alive_bs.yaml
 https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light-clash.yaml
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Clash/GLOBAL/BLACK_VLESS_RUS_mobile_clash_global.yaml
@@ -849,11 +985,61 @@ https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Cla
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Clash/RU_DIRECT/BLACK_SS%2BAll_RUS_clash_rudirect.yaml
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Clash/GLOBAL/Vless-Reality-White-Lists-Rus-Mobile-clash-global.yaml
 https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Clash/PROXIES_ONLY/BLACK_SS%2BAll_RUS_clash_proxies.yaml
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Export/Clash/GLOBAL/BLACK_VLESS_RUS_clash_global.yaml
+https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
+https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.yml
+https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml
+https://raw.githubusercontent.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy/main/combine/clash.config.yaml
+https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash
+https://raw.githubusercontent.com/shaoyouvip/free/main/all.yaml
+https://raw.githubusercontent.com/NiREvil/vless/main/sub/clash-meta.yml
+https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/clash-0006.yaml
+https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/google/clash.yaml
+https://raw.githubusercontent.com/ermaozi01/free_clash_vpn/main/subscribe/clash.yml
+https://raw.githubusercontent.com/dongchengjie/airport/main/subs/merged/tested_within_vless.yaml
+https://raw.githubusercontent.com/sunmiao4458/free-proxy-airport/main/output/clash.yaml
+https://raw.githubusercontent.com/ts-sf/fly/main/clash
+https://raw.githubusercontent.com/itsyebekhe/PSG/main/subscriptions/clash/mix
+https://raw.githubusercontent.com/itxve/fetch-clash-node/main/node/merge.yaml
+https://raw.githubusercontent.com/SnapdragonLee/SystemProxy/master/dist/clash_config_extra.yaml
+https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/main/configs/clash_configs_all.yaml
+https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml
+https://raw.githubusercontent.com/passionsu-su/free-nodes/main/clash/all.yaml
+https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/main/Clash_SS
+https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/clash.yaml
+https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio-all/clash.yaml
+https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/clash.yaml
+https://raw.githubusercontent.com/such757/freeip/main/output/clash.yaml
+https://raw.githubusercontent.com/lemonnova/free-clash-nodes/main/sub/auto.yaml
+https://raw.githubusercontent.com/zhulinghuanyu/Subscribe/main/clash.yaml
+https://raw.githubusercontent.com/meroseem/acaesub/main/output/clash.yaml
+https://raw.githubusercontent.com/vluma/free-vpn2clash/main/output/free-VPN.yaml
+https://raw.githubusercontent.com/nostalume/FreeNodes/main/nodes/merged.yaml
+https://raw.githubusercontent.com/1000ttank/free-vpn-clash-aggregator/main/output/clash.yaml
+https://raw.githubusercontent.com/lucas8864/freesub/main/output/clash.yaml
+https://raw.githubusercontent.com/Andy181-github/Autoscrapefreenodes/main/artifacts/subs/all.yaml
+https://raw.githubusercontent.com/guo0914/Free-Node/main/clash.yaml
+https://raw.githubusercontent.com/zhulinghuanyu/Node/main/clash.yaml
+https://raw.githubusercontent.com/fuyujie57/freesub/main/output/clash.yaml
+https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/snippets/nodes.meta.yml
+https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml
+https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/merged.yaml
+https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/all-verified/clash-0007.yaml
+https://raw.githubusercontent.com/dongchengjie/airport/main/subs/merged/tested_within_trojan.yaml
+https://raw.githubusercontent.com/ts-sf/fly/main/addition/clash_1
+https://raw.githubusercontent.com/itsyebekhe/PSG/main/lite/subscriptions/clash/mix
+https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/main/Best-Results/clash-provider.yaml
+https://raw.githubusercontent.com/SnapdragonLee/SystemProxy/master/dist/clash_config_extra_US.yaml
+https://raw.githubusercontent.com/wenxig/free-nodes-sub/main/data/sub.yaml
+https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml
+https://raw.githubusercontent.com/Diversan313/apex-parser/main/subs/other/protocols/vless/alive_vless.yaml
+https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio/clash.yaml
+https://raw.githubusercontent.com/10Dream/sub-mod/main/sub/clash/whoahaow-rjsxrd-bypass-all_unlimited.yaml
 ```
 
 ## Sing-box and JSON Links
 
-JSON profiles for sing-box, Xray and NekoBox style clients. **45 links.**
+JSON profiles for sing-box, Xray and NekoBox style clients. **55 links.**
 
 ```
 https://raw.githubusercontent.com/itsyebekhe/PSG/main/subscriptions/singbox/mix.json
@@ -901,6 +1087,16 @@ https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/source/config/sto
 https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/no_cf_history.json
 https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light-singbox.json
 https://raw.githubusercontent.com/sakha1370/OpenRay/main/output_iran/converted/mci_top100_singbox_config.json
+https://raw.githubusercontent.com/liketolivefree/kobabi/main/prov_sing.json
+https://raw.githubusercontent.com/Shayanthn/V2ray-Tester-Pro/main/subscriptions/singbox.json
+https://raw.githubusercontent.com/LeilaoMi/AutoMergePublicNodes-Optimized/main/output/global.json
+https://raw.githubusercontent.com/YawStar/Proxy-Hunter/main/configs/singbox_configs_all.json
+https://raw.githubusercontent.com/bzfq21/proxy-singbox/main/singbox-config-cn.json
+https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/sing-box.json
+https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/google/singbox.json
+https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/main/configs/singbox_configs_all.json
+https://raw.githubusercontent.com/freenodess/freenodess/main/nodes/singbox.json
+https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/singbox.json
 ```
 
 ## Sources and Credits
@@ -908,7 +1104,7 @@ https://raw.githubusercontent.com/sakha1370/OpenRay/main/output_iran/converted/m
 These lists are collected from the public repositories below. Huge thanks to all of their maintainers. Please star their projects.
 
 <details>
-<summary>Show all 121 source repositories</summary>
+<summary>Show all 203 source repositories</summary>
 
 - [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config)
 - [sorenadev-dev/v2rayCollector](https://github.com/sorenadev-dev/v2rayCollector)
@@ -1015,7 +1211,6 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [shabane/kamaji](https://github.com/shabane/kamaji)
 - [ShatakVPN/ConfigForge-V2Ray](https://github.com/ShatakVPN/ConfigForge-V2Ray)
 - [Shayanthn/V2ray-Tester-Pro](https://github.com/Shayanthn/V2ray-Tester-Pro)
-- [sinavm/SVM](https://github.com/sinavm/SVM)
 - [snakem982/proxypool](https://github.com/snakem982/proxypool)
 - [SoliSpirit/SolVPN](https://github.com/SoliSpirit/SolVPN)
 - [SoliSpirit/v2ray-configs](https://github.com/SoliSpirit/v2ray-configs)
@@ -1031,6 +1226,89 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [yitong2333/proxy-minging](https://github.com/yitong2333/proxy-minging)
 - [youfoundamin/V2rayCollector](https://github.com/youfoundamin/V2rayCollector)
 - [zhuhaiuk/free-nodes](https://github.com/zhuhaiuk/free-nodes)
+- [1000ttank/free-vpn-clash-aggregator](https://github.com/1000ttank/free-vpn-clash-aggregator)
+- [3000S-HTTP/sNSub](https://github.com/3000S-HTTP/sNSub)
+- [3inker/v2ray-subscription](https://github.com/3inker/v2ray-subscription)
+- [3yed-61/V2rayCollector](https://github.com/3yed-61/V2rayCollector)
+- [adop1344-bot/LetoVPN_free](https://github.com/adop1344-bot/LetoVPN_free)
+- [amirkma/proxykma](https://github.com/amirkma/proxykma)
+- [Andrejewild/happ-v2rayng-configs](https://github.com/Andrejewild/happ-v2rayng-configs)
+- [Andrejewild/hiddify-singbox-configs-ru](https://github.com/Andrejewild/hiddify-singbox-configs-ru)
+- [Andy181-github/Autoscrapefreenodes](https://github.com/Andy181-github/Autoscrapefreenodes)
+- [Areral/ScarletDevil](https://github.com/Areral/ScarletDevil)
+- [Argh73/VpnConfigCollector](https://github.com/Argh73/VpnConfigCollector)
+- [AyhanMansur/ayhan-meli-shecan](https://github.com/AyhanMansur/ayhan-meli-shecan)
+- [bushilian/bushilian](https://github.com/bushilian/bushilian)
+- [bzfq21/proxy-singbox](https://github.com/bzfq21/proxy-singbox)
+- [CAA-Family/CAA_V2ray](https://github.com/CAA-Family/CAA_V2ray)
+- [chenzhihan1751-cyber/node-sub-zixf](https://github.com/chenzhihan1751-cyber/node-sub-zixf)
+- [cheshi888/freesub-v2](https://github.com/cheshi888/freesub-v2)
+- [Chm0kes/ssclprlist](https://github.com/Chm0kes/ssclprlist)
+- [cxddgtb/dljdsjq](https://github.com/cxddgtb/dljdsjq)
+- [cybersecplayground/V2Hive](https://github.com/cybersecplayground/V2Hive)
+- [DaBao-Lee/get-node](https://github.com/DaBao-Lee/get-node)
+- [Darmioniks/proxy-and-vless-collector](https://github.com/Darmioniks/proxy-and-vless-collector)
+- [dongchengjie/airport](https://github.com/dongchengjie/airport)
+- [ermaozi01/free_clash_vpn](https://github.com/ermaozi01/free_clash_vpn)
+- [freenodess/freenodess](https://github.com/freenodess/freenodess)
+- [fuyujie57/freesub](https://github.com/fuyujie57/freesub)
+- [grisha-seleznev/free-vless-keys-russia](https://github.com/grisha-seleznev/free-vless-keys-russia)
+- [gslege/CloudflareIP](https://github.com/gslege/CloudflareIP)
+- [guo0914/Free-Node](https://github.com/guo0914/Free-Node)
+- [haiwanai/free-nodes](https://github.com/haiwanai/free-nodes)
+- [HamoonSoleimani/Pr0xySh4rk](https://github.com/HamoonSoleimani/Pr0xySh4rk)
+- [happ-tmn/happ-tmn-subscriptions](https://github.com/happ-tmn/happ-tmn-subscriptions)
+- [histeenn/VLESS-PO-GRIBI](https://github.com/histeenn/VLESS-PO-GRIBI)
+- [imnocrew/vpn-configs](https://github.com/imnocrew/vpn-configs)
+- [ishalumi/proxy-node-collector](https://github.com/ishalumi/proxy-node-collector)
+- [itxve/fetch-clash-node](https://github.com/itxve/fetch-clash-node)
+- [jagger235711/V2rayCollector](https://github.com/jagger235711/V2rayCollector)
+- [lemonnova/free-clash-nodes](https://github.com/lemonnova/free-clash-nodes)
+- [liMilCo/v2r](https://github.com/liMilCo/v2r)
+- [lm705/vair](https://github.com/lm705/vair)
+- [LoneKingCode/free-proxy-db](https://github.com/LoneKingCode/free-proxy-db)
+- [longlon/v2ray-config](https://github.com/longlon/v2ray-config)
+- [lucas8864/freesub](https://github.com/lucas8864/freesub)
+- [mani-moh/pattn](https://github.com/mani-moh/pattn)
+- [mehrtat/vless-collector](https://github.com/mehrtat/vless-collector)
+- [meroseem/acaesub](https://github.com/meroseem/acaesub)
+- [miladtahanian/V2RayScrapeByCountry](https://github.com/miladtahanian/V2RayScrapeByCountry)
+- [mirrorrepomagic/free-v2ray-public-list](https://github.com/mirrorrepomagic/free-v2ray-public-list)
+- [Mokafela/Config-Finder](https://github.com/Mokafela/Config-Finder)
+- [myominn062-svg/mk-studio-vpn-service](https://github.com/myominn062-svg/mk-studio-vpn-service)
+- [nichecer/v2ray-node-share](https://github.com/nichecer/v2ray-node-share)
+- [nostalume/FreeNodes](https://github.com/nostalume/FreeNodes)
+- [Pasimand/v2ray-config-agg](https://github.com/Pasimand/v2ray-config-agg)
+- [passionsu-su/free-nodes](https://github.com/passionsu-su/free-nodes)
+- [peasoft/NoMoreWalls](https://github.com/peasoft/NoMoreWalls)
+- [qubertuwu/whitelist](https://github.com/qubertuwu/whitelist)
+- [shaoyouvip/free](https://github.com/shaoyouvip/free)
+- [SnapdragonLee/SystemProxy](https://github.com/SnapdragonLee/SystemProxy)
+- [splatedk-web/vless-splate-configs-country](https://github.com/splatedk-web/vless-splate-configs-country)
+- [such757/freeip](https://github.com/such757/freeip)
+- [sunmiao4458/free-proxy-airport](https://github.com/sunmiao4458/free-proxy-airport)
+- [Surfboardv2ray/xhttp-parser](https://github.com/Surfboardv2ray/xhttp-parser)
+- [T3stAcc/V2Ray](https://github.com/T3stAcc/V2Ray)
+- [thirtysixpw/v2ray-reaper](https://github.com/thirtysixpw/v2ray-reaper)
+- [ts-sf/fly](https://github.com/ts-sf/fly)
+- [ttanzj/chromego-py](https://github.com/ttanzj/chromego-py)
+- [twj0/subseek](https://github.com/twj0/subseek)
+- [vluma/free-vpn2clash](https://github.com/vluma/free-vpn2clash)
+- [VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy](https://github.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy)
+- [wenxig/free-nodes-sub](https://github.com/wenxig/free-nodes-sub)
+- [WLget/V2Ray_configs_64](https://github.com/WLget/V2Ray_configs_64)
+- [wlunlocker/vpn-configs](https://github.com/wlunlocker/vpn-configs)
+- [wzmwayne/proxy-node](https://github.com/wzmwayne/proxy-node)
+- [xituimao/spider-clash](https://github.com/xituimao/spider-clash)
+- [yy1588133/proxy-pool](https://github.com/yy1588133/proxy-pool)
+- [zae6ala/vless-subscriptions](https://github.com/zae6ala/vless-subscriptions)
+- [Zephyr236/freenode](https://github.com/Zephyr236/freenode)
+- [zhulinghuanyu/Node](https://github.com/zhulinghuanyu/Node)
+- [zhulinghuanyu/Subscribe](https://github.com/zhulinghuanyu/Subscribe)
+- [firefoxmmx2/v2rayshare_subcription](https://github.com/firefoxmmx2/v2rayshare_subcription)
+- [pie-with-jam/5ubscrpt10n-Reborn](https://github.com/pie-with-jam/5ubscrpt10n-Reborn)
+- [Ruk1ng001/freeSub](https://github.com/Ruk1ng001/freeSub)
+- [xiaoji235/airport-free](https://github.com/xiaoji235/airport-free)
 
 Some links come from other public hosts (CDN mirrors and aggregator websites).
 
