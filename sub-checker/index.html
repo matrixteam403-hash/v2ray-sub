@@ -611,6 +611,103 @@ mark{animation:markFlash .5s var(--ease-out) both}
   .hero-copy,.hero-art,.stats-in .stat,.row,.win .row,.win .c,#dwin.fade-out,#list:not([hidden]),#detail:not([hidden]),#about:not([hidden]),.chips-in .chip.on,.msg,mark,.menu:not([hidden]),.toast.on,.art-main,.art-a,.art-b,.art-c,.art-d,.art-orbit,.art-dot,.st.pending svg,.bar i{animation:none!important}
   .row:hover{transform:none}
 }
+
+/* ==== 2026-12-29: flat refresh — no decorative frames, edge-to-edge on phones, protocol groups ==== */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.site-header{border-bottom-color:transparent}
+.site-header--scrolled{border-bottom-color:var(--line)}
+.matrix-mark{border:0}
+.lang-switch,.header-link{border:0;background:var(--panel)}
+.header-link:hover{background:var(--panel2)}
+.header-link.star em{border-inline-start:0}
+.hero{border:0;box-shadow:0 30px 60px -40px rgba(79,70,229,.55)}
+.hero-tags span,.hero-step-n,.hero-stats span{border:0}
+.hero-action.primary{border:0}
+.hero-action.secondary{border:0;background:rgba(255,255,255,.14)}
+.alert{border:0}
+.stat{border:0;background:var(--panel)}
+.tools{border:0;border-radius:16px;background:color-mix(in srgb,var(--bg) 92%,transparent)}
+input[type=search],select,textarea{border:1px solid transparent;background:var(--panel)}
+input[type=search]:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.chip{border:0;background:var(--panel)}
+.chip.on{background:var(--accent)}
+.btn{border-color:transparent;background:var(--panel)}
+.btn:hover{border-color:transparent;background:var(--panel2)}
+.btn.danger:hover{border-color:transparent;background:color-mix(in srgb,var(--bad) 14%,var(--panel))}
+.btn.ok{border-color:transparent;color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
+.btn.no{border-color:transparent;color:var(--bad)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{border:0;background:var(--panel)}
+.row:hover{background:var(--panel2);box-shadow:none;transform:none}
+.row:focus-within{border:0;box-shadow:inset 0 0 0 2px var(--accent)}
+.row .btn.sm{background:transparent}
+.row .btn.sm:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.row .btn.sm.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.pr{border:0}
+.c{border:0;background:var(--panel)}
+.c.bad{border:0;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--bad) 70%,transparent)}
+.c:focus-within{box-shadow:inset 0 0 0 2px var(--accent)}
+#about{border:0}
+.menu,dialog{border:0;box-shadow:0 30px 80px -30px rgba(0,0,0,.65)}
+.rl>div{border:0;background:var(--panel2)}
+.nudge,.totop{border:0}
+.test-note{border:0}
+.kbd{border-color:transparent;background:var(--panel2)}
+.site-footer{border-top:0}
+/* long addresses always wrap, never widen the page */
+.u,.u b,.u small,.qr-u,.cn,.dt b,.dt small,#cpA{overflow-wrap:anywhere;word-break:break-word}
+.dt{min-width:0}
+/* protocol group of each row */
+.grp{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;font-size:10.5px;font-weight:700;white-space:nowrap;direction:ltr;color:var(--gc,var(--muted));background:color-mix(in srgb,var(--gc,var(--muted)) 14%,transparent)}
+.g-mixed{--gc:#a78bfa}.g-vless{--gc:#60a5fa}.g-vmess{--gc:#34d399}.g-trojan{--gc:#f472b6}.g-ss{--gc:#fbbf24}.g-hy2{--gc:#fb923c}.g-clash{--gc:#22d3ee}.g-singbox{--gc:#a3e635}.g-extra{--gc:#94a3b8}
+:root[data-theme=light] .g-mixed{--gc:#6d28d9}:root[data-theme=light] .g-vless{--gc:#1d4ed8}:root[data-theme=light] .g-vmess{--gc:#047857}:root[data-theme=light] .g-trojan{--gc:#be185d}:root[data-theme=light] .g-ss{--gc:#a16207}:root[data-theme=light] .g-hy2{--gc:#c2410c}:root[data-theme=light] .g-clash{--gc:#0e7490}:root[data-theme=light] .g-singbox{--gc:#4d7c0f}:root[data-theme=light] .g-extra{--gc:#475569}
+.groups{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:2px 0;min-width:0}
+.gchip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:0;border-radius:99px;font:inherit;font-size:12px;font-weight:600;color:var(--soft);background:var(--panel);cursor:pointer;transition:background var(--dur-fast),color var(--dur-fast)}
+.gchip:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gc,var(--accent))}
+.gchip.g-all:before{display:none}
+.gchip em{font-style:normal;font-size:10.5px;opacity:.7;font-variant-numeric:tabular-nums}
+.gchip:hover{background:var(--panel2);color:var(--ink)}
+.gchip.on{background:var(--accent);color:var(--on-accent)}
+.gchip.on:before{background:currentColor}
+.gchip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* QR dialog */
+dialog.qr{width:min(360px,calc(100% - 24px));text-align:center}
+.qr-box{width:min(260px,100%);aspect-ratio:1;margin:8px auto 10px;padding:10px;border-radius:16px;background:#fff;display:grid;place-items:center;color:#111;font-size:12px}
+.qr-box svg{width:100%;height:100%}
+.qr-u{margin:0 0 6px;font-size:11.5px;color:var(--muted);text-align:start;line-height:1.6}
+.qr-h{margin:0 0 6px;font-size:12px;color:var(--soft);line-height:1.8}
+@media(min-width:601px){
+  .row .grp{min-width:5.2rem;justify-content:center}
+}
+@media(max-width:880px){.row .grp{display:none}}
+/* phones: content runs edge to edge, rows grow to two lines so the address wraps */
+@media(max-width:600px){
+  .shell{width:100%;padding-inline:14px}
+  .site-header .shell{padding-inline:12px}
+  .hero{margin-inline:-14px;margin-top:0;border-radius:0;padding:30px 18px 28px;box-shadow:none}
+  .alert{margin-inline:-14px;border-radius:0;padding:13px 16px}
+  .tools{margin-inline:-14px;border-radius:0;padding:8px 14px;position:static}
+  .gchip{min-height:34px;padding:0 11px;font-size:11.5px}
+  .stats{gap:6px}
+  .vl{margin-inline:-14px}
+  .row{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"st grp m" "u u u" "act act act";align-items:center;column-gap:8px;row-gap:2px;height:106px;margin-bottom:6px;padding:8px 14px;border-radius:0}
+  .row .st{grid-area:st}
+  .row .grp{grid-area:grp;display:inline-flex}
+  .row .m{grid-area:m;justify-self:end;width:auto}
+  .row .u{grid-area:u;align-self:start}
+  .row .u b{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;font-size:12.5px}
+  .row .u small{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45}
+  .row .act{grid-area:act;justify-content:flex-start;gap:2px;margin-top:-2px}
+  .row .act .btn.sm{min-height:30px;height:30px;width:34px}
+  .row .ropen,.row [data-a=check]{display:inline-flex}
+  .row .prs{display:none}
+  #detail .c{border-radius:0}
+  dialog,dialog.cf{border-radius:22px 22px 0 0}
+}
+@media(max-width:360px){
+  .row .ropen{display:none}
+}
 @media (forced-colors:active){:focus-visible{outline:2px solid Highlight}.btn,.chip,.header-link,.hero-action{border:1px solid ButtonText;forced-color-adjust:auto}.btn:hover,.btn:focus-visible{border-color:Highlight}}
 </style>
   <script defer src="https://stats.matrixteam.cv/t.js"></script>
@@ -674,6 +771,7 @@ mark{animation:markFlash .5s var(--ease-out) both}
     <h2><span data-i18n="list_title">فهرست لینک‌های ساب</span> <span class="section-symbol">✳</span></h2>
     <p data-i18n="list_sub">لینک‌های عمومی را جست‌وجو کن، سلامتش را بسنج و کانفیگ‌های هر لینک را ببین.</p>
   </div>
+  <div class="groups" id="groups" role="group" aria-label="Group by protocol" data-i18n-aria="groups_label"></div>
   <section class="stats" id="stats"></section>
   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Check progress" data-i18n-aria="prog_label"><i id="prog"></i></div>
   <div class="tools">
@@ -794,6 +892,13 @@ mark{animation:markFlash .5s var(--ease-out) both}
   <h2 id="cfT"></h2>
   <p id="cfM"></p>
   <div class="df"><button class="btn" id="cfNo"></button><button class="btn pri" id="cfYes"></button></div>
+</dialog>
+<dialog id="dQr" class="qr" aria-labelledby="qrT" aria-describedby="qrH">
+  <h2 id="qrT"></h2>
+  <div class="qr-box" id="qrBox"></div>
+  <p class="qr-u" id="qrU" dir="ltr"></p>
+  <p class="qr-h" id="qrH"></p>
+  <div class="df"><button class="btn pri" id="qrCopy"></button><button class="btn" data-close data-i18n="close">Close</button></div>
 </dialog>
 <dialog id="dCopy" class="cp" aria-labelledby="cpT">
   <h2 id="cpT"></h2>
@@ -1138,7 +1243,11 @@ function workerMain(){
 
 /* ================= Main thread ================= */
 const README='https://raw.githubusercontent.com/matrixteam403-hash/v2ray-sub/main/README.md';
-const CONC=8,RH=54,DRH=52;
+const CONC=8,DRH=52;
+// list rows have a fixed height (the list is virtualized). Phones get a taller two-line row so the
+// whole address wraps inside the screen instead of being cut or pushing the page sideways
+const RH_MQ=matchMedia('(max-width:600px)');let RH=RH_MQ.matches?112:54;
+RH_MQ.addEventListener('change',()=>{RH=RH_MQ.matches?112:54;try{render()}catch(e){}});
 const LBL=s=>tr('st_'+s);
 const PROBLEM=new Set(['dead','empty','invalid']),GOOD=new Set(['alive','weak','opaque']);
 const isSoft=i=>i.status==='dead'&&(i.note==='network'||i.note==='timeout'||/^HTTP (5|429)/.test(i.note));
@@ -1210,6 +1319,10 @@ fa:{protocols:'پروتکل‌ها',brand_name:'ماتریکس ساب',lang_labe
  api_title:'سرور تست',api_hint:'پینگ واقعی به اتصال TCP/TLS نیاز دارد که مرورگر نمی‌تواند بزند. فایل checker-server.js را روی کامپیوتر خودت اجرا کن (node checker-server.js) و همین آدرس را نگه دار. تست از اینترنت خودت انجام می‌شود.',api_save:'ذخیره',api_err:'تست ناموفق بود',t_done:'{a} سالم، {d} خراب',
  test_note:'این بررسی فقط دریافت پاسخ HTTPS از میزبان و پورت را در مرورگر می‌سنجد؛ تست TCP، UDP، احراز هویت یا عبور ترافیک از پراکسی نیست. خطا ممکن است ناشی از CORS، گواهی، فیلترینگ یا محدودیت مرورگر باشد. اتصال واقعی را در کلاینت تست کنید.'}
 };
+Object.assign(I18N.en,{groups_label:'Group by protocol',g_all:'All',g_mixed:'Mixed',g_vless:'VLESS',g_vmess:'VMess',g_trojan:'Trojan',g_ss:'Shadowsocks',g_hy2:'Hysteria2 / TUIC',g_clash:'Clash / Mihomo',g_singbox:'Sing-box / JSON',g_extra:'Added by you',
+ copy_sub:'Copy subscription link',qr:'QR code',qr_title:'Scan to import',qr_hint:'Scan this code with v2rayNG, Hiddify, Streisand or another client to add the subscription.',qr_fail:'Could not draw the QR code',sub_copied:'Subscription link copied'});
+Object.assign(I18N.fa,{groups_label:'گروه‌بندی بر اساس پروتکل',g_all:'همه',g_mixed:'ترکیبی',g_vless:'VLESS',g_vmess:'VMess',g_trojan:'Trojan',g_ss:'Shadowsocks',g_hy2:'Hysteria2 / TUIC',g_clash:'Clash / Mihomo',g_singbox:'Sing-box / JSON',g_extra:'افزوده‌ی شما',
+ copy_sub:'کپی لینک ساب',qr:'کد QR',qr_title:'اسکن برای وارد کردن',qr_hint:'این کد را با v2rayNG، Hiddify، Streisand یا کلاینت دیگر اسکن کنید تا ساب اضافه شود.',qr_fail:'ساخت کد QR ناموفق بود',sub_copied:'لینک ساب کپی شد'});
 const tr=(k,p)=>{let v=I18N[lang][k]??I18N.en[k]??k;if(p)for(const x in p)v=v.replace('{'+x+'}',p[x]);return v};
 const renderFeats=()=>{$('heroFeats').innerHTML=['feat_read','feat_local','feat_filter','feat_detail'].map(k=>`<li>${IC.tick}<span>${esc(tr(k))}</span></li>`).join('')};
 const nf=n=>Number(n).toLocaleString(lang==='fa'?'fa-IR':'en-US');
@@ -1350,6 +1463,8 @@ const IC={
   clock:P('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   spin:'<svg class="spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9"/></svg>'
 };
+IC.qr=P('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2h-2z"/>');
+
 const STI={alive:'okc',weak:'alert',empty:'inbox',invalid:'alert',opaque:'eyeoff',dead:'xc',skip:'skip',pending:'clock',checking:'spin'};
 const stPill=s=>`<span class="st ${s}" title="${LBL(s)}">${IC[STI[s]]}<span class="lb">${LBL(s)}</span></span>`;
 const tag=(c,h,t='')=>`<span class="tag ${c}" title="${esc(t)}">${h}</span>`;
@@ -1394,7 +1509,7 @@ const call=m=>new Promise(res=>{m.id=++mid;pend.set(m.id,res);wk.postMessage(m)}
 
 /* state */
 let items=[],byUrl=new Map(),vis=[],removed=new Set(ls.get('sc_removed',[])),extras=ls.get('sc_extra',[]);
-let T=null,loadState='loading',running=false,stopReq=false,filter=(['all','alive','problem','weak','opaque'].includes(ls.get('sc_filter',''))?ls.get('sc_filter'):'all'),dnsOn=ls.get('sc_dns',false),listY=0,D=null,lastOpener=null,returnFocus=null;
+let T=null,loadState='loading',running=false,stopReq=false,filter=(['all','alive','problem','weak','opaque'].includes(ls.get('sc_filter',''))?ls.get('sc_filter'):'all'),dnsOn=ls.get('sc_dns',false),group=String(ls.get('sc_group','all')||'all'),listY=0,D=null,lastOpener=null,returnFocus=null;
 $('dnsOn').checked=dnsOn;
 (()=>{const s=ls.get('sc_sort','');if(['cfg','ms','st'].includes(s))$('sort').value=s})();
 const REDUCE=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1406,6 +1521,17 @@ let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('o
 $('toast').addEventListener('click',()=>{clearTimeout(tt);tt=0;$('toast').classList.remove('on')});
 async function copyText(t,msg=tr('copied')){
   try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){askCopy(t)}
+}
+// the QR library is loaded on first use only (MIT, Kazuhiko Arase), so the page stays light
+let qrLib=null;
+const loadQr=()=>qrLib||(qrLib=new Promise((res,rej)=>{if(window.qrcode)return res(window.qrcode);const sc=document.createElement('script');sc.src='qrcode.js';sc.onload=()=>res(window.qrcode);sc.onerror=e=>{qrLib=null;rej(e)};document.head.appendChild(sc)}));
+async function showQr(url){
+  const d=$('dQr');$('qrT').textContent=tr('qr_title');$('qrH').textContent=tr('qr_hint');$('qrU').textContent=url;$('qrBox').innerHTML='';
+  $('qrCopy').textContent=tr('copy_sub');$('qrCopy').onclick=()=>copyText(url,tr('sub_copied'));
+  d.showModal();
+  try{const q=await loadQr();q.stringToBytes=q.stringToBytesFuncs['UTF-8'];const c=q(0,'M');c.addData(url);c.make();
+    $('qrBox').innerHTML=c.createSvgTag({cellSize:4,margin:4,scalable:true,alt:url})}
+  catch(e){$('qrBox').textContent=tr('qr_fail')}
 }
 function askConfirm({title,msg,ok,danger=true}){
   return new Promise(res=>{
@@ -1485,16 +1611,24 @@ function toFetchUrl(u){
   const m=u.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:raw|blob)\/(?:refs\/heads\/)?(.+)$/);
   return m?`https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}`:u;
 }
+// README section heading -> protocol group (the landing page groups links the same way the README does)
+const GROUPS=['mixed','vless','vmess','trojan','ss','hy2','clash','singbox'];
+const groupOf=h=>{h=h.toLowerCase();return /mixed/.test(h)?'mixed':/vless/.test(h)?'vless':/vmess/.test(h)?'vmess':/trojan/.test(h)?'trojan':/shadowsocks/.test(h)?'ss':/hysteria|tuic/.test(h)?'hy2':/clash|mihomo/.test(h)?'clash':/sing-?box|json/.test(h)?'singbox':''};
+const catOf=new Map();
+// the same file reached as raw/<branch>, raw/refs/heads/<branch> or github.com/blob is one link
+const canonUrl=u=>{try{u=toFetchUrl(u.split('#')[0]).replace(/^(https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/)refs\/heads\//i,'$1');u=decodeURIComponent(u)}catch(e){}return u.replace(/^(https?:\/\/[^/]+\/[^/]+\/[^/]+)/i,m=>m.toLowerCase())};
+const byCanon=new Map();
 function addLinks(list){
   for(const raw of list){
     const url=raw.trim().split('#')[0];
-    if(!/^https?:\/\/\S+$/.test(url)||byUrl.has(url)||removed.has(url))continue;
-    const it={url,fetchUrl:toFetchUrl(url),status:'pending',note:'',ms:null,kind:'',total:0,valid:0,protos:{}};
+    if(!/^https?:\/\/\S+$/.test(url)||byUrl.has(url)||removed.has(url)||byCanon.has(canonUrl(url)))continue;
+    const it={url,fetchUrl:toFetchUrl(url),cat:catOf.get(url)||'extra',status:'pending',note:'',ms:null,kind:'',total:0,valid:0,protos:{}};
+    byCanon.set(canonUrl(url),it);
     items.push(it);byUrl.set(url,it);
   }
 }
 function parseReadme(md){
-  const out=[];let fence=null;
+  const out=[];let fence=null,grp='';
   for(const line of md.split(/\r?\n/)){
     const t=line.trim();
     if(t.startsWith('```')||t.startsWith('~~~')){
@@ -1502,7 +1636,8 @@ function parseReadme(md){
       if(!fence)fence=c;else if(c===fence)fence=null;
       continue;
     }
-    if(fence)out.push(t);
+    if(!fence&&/^##\s/.test(t))grp=groupOf(t);
+    if(fence){out.push(t);const u=t.split('#')[0];if(grp&&!catOf.has(u))catOf.set(u,grp)}
   }
   return out;
 }
@@ -1526,7 +1661,7 @@ async function runAll(){
   if(!ls.get('sc_nudge',false)&&items.length)setTimeout(()=>{$('nudge').hidden=false},1800);
 }
 function removeItems(list){
-  list.forEach(i=>{removed.add(i.url);byUrl.delete(i.url);extras=extras.filter(u=>u!==i.url);call({t:'drop',url:i.url})});
+  list.forEach(i=>{removed.add(i.url);byUrl.delete(i.url);byCanon.delete(canonUrl(i.url));extras=extras.filter(u=>u!==i.url);call({t:'drop',url:i.url})});
   items=items.filter(i=>!removed.has(i.url));
   ls.set('sc_removed',[...removed]);ls.set('sc_extra',extras);
 }
@@ -1538,10 +1673,11 @@ let praf=0;const paintSched=()=>{cancelAnimationFrame(praf);praf=requestAnimatio
 function computeVis(){
   const q=norm($('q').value),s=$('sort').value;
   let v=items.filter(i=>{
+    if(group!=='all'&&i.cat!==group)return false;
     if(filter==='problem'&&!PROBLEM.has(i.status))return false;
     if(filter!=='all'&&filter!=='problem'&&i.status!==filter)return false;
     const words=i.status==='alive'||i.status==='weak'||i.status==='opaque'?'alive good healthy':PROBLEM.has(i.status)?'problem dead bad broken':i.status==='pending'?'pending untested':'';
-    return qMatch(i.url+' '+decUrl(i.url)+' '+Object.keys(i.protos||{}).join(' ')+' '+LBL(i.status)+' '+words,q);
+    return qMatch(i.url+' '+decUrl(i.url)+' '+tr('g_'+i.cat)+' '+Object.keys(i.protos||{}).join(' ')+' '+LBL(i.status)+' '+words,q);
   });
   if(s==='cfg')v.sort((a,b)=>b.valid-a.valid);
   else if(s==='ms')v.sort((a,b)=>(a.ms??1e9)-(b.ms??1e9));
@@ -1552,6 +1688,9 @@ function rowHtml(i,q){
   // fetchUrl is where the check actually reads from (github blob becomes raw.githubusercontent); if it
   // ever fails to parse, fall back to the item's own url — never the raw url string as a "host"
   let host='',path='';try{const u=new URL(i.fetchUrl);host=u.host;path=u.pathname+u.search}catch(e){try{const u2=new URL(i.url);host=u2.host;path=u2.pathname+u2.search}catch(e2){host=i.url}}
+  // raw.githubusercontent.com says nothing on its own: name the row by owner/repo, the file path below it
+  if(/^(raw\.githubusercontent\.com|cdn\.jsdelivr\.net)$/i.test(host)){const seg=path.replace(/^\/gh\//,'/').split('/').filter(Boolean);if(seg.length>2){host=seg[0]+'/'+seg[1].replace(/@.*/,'');path='/'+seg.slice(2).join('/')}}
+  try{path=decodeURIComponent(path)}catch(e){}
   const pr=Object.entries(i.protos||{}).slice(0,3).map(([k,x])=>`<span class="pr">${esc(k)} ${nf(x)}</span>`).join('');
   const m=i.total?`<span class="v" title="${tr('valid')}">${IC.tick}${nf(i.valid)}</span><span class="t" title="${tr('total_cfg')}">${IC.list}${nf(i.total)}</span>`:'';
   const ms=i.ms!=null?`<span class="ms">${nf(i.ms)}ms</span>`:'';
@@ -1559,10 +1698,12 @@ function rowHtml(i,q){
   // the button is drawn from item state, not from a flag on the DOM element: rows are redrawn
   // every 150 ms while checking, and a redrawed button would come back enabled and start a second check
   const busy=i.status==='checking';
-  return`<article class="row" data-u="${esc(i.url)}">${stPill(i.status)}
+  return`<article class="row" data-u="${esc(i.url)}">${stPill(i.status)}<span class="grp g-${esc(i.cat)}">${esc(tr('g_'+i.cat))}</span>
     <a class="u" href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.url)}${i.note?'\n'+esc(noteText(i.note)):''}"><b>${hl(host,q)}</b><small>${hl(path,q)}</small></a>
     <div class="m">${m}${nt}${ms}</div><div class="prs">${pr}</div>
     <div class="act">
+      <button class="btn sm ic rcopy" data-a="copy" title="${tr('copy_sub')}" aria-label="${tr('copy_sub')}: ${esc(host)}">${IC.copy}</button>
+      <button class="btn sm ic rqr" data-a="qr" title="${tr('qr')}" aria-label="${tr('qr')}: ${esc(host)}">${IC.qr}</button>
       <a class="btn sm ic" data-view href="#v=${encodeURIComponent(i.url)}" title="${tr('configs')}" aria-label="${tr('configs')}: ${esc(host)}">${IC.list}</a>
       <button class="btn sm ic" data-a="check"${busy?' disabled':''} title="${tr('recheck')}" aria-label="${tr('recheck')}: ${esc(host)}">${busy?IC.spin:IC.refresh}</button>
       <a class="btn sm ic ropen" href="${esc(i.url)}" target="_blank" rel="noopener" title="${tr('open')}" aria-label="${tr('open')}: ${esc(host)}">${IC.open}</a>
@@ -1637,6 +1778,12 @@ function render(){
   if(af&&!afInStats){const nb=$('chips').querySelector(`[data-f="${af}"]`);if(nb)nb.focus()}
   // a re-render replaces the stat nodes: put focus back on the pressed card, as the chips do
   if(af&&afInStats){const nb=stEl.querySelector(`[data-f="${af}"]`);if(nb)nb.focus()}
+  const gc={};for(const i of items)gc[i.cat]=(gc[i.cat]||0)+1;
+  const gl=[['all',n],...GROUPS.map(g=>[g,gc[g]||0]),['extra',gc.extra||0]].filter(([g,x])=>g==='all'||x);
+  if(group!=='all'&&!gc[group]&&loadState==='ready')group='all';
+  const gk=gl.map(([g,x])=>g+x).join()+group+lang;
+  if($('groups').dataset.k!==gk){$('groups').dataset.k=gk;
+    $('groups').innerHTML=gl.map(([g,x])=>`<button type="button" class="gchip g-${g}${group===g?' on':''}" data-g="${g}" aria-pressed="${group===g}">${esc(tr('g_'+g))}<em>${nf(x)}</em></button>`).join('')}
   computeVis();
   $('vl').style.height=vis.length*RH+'px';
   const qv=$('q').value.trim();
@@ -1665,6 +1812,8 @@ $('win').onclick=async e=>{
   if(e.target.closest('[data-view]')){listY=scrollY;return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const it=byUrl.get(b.closest('.row').dataset.u);if(!it)return;
+  if(b.dataset.a==='copy'){copyText(it.url,tr('sub_copied'));b.classList.add('ok');clearTimeout(b.t);b.t=setTimeout(()=>b.classList.remove('ok'),1200);return}
+  if(b.dataset.a==='qr'){showQr(it.url);return}
   if(b.dataset.a==='check'){if(it.status==='checking')return;b.disabled=true;checkItem(it).finally(()=>{b.disabled=false})}
   else if(b.dataset.a==='more')openMenu(b,[
     {label:tr('copy_link'),icon:IC.copy,fn:()=>copyText(it.url)},
@@ -1679,6 +1828,7 @@ $('win').onclick=async e=>{
     {label:tr('remove_item'),icon:IC.trash,danger:1,fn:()=>{removeItems([it]);sched();toast(tr('removed_t'))}}
   ]);
 };
+$('groups').onclick=e=>{const b=e.target.closest('[data-g]');if(b&&b.dataset.g!==group){group=b.dataset.g;ls.set('sc_group',group);render();listToTop()}};
 $('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b&&b.dataset.f!==filter){chipsArmed=true;filter=b.dataset.f;ls.set('sc_filter',filter);render();listToTop()}};
 // the summary cards are the same filters in big type: a press applies the matching status filter
 $('stats').onclick=e=>{const b=e.target.closest('[data-f]');if(b&&b.dataset.f!==filter){chipsArmed=true;filter=b.dataset.f;ls.set('sc_filter',filter);render();listToTop()}};

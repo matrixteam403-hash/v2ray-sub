@@ -21,6 +21,10 @@ Environment variables (all optional)
   DRY_RUN=1                      report only, change nothing
   COUNTS_ONLY=1                  no network checks: only fix the numbers in the README (used on every push)
 
+Duplicate links (the same file as github.com/blob, raw/refs/heads/<branch> or raw/<branch>) are
+always reduced to their first occurrence, and when the last link of a repository is removed its
+bullet in "Sources and Credits" goes too.
+
 The numbers in the README are ALWAYS recomputed from the real content, whether links were
 removed automatically or added by hand: per-section "**N links.**", the total
 "**N free public ...**" and the repository count ("**N open-source GitHub repositories**").
@@ -141,17 +145,89 @@ URL_RE = re.compile(r"^(https?://\S+)$")
 
 
 def link_lines(lines):
-    inc, out = False, []
+    # a fence only closes with the same marker it opened with (``` vs ~~~), like CommonMark
+    fence, out = None, []
     for i, l in enumerate(lines):
         s = l.strip()
         if s.startswith(("```", "~~~")):
-            inc = not inc
+            if fence is None:
+                fence = s[:3]
+            elif s[:3] == fence:
+                fence = None
             continue
-        if inc:
+        if fence:
             m = URL_RE.match(s)
             if m:
                 out.append((i, m.group(1).split("#")[0]))
     return out
+
+
+# --------------------------------------------------------- duplicates
+GH_BLOB = re.compile(r"^https://github\.com/([^/]+)/([^/]+)/(?:raw|blob)/(.+)$", re.I)
+
+
+def canon(url):
+    """Comparable form of a subscription URL: the same file reached as
+    github.com/.../blob|raw/..., raw.githubusercontent.com/.../refs/heads/<branch>/... or
+    raw.githubusercontent.com/.../<branch>/... is one link, not three."""
+    u = url.strip().split("#")[0]
+    m = GH_BLOB.match(u)
+    if m:
+        u = f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}/{m.group(3)}"
+    u = re.sub(r"^(https://raw\.githubusercontent\.com/[^/]+/[^/]+/)refs/heads/", r"\1", u, flags=re.I)
+    try:
+        u = urllib.parse.unquote(u)
+    except Exception:
+        pass
+    host_end = u.find("/", 8)
+    # owner/repo names on GitHub are case-insensitive, file paths are not
+    if "githubusercontent.com" in u.lower():
+        parts = u.split("/")
+        if len(parts) > 5:
+            parts[2], parts[3], parts[4] = parts[2].lower(), parts[3].lower(), parts[4].lower()
+            return "/".join(parts)
+    return (u[:host_end].lower() + u[host_end:]) if host_end > 0 else u.lower()
+
+
+def drop_duplicates(lines):
+    """Remove every link line whose canonical URL already appeared earlier in a code block."""
+    seen, drop = set(), set()
+    for i, u in link_lines(lines):
+        k = canon(u)
+        if k in seen:
+            drop.add(i)
+        seen.add(k)
+    return [l for i, l in enumerate(lines) if i not in drop], len(drop)
+
+
+# ----------------------------------------------------------- credits
+CREDIT = re.compile(r"^- \[[^\]]+\]\(https://github\.com/([^/)\s]+)/([^/)\s]+)\)\s*$")
+REPO_IN_URL = re.compile(
+    r"(?:raw\.githubusercontent\.com|github\.com|cdn\.jsdelivr\.net/gh)/([^/@\s]+)/([^/@\s]+)", re.I)
+
+
+def repo_of(url):
+    m = REPO_IN_URL.search(url)
+    return f"{m.group(1)}/{m.group(2)}".lower() if m else None
+
+
+def prune_credits(lines, lost):
+    """Drop the 'Sources and Credits' bullet of every repository in `lost` (repositories whose
+    links were removed in this run) that no longer has any link left in the README."""
+    if not lost:
+        return lines, 0
+    left = {repo_of(u) for _, u in link_lines(lines)}
+    gone = {r for r in lost if r and r not in left}
+    start = next((i for i, l in enumerate(lines) if l.startswith("## Sources and Credits")), None)
+    if start is None or not gone:
+        return lines, 0
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    drop = set()
+    for i in range(start, end):
+        m = CREDIT.match(lines[i].strip())
+        if m and f"{m.group(1)}/{m.group(2)}".lower() in gone:
+            drop.add(i)
+    return [l for i, l in enumerate(lines) if i not in drop], len(drop)
 
 
 # ------------------------------------------------- empty code blocks / headings
@@ -350,10 +426,13 @@ def main():
     with open(README, encoding="utf-8", newline="") as f:
         raw = f.read()
     lines = raw.splitlines(keepends=True)
+    lines, dups = drop_duplicates(lines)
+    if dups:
+        print(f"{dups} duplicate link line(s) removed")
     if os.environ.get("COUNTS_ONLY") == "1":
         new_lines, a = update_counts(lines)
         new_lines, b = update_repo_count(new_lines)
-        print(f"COUNTS_ONLY: {a + b} number(s) refreshed")
+        print(f"COUNTS_ONLY: {a + b} number(s) refreshed, {dups} duplicate(s) removed")
         if not DRY and "".join(new_lines) != raw:
             with open(README, "w", encoding="utf-8", newline="") as f:
                 f.write("".join(new_lines))
@@ -398,12 +477,17 @@ def main():
 
     removed = set(cands)
     new_lines = lines
+    if dups:
+        notes.append(f"{dups} duplicate link line(s) removed (same file under another URL form).")
     if removed:
         drop = {i for i, u in link_lines(lines) if u in removed}
         new_lines = [l for i, l in enumerate(lines) if i not in drop]
         new_lines, empty = drop_empty_blocks(new_lines)
         if empty:
             notes.append(f"{empty} code block(s) became empty and were removed from the README.")
+        new_lines, pruned = prune_credits(new_lines, {repo_of(u) for u in removed})
+        if pruned:
+            notes.append(f"{pruned} repository credit(s) removed: none of their links are left.")
         for u in removed:
             new_state.pop(u, None)
 
