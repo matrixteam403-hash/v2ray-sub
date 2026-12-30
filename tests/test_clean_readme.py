@@ -51,5 +51,33 @@ class CleanerTests(unittest.TestCase):
         self.assertEqual(changed, 2)
         self.assertIn('**3 open-source GitHub repositories**', ''.join(out))
         self.assertIn('Show all 3 source repositories', ''.join(out))
+    def test_duplicate_url_forms_removed(self):
+        lines = ['```\n',
+                 'https://raw.githubusercontent.com/A/B/main/sub.txt\n',
+                 'https://raw.githubusercontent.com/a/b/refs/heads/main/sub.txt\n',
+                 'https://github.com/A/B/blob/main/sub.txt\n',
+                 'https://raw.githubusercontent.com/A/B/main/other.txt\n',
+                 '```\n']
+        out, n = clean.drop_duplicates(lines)
+        self.assertEqual(n, 2)
+        self.assertEqual(clean.link_lines(out), [(1, 'https://raw.githubusercontent.com/A/B/main/sub.txt'),
+                                                 (2, 'https://raw.githubusercontent.com/A/B/main/other.txt')])
+    def test_path_case_is_kept_distinct(self):
+        self.assertNotEqual(clean.canon('https://raw.githubusercontent.com/a/b/main/Sub.txt'),
+                            clean.canon('https://raw.githubusercontent.com/a/b/main/sub.txt'))
+    def test_mixed_fences(self):
+        lines = ['~~~\n', '```\n', 'https://example.com/a\n', '~~~\n', 'https://example.com/out\n']
+        self.assertEqual(clean.link_lines(lines), [(2, 'https://example.com/a')])
+    def test_credits_pruned_only_for_repos_without_links(self):
+        lines = ['```\n', 'https://raw.githubusercontent.com/keep/me/main/a.txt\n', '```\n',
+                 '## Sources and Credits\n', '- [keep/me](https://github.com/keep/me)\n',
+                 '- [gone/repo](https://github.com/gone/repo)\n', '- [other/repo](https://github.com/other/repo)\n',
+                 '## Next\n']
+        out, n = clean.prune_credits(lines, {'gone/repo', 'keep/me'})
+        self.assertEqual(n, 1)
+        text = ''.join(out)
+        self.assertNotIn('gone/repo', text)
+        self.assertIn('keep/me', text)
+        self.assertIn('other/repo', text)
 
 if __name__ == '__main__': unittest.main()
