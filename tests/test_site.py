@@ -30,6 +30,16 @@ class SiteTests(unittest.TestCase):
         self.assertIn("rowCopied.has(i.url)?IC.tick:IC.copy", PAGE)
         self.assertIn('return true}catch(e){askCopy(t);return false}', PAGE)
 
+    def test_page_declares_rtl_viewport_and_motion_preferences(self):
+        self.assertIn('<html lang="fa" dir="rtl">', PAGE)
+        self.assertIn('name="viewport" content="width=device-width, initial-scale=1"', PAGE)
+        self.assertIn('prefers-reduced-motion', PAGE)
+        self.assertIn(':focus-visible', PAGE)
+
+    def test_images_have_alt_text(self):
+        for tag in re.findall(r'<img\b[^>]*>', PAGE):
+            self.assertIn('alt=', tag)
+
 
 if __name__ == '__main__':
     unittest.main()
