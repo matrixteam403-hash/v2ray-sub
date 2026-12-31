@@ -17,9 +17,9 @@ Environment variables (all optional)
   README, STATE, KEEP            file paths
   STRIKES=3  STRIKES_UNREACH=7  STRIKES_EMPTY=3   days of consecutive failure before removal
   MAX_REMOVE_RATIO=0.1           refuse to remove more than this share in one run
-  UPDATE_DATE=changed|always|never   (changed = refresh date only when links were removed)
+  UPDATE_DATE=changed|always|never   (changed = refresh date when the list content/counts changed)
   DRY_RUN=1                      report only, change nothing
-  COUNTS_ONLY=1                  no network checks: only fix the numbers in the README (used on every push)
+  COUNTS_ONLY=1                  no network checks: fix the numbers (and, if they changed, the date) in the README (used on every push)
 
 Duplicate links (the same file as github.com/blob, raw/refs/heads/<branch> or raw/<branch>) are
 always reduced to their first occurrence, and when the last link of a repository is removed its
@@ -144,6 +144,18 @@ def probe(url):
 URL_RE = re.compile(r"^(https?://\S+)$")
 
 
+def fence_state(current, stripped):
+    """Next fence marker (None when outside a block). A fence only closes with
+    the same marker it opened with (``` vs ~~~), like CommonMark/link_lines."""
+    if stripped.startswith(("```", "~~~")):
+        marker = stripped[:3]
+        if current is None:
+            return marker
+        if marker == current:
+            return None
+    return current
+
+
 def link_lines(lines):
     # a fence only closes with the same marker it opened with (``` vs ~~~), like CommonMark
     fence, out = None, []
@@ -169,24 +181,29 @@ GH_BLOB = re.compile(r"^https://github\.com/([^/]+)/([^/]+)/(?:raw|blob)/(.+)$",
 def canon(url):
     """Comparable form of a subscription URL: the same file reached as
     github.com/.../blob|raw/..., raw.githubusercontent.com/.../refs/heads/<branch>/... or
-    raw.githubusercontent.com/.../<branch>/... is one link, not three."""
+    raw.githubusercontent.com/.../<branch>/... is one link, not three.
+
+    Only case-insensitive parts are folded: scheme, host and the GitHub
+    owner/repository names. Branch names and file paths are case-sensitive,
+    and percent-escapes are NOT decoded (``%2B`` is not ``+``, ``%2F`` is not
+    ``/``); only the hex digits of an escape are upper-cased, so ``%2b`` and
+    ``%2B`` still compare equal."""
     u = url.strip().split("#")[0]
     m = GH_BLOB.match(u)
     if m:
         u = f"https://raw.githubusercontent.com/{m.group(1)}/{m.group(2)}/{m.group(3)}"
     u = re.sub(r"^(https://raw\.githubusercontent\.com/[^/]+/[^/]+/)refs/heads/", r"\1", u, flags=re.I)
-    try:
-        u = urllib.parse.unquote(u)
-    except Exception:
-        pass
-    host_end = u.find("/", 8)
-    # owner/repo names on GitHub are case-insensitive, file paths are not
-    if "githubusercontent.com" in u.lower():
-        parts = u.split("/")
-        if len(parts) > 5:
-            parts[2], parts[3], parts[4] = parts[2].lower(), parts[3].lower(), parts[4].lower()
-            return "/".join(parts)
-    return (u[:host_end].lower() + u[host_end:]) if host_end > 0 else u.lower()
+    u = re.sub(r"%([0-9a-fA-F]{2})", lambda mm: "%" + mm.group(1).upper(), u)
+    parts = u.split("/")
+    if len(parts) > 2 and "://" in u:
+        parts[0] = parts[0].lower()          # scheme
+        parts[2] = parts[2].lower()          # host
+        if parts[2] == "raw.githubusercontent.com" and len(parts) > 4:
+            parts[3] = parts[3].lower()      # owner (case-insensitive)
+            parts[4] = parts[4].lower()      # repository (case-insensitive)
+            # parts[5:] is branch + path: case-sensitive, keep as-is
+        return "/".join(parts)
+    return u
 
 
 def drop_duplicates(lines):
@@ -227,6 +244,25 @@ def prune_credits(lines, lost):
         m = CREDIT.match(lines[i].strip())
         if m and f"{m.group(1)}/{m.group(2)}".lower() in gone:
             drop.add(i)
+    return [l for i, l in enumerate(lines) if i not in drop], len(drop)
+
+
+def dedupe_credits(lines):
+    """Remove duplicated 'Sources and Credits' bullets (same repository, any
+    casing), keeping the first, so the repository count is not inflated."""
+    start = next((i for i, l in enumerate(lines) if l.startswith("## Sources and Credits")), None)
+    if start is None:
+        return lines, 0
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    seen, drop = set(), set()
+    for i in range(start, end):
+        m = CREDIT.match(lines[i].strip())
+        if not m:
+            continue
+        key = f"{m.group(1)}/{m.group(2)}".lower()
+        if key in seen:
+            drop.add(i)
+        seen.add(key)
     return [l for i, l in enumerate(lines) if i not in drop], len(drop)
 
 
@@ -297,11 +333,12 @@ def update_counts(lines):
             i = j + 1
         else:
             i += 1
-    inc = False
+    fence = None
     for k, l in enumerate(out):
-        if l.strip().startswith(("```", "~~~")):
-            inc = not inc
-        elif not inc:
+        stripped = l.strip()
+        if stripped.startswith(("```", "~~~")):
+            fence = fence_state(fence, stripped)
+        elif fence is None:
             new = COUNT_TOT.sub(lambda m: f"{m.group(1)}{total}{m.group(2)}", l)
             if k not in updated:
                 new = COUNT_SEC.sub(lambda m: f"{m.group(1)}0{m.group(2)}", new)
@@ -321,13 +358,19 @@ def update_repo_count(lines):
     if start is None:
         return lines, 0
     end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
-    n = sum(1 for l in lines[start:end] if REPO_BUL.match(l.strip()))
-    out, changed, inc = list(lines), 0, False
+    repos = set()
+    for l in lines[start:end]:
+        m = CREDIT.match(l.strip())
+        if m:
+            repos.add(f"{m.group(1)}/{m.group(2)}".lower())
+    n = len(repos)
+    out, changed, fence = list(lines), 0, None
     for k, l in enumerate(out):
-        if l.strip().startswith(("```", "~~~")):
-            inc = not inc
+        stripped = l.strip()
+        if stripped.startswith(("```", "~~~")):
+            fence = fence_state(fence, stripped)
             continue
-        if inc:
+        if fence is not None:
             continue
         new = REPO_B.sub(lambda m: f"{m.group(1)}{n}{m.group(2)}", REPO_A.sub(lambda m: f"{m.group(1)}{n}{m.group(2)}", l))
         if new != l:
@@ -338,7 +381,10 @@ def update_repo_count(lines):
 # ------------------------------------------------------------------------ dates
 DIG = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
-KEY = re.compile(r"(updat|آخرین|بروز|به‌?روز|آپدیت|تاریخ|last|modified|refresh)", re.I)
+# A date is only refreshed when it directly follows a "last updated"-style
+# label. Matching any line that merely mentions e.g. "refreshed" would rewrite
+# historical dates in prose ("Original snapshot: 2026/11/30. ... refreshed").
+KEY = re.compile(r"(last\s+updated|updated|modified|آخرین\s+(?:به[\s‌]?|ب)?روزرسانی|(?:به[\s‌]?|ب)?روزرسانی|آپدیت)", re.I)
 DATE = re.compile(
     r"(?<!\d)(\d{4})([-/.])(\d{1,2})\2(\d{1,2})(?:([ T]+)(\d{1,2}):(\d{2})(?::(\d{2}))?)?(?!\d)"
 )
@@ -381,24 +427,30 @@ def render_date(m, span):
 
 
 def bump_dates(lines):
-    inc, done, out = False, 0, []
+    fence, done, out = None, 0, []
     for l in lines:
-        if l.strip().startswith(("```", "~~~")):
-            inc = not inc
+        stripped = l.strip()
+        if stripped.startswith(("```", "~~~")):
+            fence = fence_state(fence, stripped)
             out.append(l)
             continue
-        if inc:
+        if fence is not None:
             out.append(l)
             continue
         n = MARK.sub(lambda m: f"{m.group(1)}{NOW:%Y-%m-%d %H:%M} UTC{m.group(3)}", l)
         if n != l:
             done += 1
-        elif KEY.search(l):
-            m = DATE.search(l.translate(DIG))
-            if m and (2000 <= int(m.group(1)) <= 2100 or 1300 <= int(m.group(1)) <= 1500) \
+        else:
+            label = KEY.search(l)
+            m = DATE.search(l.translate(DIG), label.end()) if label else None
+            # the date must belong to the label (": 2026/12/30"), not be a
+            # later date mentioned in the same prose line
+            if m and m.start() - label.end() <= 30 \
+                    and (2000 <= int(m.group(1)) <= 2100 or 1300 <= int(m.group(1)) <= 1500) \
                     and 1 <= int(m.group(3)) <= 12 and 1 <= int(m.group(4)) <= 31:
                 n = l[:m.start()] + render_date(m, l[m.start():m.end()]) + l[m.end():]
-                done += 1
+                if n != l:
+                    done += 1
         out.append(n)
     return out, done
 
@@ -430,9 +482,17 @@ def main():
     if dups:
         print(f"{dups} duplicate link line(s) removed")
     if os.environ.get("COUNTS_ONLY") == "1":
+        lines, dup_credits = dedupe_credits(lines)
         new_lines, a = update_counts(lines)
         new_lines, b = update_repo_count(new_lines)
-        print(f"COUNTS_ONLY: {a + b} number(s) refreshed, {dups} duplicate(s) removed")
+        dates = 0
+        # A hand edit that changed the list (counts/duplicates) is a refresh:
+        # bump the date too. No change -> no bump, so the bot commit this
+        # produces does not retrigger itself with a fresh date every push.
+        if (dups or dup_credits or a or b) and UPDATE_DATE != "never":
+            new_lines, dates = bump_dates(new_lines)
+        print(f"COUNTS_ONLY: {a + b} number(s) refreshed, {dups} duplicate(s) removed, "
+              f"{dup_credits} duplicate credit(s) removed, {dates} date(s) refreshed")
         if not DRY and "".join(new_lines) != raw:
             with open(README, "w", encoding="utf-8", newline="") as f:
                 f.write("".join(new_lines))
@@ -491,13 +551,16 @@ def main():
         for u in removed:
             new_state.pop(u, None)
 
+    new_lines, dup_credits = dedupe_credits(new_lines)
+    if dup_credits:
+        notes.append(f"{dup_credits} duplicated repository credit(s) removed.")
     new_lines, counted = update_counts(new_lines)
     new_lines, counted_r = update_repo_count(new_lines)
     if counted or counted_r:
         notes.append("Numbers in the README were refreshed (links per section, total, repositories).")
 
     dates = 0
-    if (removed and UPDATE_DATE != "never") or UPDATE_DATE == "always":
+    if ((removed or dups or dup_credits or counted or counted_r) and UPDATE_DATE != "never") or UPDATE_DATE == "always":
         new_lines, dates = bump_dates(new_lines)
         if not dates:
             notes.append("No date line found to refresh (add <!--updated-->...<!--/updated--> to the README).")
