@@ -430,6 +430,8 @@ dialog.cp textarea{height:6.5rem}
   input[type=search],select,textarea{font-size:16px;height:42px}
   .tools .search{flex:1 1 100%}
   .tools #run{flex:1 1 100%}
+  /* the start button spans the whole row on a phone: there is room for its label, an icon alone reads as a blank bar */
+  .tools #run .lb{display:inline}
   .tools select{flex:1 1 8rem}
   .tools .btn:not(.ic):not(#run){flex:1 1 auto}
   /* on a phone the filters come before the maintenance buttons: they are used far more */
@@ -526,7 +528,7 @@ dialog.cp textarea{height:6.5rem}
 .totop{position:fixed;inset-inline-start:18px;bottom:18px;z-index:45;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);background:var(--panel);color:var(--soft);box-shadow:var(--shadow);opacity:0;transform:translateY(.6rem);pointer-events:none;transition:opacity var(--dur-base),transform var(--dur-base),border-color var(--dur-fast),color var(--dur-fast)}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{border-color:var(--accent);color:var(--accent)}
-.totop.up svg{transform:rotate(90deg)}
+.totop.up svg{transform:rotate(-90deg)}
 .sw input,.sw{min-height:24px}
 .sw input{width:20px;height:20px}
 .toast{max-width:min(92vw,560px);width:max-content;text-align:center;white-space:normal}
@@ -1519,8 +1521,9 @@ $('hero-run').addEventListener('click',()=>{document.getElementById('list').scro
 let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 // a visible toast takes a click: it dismisses it, the same way it dismisses itself after a moment
 $('toast').addEventListener('click',()=>{clearTimeout(tt);tt=0;$('toast').classList.remove('on')});
+// resolves true when the clipboard took the text, false when the manual copy dialog had to open
 async function copyText(t,msg=tr('copied')){
-  try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){askCopy(t)}
+  try{await navigator.clipboard.writeText(t);toast(msg);return true}catch(e){askCopy(t);return false}
 }
 // the QR library is loaded on first use only (MIT, Kazuhiko Arase), so the page stays light
 let qrLib=null;
@@ -1702,7 +1705,7 @@ function rowHtml(i,q){
     <a class="u" href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.url)}${i.note?'\n'+esc(noteText(i.note)):''}"><b>${hl(host,q)}</b><small>${hl(path,q)}</small></a>
     <div class="m">${m}${nt}${ms}</div><div class="prs">${pr}</div>
     <div class="act">
-      <button class="btn sm ic rcopy" data-a="copy" title="${tr('copy_sub')}" aria-label="${tr('copy_sub')}: ${esc(host)}">${IC.copy}</button>
+      <button class="btn sm ic rcopy${rowCopied.has(i.url)?' ok':''}" data-a="copy" title="${tr('copy_sub')}" aria-label="${tr('copy_sub')}: ${esc(host)}">${rowCopied.has(i.url)?IC.tick:IC.copy}</button>
       <button class="btn sm ic rqr" data-a="qr" title="${tr('qr')}" aria-label="${tr('qr')}: ${esc(host)}">${IC.qr}</button>
       <a class="btn sm ic" data-view href="#v=${encodeURIComponent(i.url)}" title="${tr('configs')}" aria-label="${tr('configs')}: ${esc(host)}">${IC.list}</a>
       <button class="btn sm ic" data-a="check"${busy?' disabled':''} title="${tr('recheck')}" aria-label="${tr('recheck')}: ${esc(host)}">${busy?IC.spin:IC.refresh}</button>
@@ -1710,6 +1713,9 @@ function rowHtml(i,q){
       <button class="btn sm ic" data-a="more" data-menu title="${tr('more')}" aria-label="${tr('more')}: ${esc(host)}">${IC.more}</button>
     </div></article>`;
 }
+// rows copied in the last moment: the tick is drawn from this set, so a redraw while a check runs
+// (every 150 ms) keeps the feedback instead of wiping it a frame after the press
+const rowCopied=new Set(),rowCopyT=new Map();
 let lastStart=-1,statsIn=false,dStatsIn=false,chipsArmed=true,rowNav=null;
 // ArrowDown/ArrowUp at the rendered window edge remembers the target row (absolute vis index);
 // paint focuses it once the scroll has drawn the row into the window
@@ -1730,7 +1736,13 @@ function paint(){
   // a scroll just redraws the window: skip the entrance animation then, and restart it on a new list
   const scrolling=lastStart>=0&&Math.abs(start-lastStart)<=8;lastStart=start;
   $('win').classList.toggle('scrolling',scrolling);
+  // the window is redrawn with innerHTML (every 150 ms while checking): remember which row control
+  // had keyboard focus and give it back, so a copy, QR or re-check press never drops focus to <body>
+  const ae=document.activeElement,fr=ae&&$('win').contains(ae)?ae.closest('.row'):null;
+  const fsel=!fr?null:ae.dataset.a?`[data-a="${ae.dataset.a}"]`:ae.hasAttribute('data-view')?'[data-view]':ae.classList.contains('ropen')?'.ropen':ae.classList.contains('u')?'a.u':null;
+  const fu=fr&&fr.dataset.u;
   $('win').innerHTML=vis.slice(start,start+cnt).map(i=>rowHtml(i,q)).join('');
+  if(fsel){for(const r of $('win').querySelectorAll('.row')){if(r.dataset.u!==fu)continue;const el=r.querySelector(fsel);if(el)el.focus({preventScroll:true});break}}
     if(!$('menu').hidden&&menuKey){const b=menuBtnNow();if(b)b.setAttribute('aria-expanded','true')}
   if(rowNav!=null){const rows=[...$('win').querySelectorAll('.row')],el=rows[rowNav-start]&&rows[rowNav-start].querySelector('[data-view]');if(el){el.focus({preventScroll:true});rowNav=null}else if(rowNav<0||rowNav>=vis.length)rowNav=null}
 }
@@ -1812,7 +1824,14 @@ $('win').onclick=async e=>{
   if(e.target.closest('[data-view]')){listY=scrollY;return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const it=byUrl.get(b.closest('.row').dataset.u);if(!it)return;
-  if(b.dataset.a==='copy'){copyText(it.url,tr('sub_copied'));b.classList.add('ok');clearTimeout(b.t);b.t=setTimeout(()=>b.classList.remove('ok'),1200);return}
+  if(b.dataset.a==='copy'){
+    // only a real clipboard write earns the tick; the manual copy dialog confirms the copy itself
+    if(!await copyText(it.url,tr('sub_copied')))return;
+    const u=it.url;rowCopied.add(u);b.classList.add('ok');b.innerHTML=IC.tick;
+    clearTimeout(rowCopyT.get(u));
+    rowCopyT.set(u,setTimeout(()=>{rowCopied.delete(u);rowCopyT.delete(u);
+      for(const r of $('win').querySelectorAll('.row')){if(r.dataset.u!==u)continue;const c=r.querySelector('.rcopy');if(c){c.classList.remove('ok');c.innerHTML=IC.copy}}},1400));
+    return}
   if(b.dataset.a==='qr'){showQr(it.url);return}
   if(b.dataset.a==='check'){if(it.status==='checking')return;b.disabled=true;checkItem(it).finally(()=>{b.disabled=false})}
   else if(b.dataset.a==='more')openMenu(b,[

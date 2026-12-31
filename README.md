@@ -7,11 +7,11 @@
 [![Last commit](https://img.shields.io/github/last-commit/matrixteam403-hash/v2ray-sub?style=flat-square)](https://github.com/matrixteam403-hash/v2ray-sub/commits/main)
 [![License](https://img.shields.io/github/license/matrixteam403-hash/v2ray-sub?style=flat-square)](LICENSE)
 
-A curated collection of **909 free public V2Ray / Xray / sing-box subscription links** aggregated from **197 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
+A curated collection of **939 free public V2Ray / Xray / sing-box subscription links** aggregated from **228 open-source GitHub repositories**. Availability changes frequently. Some links may be unavailable or blocked; an HTTP response or recognizable configuration does not prove that the underlying proxies work or are safe. Sources retain their original attribution.
 
 Paste a subscription link into your client and import many **VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC** configs at once. Works with v2rayNG, Hiddify, Husi, NekoBox, Streisand, V2Box, v2rayN, NekoRay, Clash Verge and more.
 
-**Original snapshot: 2026/11/30.** On 2026/12/29 the list was refreshed: 74 actively updated links from 35 repositories were added (each file had a commit in the previous 7 days and returned recognizable configs), and 203 links were removed (HTTP 404/5xx, deleted repositories, or files with no commit for more than 90 days); one duplicate was merged. On 2026/12/30, 200 more links from 139 repositories (79 of them new to this list) were added: each returned HTTP 200 with recognizable configs, its file had a commit within the previous 14 days and its repository is not archived; 4 links that now return HTTP 404 were removed. This was not a proxy connectivity or safety test. Counts below change as links are added or removed; see [docs/health-check-2026-12-29.md](docs/health-check-2026-12-29.md) and [docs/update-2026-12-30.md](docs/update-2026-12-30.md) for the full results.
+**Original snapshot: 2026/11/30.** On 2026/12/29 the list was refreshed: 74 actively updated links from 35 repositories were added (each file had a commit in the previous 7 days and returned recognizable configs), and 203 links were removed (HTTP 404/5xx, deleted repositories, or files with no commit for more than 90 days); one duplicate was merged. On 2026/12/30, 200 more links from 139 repositories (79 of them new to this list) were added: each returned HTTP 200 with recognizable configs, its file had a commit within the previous 14 days and its repository is not archived; 4 links that now return HTTP 404 were removed. On 2026/12/31, 31 links from 31 repositories new to this list were added under the same checks (HTTP 200, vmess / vless / trojan / ss configs, a commit within 14 days), every existing link and repository was re-checked, and 1 link that returned an empty file was removed. This was not a proxy connectivity or safety test. Counts below change as links are added or removed; see [docs/health-check-2026-12-29.md](docs/health-check-2026-12-29.md), [docs/update-2026-12-30.md](docs/update-2026-12-30.md) and [docs/update-2026-12-31.md](docs/update-2026-12-31.md) for the full results.
 
 > Maintained by **Matrix Team**. Based on [mehdirzfx/v2ray-sub](https://github.com/mehdirzfx/v2ray-sub); the original Apache-2.0 license and upstream credits are retained.
 
@@ -59,6 +59,7 @@ The checker in [`sub-checker/`](sub-checker/) is a static page, hosted at [matri
 - **Short in-app guide:** a Help link in the footer opens a short page (also at `#about`) with the three steps, the keyboard shortcuts and the privacy note; the back button or Esc returns to the list (opened from the footer it goes back in history in a single click, without the page flashing back).
 - **Keyboard friendly:** every button has a name for screen readers, the search and sort fields show a focus ring, and after you close a link detail the next Tab starts again at the row you opened. A single Esc press closes an open menu and nothing else, so it never also closes the link detail at the same time; the same holds for the dialogs (shortcut list, add links, manual copy, confirm): an Esc over an open dialog closes only the dialog. While a dialog is open the `/`, `?` and `t` shortcuts wait for it to close, so they never focus the hidden search box, re-open the help or flip the theme behind the dialog. The icon-only buttons of a link detail (back, open, check again, check domains, copy) carry an aria-label, so a screen reader names them without sight. Clearing a search box with Esc releases its focus the same way in the list and in a link detail, so the next Esc is always the plain step back. In the list, pressing Enter in the search box opens the first result through the same link a row click uses, so the back button and the remembered list position behave exactly as after a click. Each search box also shows a clear (×) button while it has text, so clearing does not depend on knowing the Esc key; the button does exactly what Esc does and keeps the cursor in the box. The hint under the page title also names the Enter shortcut, so it is not hidden in the shortcut list. In a link detail, pressing ArrowDown in the config search box moves focus to the first config row, and ArrowUp and ArrowDown then walk the rows in the focused column (check or copy); at the end of the rendered window the page scrolls on and the next row takes focus, so a long config list stays reachable without the mouse. Opening a link detail — or the "no longer in the list" page — moves focus to its back button, so the next Tab starts at the detail toolbar instead of wandering through the page header behind the view that just opened. In the link detail the Enter shortcut carries over as well: pressing Enter in the config search box moves focus to the first config row, the same as ArrowDown, so the shortcut never feels dead in that view. ArrowUp on the first rendered config row now scrolls on upwards like ArrowDown does downwards, so a walk up a long config list is not stuck at the top of the window; on the very first config it returns to the config search box, the same way ArrowUp on the first list row returns to the list search. In the list, ArrowDown in the search box moves focus to the first visible row, so a keyboard user does not have to count Tabs from the top of the page to reach the rows. ArrowDown and ArrowUp on a row's link then move between the visible rows in steps of one whole row — so a keyboard user skips each row's buttons — and scrolling on at the edge of the window keeps the walk going; ArrowUp on the first row returns to the search box; Home and End on a focused row jump to the first and last row of the list, the same way they work on the filter chips. In the link detail, Home and End on a focused config row jump to the first and last config row of that view. The `?` shortcut list names the row walk and the first/last-row keys as well, so the shortcuts are not only documented outside the page. While an input method is composing (Persian and other IMEs), the page shortcuts wait for the composition to finish, so confirming a candidate with Enter never opens the first result or grabs the search box.
 - **Smooth view changes:** the list and the detail view fade and slide in, detail rows slide away before the view closes, theme colours fade when you switch theme, and detail rows arrive as one soft group with a short capped stagger, like the list rows; the stat cards of a link detail pop once per link, and while a config test runs the numbers update in place instead of replaying the pop; all of this is turned off when the system asks for less motion.
+- **Row feedback that sticks:** a row's copy button turns into a green tick for a moment after the link is copied, and that tick is drawn from the page state, so it survives the list redraws that run every 150 ms during a check; when the clipboard is blocked and the manual copy dialog opens instead, no false tick is shown. Keyboard focus also stays on the row button you pressed (copy, QR, re-check, open) across those redraws instead of falling back to the top of the page. On a phone the full-width Start check button shows its label next to the icon, and the back-to-top button's arrow points up.
 - **Clear first steps:** the hero shows a short 3-step guide, and an empty list says what to do next (add a link, or start a check).
 - **Languages:** Persian (RTL, default) and English (LTR), remembered per browser.
 
@@ -136,7 +137,7 @@ python3 -m http.server 8000
 
 ## Mixed Subscription Links
 
-All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **500 links.**
+All-in-one lists that combine several protocols (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC). Best default choice for most clients. **524 links.**
 
 ```
 https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge_base64.txt
@@ -488,7 +489,6 @@ https://raw.githubusercontent.com/R3ZARAHIMI/tg-v2ray-configs-every2h/main/Confi
 https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/channels/PSG.txt
 https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY.txt
 https://raw.githubusercontent.com/pie-with-jam/PulseProxy/main/githubmirror/6.txt
-https://raw.githubusercontent.com/Freedom-Guard-Builder/Freedom-Finder/main/out/channels/i10VPN.txt
 https://raw.githubusercontent.com/noahclanman/free-xray-gcp/main/output/Countries/The_Netherlands.txt
 https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/country/FR.txt
 https://raw.githubusercontent.com/hamedcode/port-based-v2ray-configs/main/sub/port_8880.txt
@@ -639,11 +639,36 @@ https://raw.githubusercontent.com/twj0/subseek/master/data/sub_platform_base64.t
 https://raw.githubusercontent.com/10ium/ScrapeAndCategorize/main/output_configs/Singapore.txt
 https://raw.githubusercontent.com/Farid-Karimi/Config-Collector/main/ss_iran.txt
 https://raw.githubusercontent.com/cxddgtb/dljdsjq/main/output/easy_proxy_asia.txt
+https://raw.githubusercontent.com/MaxFreudDrethe/VCC/main/configs/all.txt
+https://raw.githubusercontent.com/Adan03ac/ADAN-V2Ray-Free-Pack/main/subscription_base64.txt
+https://raw.githubusercontent.com/hamedmoradi70701-dotcom/Free-v2ray-Configs/main/all/configs_base64.txt
+https://raw.githubusercontent.com/SeyedZellollahi/V2ray-Collector/main/all_configs.txt
+https://raw.githubusercontent.com/farshid78/Free-v2ray-Configs/main/fast/configs_base64.txt
+https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/All/Base64/All_Configs_base64_Sub.txt
+https://raw.githubusercontent.com/Egor09390/all-vpn-sub/main/us_rf_all.txt
+https://raw.githubusercontent.com/mmkeshavarzz/v2ray-configs/main/sub.txt
+https://raw.githubusercontent.com/Subzio/subzio/main/WHITE_LIST_PROXY_COLLECTION.txt
+https://raw.githubusercontent.com/ramin00542/v2ray-configs/main/sub/working/all_base64.txt
+https://raw.githubusercontent.com/yafeisun/v2raynode/main/result/nodetotal.txt
+https://raw.githubusercontent.com/Mr-Meshky/vify/main/configs/all.txt
+https://raw.githubusercontent.com/Brown8600/free-vpn-sub-bilingual/main/configs/all.full.txt
+https://raw.githubusercontent.com/alicyberrr/NoizVpn-Sub/main/output/base64.txt
+https://raw.githubusercontent.com/jackrun123/v2ray_configs/main/base64.txt
+https://raw.githubusercontent.com/Abdulhossein/V2RayCFGDumper/main/sub.txt
+https://raw.githubusercontent.com/mrdevmohamed/v2ray-configs/main/All_Configs_base64_Sub.txt
+https://raw.githubusercontent.com/Z-ikko/ZikkO-Vpn-configs/main/sub/all.txt
+https://raw.githubusercontent.com/uthef/v2ray-lists/main/BASE64/BLACK_FULL.txt
+https://raw.githubusercontent.com/zueston/proxy-hub/main/out/base64.txt
+https://raw.githubusercontent.com/q31r/Qode-free-v2ray-proxy/main/nodes_curated.txt
+https://raw.githubusercontent.com/AmirVoid12/Free-Configs/main/configs_base64.txt
+https://raw.githubusercontent.com/komoterdon/free-sub/main/sub.txt
+https://raw.githubusercontent.com/Ashollii/SubHarvest/main/output/sub.txt
+https://raw.githubusercontent.com/Surfboardv2ray/phoenix/main/regions/all.txt
 ```
 
 ## VLESS Subscription Links
 
-VLESS configs, including VLESS + Reality and VLESS + XHTTP/WS/gRPC where available. **95 links.**
+VLESS configs, including VLESS + Reality and VLESS + XHTTP/WS/gRPC where available. **98 links.**
 
 ```
 https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/vless
@@ -741,11 +766,14 @@ https://raw.githubusercontent.com/looomix/Node-Configs/main/configs/protocols/Vl
 https://raw.githubusercontent.com/LoneKingCode/free-proxy-db/main/proxies/vless.json
 https://raw.githubusercontent.com/ninjastrikers/nexus-nodes/main/configs/countries/br/vless.txt
 https://raw.githubusercontent.com/Arianlavi/RebeldevConfig/main/RebelLink/vless_subscriptions.txt
+https://raw.githubusercontent.com/arg9244/V2R-Subs/master/subs/protocols/vless.txt
+https://raw.githubusercontent.com/samur005/free-subs/master/free_subs.b64
+https://raw.githubusercontent.com/VPNforWindowsSub/configs/master/sub/splitted/vless.txt
 ```
 
 ## VMess Subscription Links
 
-VMess configs (WebSocket, TCP, gRPC and other transports). **43 links.**
+VMess configs (WebSocket, TCP, gRPC and other transports). **44 links.**
 
 ```
 https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/splitted/vmess.txt
@@ -791,11 +819,12 @@ https://raw.githubusercontent.com/MustafaBaqer/VestraNet-Nodes/main/protocols/vm
 https://raw.githubusercontent.com/miladtahanian/V2RayScrapeByCountry/main/output_configs/Vmess.txt
 https://raw.githubusercontent.com/thirtysixpw/v2ray-reaper/main/protocol/vmess
 https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/vmess.txt
+https://raw.githubusercontent.com/ashah404/V2rayCollector/main/subscribe/protocols/vmess
 ```
 
 ## Trojan Subscription Links
 
-Trojan configs over TLS. **28 links.**
+Trojan configs over TLS. **29 links.**
 
 ```
 https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/splitted/trojan.txt
@@ -826,11 +855,12 @@ https://raw.githubusercontent.com/MohammadBahemmat/V2ray-Collector/main/servers/
 https://raw.githubusercontent.com/SoliSpirit/SolVPN/main/Protocols/trojan.txt
 https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/filtered/subs/trojan.txt
 https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/main/configs/Trojan.txt
+https://raw.githubusercontent.com/KH-Danial/my.vtoray.con/main/config/trojan/trojan_1.txt
 ```
 
 ## Shadowsocks Subscription Links
 
-Shadowsocks and ShadowsocksR configs. **37 links.**
+Shadowsocks and ShadowsocksR configs. **38 links.**
 
 ```
 https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/splitted/ss.txt
@@ -870,6 +900,7 @@ https://raw.githubusercontent.com/histeenn/VLESS-PO-GRIBI/main/deploy/subscripti
 https://raw.githubusercontent.com/mohamadfg-dev/telegram-v2ray-configs-collector/main/category/ss.txt
 https://raw.githubusercontent.com/longlon/v2ray-config/main/Base64/Sub10_base64.txt
 https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/main/SS
+https://raw.githubusercontent.com/mablue/v2ray-filtered-subs/main/subs.txt
 ```
 
 ## Hysteria2 and TUIC Subscription Links
@@ -1104,7 +1135,7 @@ https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output/singbox.json
 These lists are collected from the public repositories below. Huge thanks to all of their maintainers. Please star their projects.
 
 <details>
-<summary>Show all 197 source repositories</summary>
+<summary>Show all 228 source repositories</summary>
 
 - [morpheusadam/v2ray-config](https://github.com/morpheusadam/v2ray-config)
 - [sorenadev-dev/v2rayCollector](https://github.com/sorenadev-dev/v2rayCollector)
@@ -1115,43 +1146,58 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [10ium/V2Hub3](https://github.com/10ium/V2Hub3)
 - [10ium/V2ray-Config](https://github.com/10ium/V2ray-Config)
 - [4n0nymou3/multi-proxy-config-fetcher](https://github.com/4n0nymou3/multi-proxy-config-fetcher)
+- [Abdulhossein/V2RayCFGDumper](https://github.com/Abdulhossein/V2RayCFGDumper)
 - [acymz/AutoVPN](https://github.com/acymz/AutoVPN)
+- [Adan03ac/ADAN-V2Ray-Free-Pack](https://github.com/Adan03ac/ADAN-V2Ray-Free-Pack)
+- [alicyberrr/NoizVpn-Sub](https://github.com/alicyberrr/NoizVpn-Sub)
 - [ALIILAPRO/v2rayNG-Config](https://github.com/ALIILAPRO/v2rayNG-Config)
 - [Alirewa/V2ray-Configs](https://github.com/Alirewa/V2ray-Configs)
 - [AmazingCoderA/PypsCFG](https://github.com/AmazingCoderA/PypsCFG)
 - [AmirrezaFarnamTaheri/HUNTX](https://github.com/AmirrezaFarnamTaheri/HUNTX)
 - [Amirrezaheydari81/free-v2ray-for-iran](https://github.com/Amirrezaheydari81/free-v2ray-for-iran)
+- [AmirVoid12/Free-Configs](https://github.com/AmirVoid12/Free-Configs)
 - [anaer/Sub](https://github.com/anaer/Sub)
+- [arg9244/V2R-Subs](https://github.com/arg9244/V2R-Subs)
 - [Argh94/Proxy-List](https://github.com/Argh94/Proxy-List)
 - [Argh94/V2RayAutoConfig](https://github.com/Argh94/V2RayAutoConfig)
 - [Arianlavi/RebeldevConfig](https://github.com/Arianlavi/RebeldevConfig)
+- [AriyanMLZM/github-v2ray-configs](https://github.com/AriyanMLZM/github-v2ray-configs)
+- [ashah404/V2rayCollector](https://github.com/ashah404/V2rayCollector)
+- [Ashollii/SubHarvest](https://github.com/Ashollii/SubHarvest)
 - [Au1rxx/free-vpn-subscriptions](https://github.com/Au1rxx/free-vpn-subscriptions)
 - [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia)
 - [awesome-vpn/awesome-vpn](https://github.com/awesome-vpn/awesome-vpn)
 - [AzadNetCH/Clash](https://github.com/AzadNetCH/Clash)
 - [Barabama/FreeNodes](https://github.com/Barabama/FreeNodes)
 - [barry-far/V2ray-config](https://github.com/barry-far/V2ray-config)
+- [Brown8600/free-vpn-sub-bilingual](https://github.com/Brown8600/free-vpn-sub-bilingual)
 - [cbusifabcap/daily_free_vpn](https://github.com/cbusifabcap/daily_free_vpn)
 - [chengaopan/AutoMergePublicNodes](https://github.com/chengaopan/AutoMergePublicNodes)
 - [Created-By/Telegram-Eag1e_YT](https://github.com/Created-By/Telegram-Eag1e_YT)
 - [Danialsamadi/v2go](https://github.com/Danialsamadi/v2go)
 - [Diversan313/apex-parser](https://github.com/Diversan313/apex-parser)
 - [DukeMehdi/FreeList-V2ray-Configs](https://github.com/DukeMehdi/FreeList-V2ray-Configs)
+- [Egor09390/all-vpn-sub](https://github.com/Egor09390/all-vpn-sub)
 - [ermaozi/get_subscribe](https://github.com/ermaozi/get_subscribe)
 - [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run)
 - [Farid-Karimi/Config-Collector](https://github.com/Farid-Karimi/Config-Collector)
+- [farshid78/Free-v2ray-Configs](https://github.com/farshid78/Free-v2ray-Configs)
 - [Firmfox/Proxify](https://github.com/Firmfox/Proxify)
 - [FLAT447/v2ray-lists](https://github.com/FLAT447/v2ray-lists)
 - [free-nodes/v2rayfree](https://github.com/free-nodes/v2rayfree)
 - [Freedom-Guard-Builder/Freedom-Finder](https://github.com/Freedom-Guard-Builder/Freedom-Finder)
 - [hamedcode/port-based-v2ray-configs](https://github.com/hamedcode/port-based-v2ray-configs)
+- [hamedmoradi70701-dotcom/Free-v2ray-Configs](https://github.com/hamedmoradi70701-dotcom/Free-v2ray-Configs)
 - [hans-thomas/v2ray-subscription](https://github.com/hans-thomas/v2ray-subscription)
 - [hello-world-1989/cn-news](https://github.com/hello-world-1989/cn-news)
 - [iboxz/free-v2ray-collector](https://github.com/iboxz/free-v2ray-collector)
 - [Idolvpn/Automate-V2ray-Config-Collector](https://github.com/Idolvpn/Automate-V2ray-Config-Collector)
 - [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia)
 - [itsyebekhe/PSG](https://github.com/itsyebekhe/PSG)
+- [jackrun123/v2ray_configs](https://github.com/jackrun123/v2ray_configs)
+- [KH-Danial/my.vtoray.con](https://github.com/KH-Danial/my.vtoray.con)
 - [Kolandone/v2raycollector](https://github.com/Kolandone/v2raycollector)
+- [komoterdon/free-sub](https://github.com/komoterdon/free-sub)
 - [kort0881/vpn-checker-backend](https://github.com/kort0881/vpn-checker-backend)
 - [kort0881/vpn-vless-configs-russia](https://github.com/kort0881/vpn-vless-configs-russia)
 - [lagzian/SS-Collector](https://github.com/lagzian/SS-Collector)
@@ -1164,12 +1210,14 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [liketolivefree/kobabi](https://github.com/liketolivefree/kobabi)
 - [looomix/Node-Configs](https://github.com/looomix/Node-Configs)
 - [luxxuria/harvester](https://github.com/luxxuria/harvester)
+- [mablue/v2ray-filtered-subs](https://github.com/mablue/v2ray-filtered-subs)
 - [MahanKenway/Freedom-V2Ray](https://github.com/MahanKenway/Freedom-V2Ray)
 - [MahanKenway/Pusheen-V2Ray](https://github.com/MahanKenway/Pusheen-V2Ray)
 - [Mahdi0024/ProxyCollector](https://github.com/Mahdi0024/ProxyCollector)
 - [mahdibland/ShadowsocksAggregator](https://github.com/mahdibland/ShadowsocksAggregator)
 - [mahdibland/V2RayAggregator](https://github.com/mahdibland/V2RayAggregator)
 - [MatinGhanbari/v2ray-configs](https://github.com/MatinGhanbari/v2ray-configs)
+- [MaxFreudDrethe/VCC](https://github.com/MaxFreudDrethe/VCC)
 - [Mehinator/Derafsh](https://github.com/Mehinator/Derafsh)
 - [mehrdadmb2/V2ray_Sub](https://github.com/mehrdadmb2/V2ray_Sub)
 - [mfuu/FreeProxies](https://github.com/mfuu/FreeProxies)
@@ -1179,10 +1227,13 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [mheidari98/.proxy](https://github.com/mheidari98/.proxy)
 - [miladtahanian/Config-Collector](https://github.com/miladtahanian/Config-Collector)
 - [miladtahanian/V2RayCFGDumper](https://github.com/miladtahanian/V2RayCFGDumper)
+- [mmkeshavarzz/v2ray-configs](https://github.com/mmkeshavarzz/v2ray-configs)
 - [mohamadfg-dev/telegram-v2ray-configs-collector](https://github.com/mohamadfg-dev/telegram-v2ray-configs-collector)
 - [mohammadaz2/v2rayConfigsForYou](https://github.com/mohammadaz2/v2rayConfigsForYou)
 - [MohammadBahemmat/V2ray-Collector](https://github.com/MohammadBahemmat/V2ray-Collector)
 - [Mosifree/-FREE2CONFIG](https://github.com/Mosifree/-FREE2CONFIG)
+- [Mr-Meshky/vify](https://github.com/Mr-Meshky/vify)
+- [mrdevmohamed/v2ray-configs](https://github.com/mrdevmohamed/v2ray-configs)
 - [MustafaBaqer/VestraNet-Nodes](https://github.com/MustafaBaqer/VestraNet-Nodes)
 - [nikita29a/FreeProxyList](https://github.com/nikita29a/FreeProxyList)
 - [ninjastrikers/nexus-nodes](https://github.com/ninjastrikers/nexus-nodes)
@@ -1193,7 +1244,9 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [Pawdroid/Free-servers](https://github.com/Pawdroid/Free-servers)
 - [pie-with-jam/PulseProxy](https://github.com/pie-with-jam/PulseProxy)
 - [ProblemTheCode/SylphNet-public](https://github.com/ProblemTheCode/SylphNet-public)
+- [q31r/Qode-free-v2ray-proxy](https://github.com/q31r/Qode-free-v2ray-proxy)
 - [R3ZARAHIMI/tg-v2ray-configs-every2h](https://github.com/R3ZARAHIMI/tg-v2ray-configs-every2h)
+- [ramin00542/v2ray-configs](https://github.com/ramin00542/v2ray-configs)
 - [rango-cfs/NewCollector](https://github.com/rango-cfs/NewCollector)
 - [rasool083/v2ray-sub](https://github.com/rasool083/v2ray-sub)
 - [Rayan-Config/C-Sub](https://github.com/Rayan-Config/C-Sub)
@@ -1202,23 +1255,31 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [roosterkid/openproxylist](https://github.com/roosterkid/openproxylist)
 - [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes)
 - [sakha1370/OpenRay](https://github.com/sakha1370/OpenRay)
+- [samur005/free-subs](https://github.com/samur005/free-subs)
 - [sevcator/5ubscrpt10n](https://github.com/sevcator/5ubscrpt10n)
+- [SeyedZellollahi/V2ray-Collector](https://github.com/SeyedZellollahi/V2ray-Collector)
 - [shabane/kamaji](https://github.com/shabane/kamaji)
 - [ShatakVPN/ConfigForge-V2Ray](https://github.com/ShatakVPN/ConfigForge-V2Ray)
 - [Shayanthn/V2ray-Tester-Pro](https://github.com/Shayanthn/V2ray-Tester-Pro)
 - [snakem982/proxypool](https://github.com/snakem982/proxypool)
 - [SoliSpirit/SolVPN](https://github.com/SoliSpirit/SolVPN)
 - [SoliSpirit/v2ray-configs](https://github.com/SoliSpirit/v2ray-configs)
+- [Subzio/subzio](https://github.com/Subzio/subzio)
+- [Surfboardv2ray/phoenix](https://github.com/Surfboardv2ray/phoenix)
 - [Surfboardv2ray/Proxy-sorter](https://github.com/Surfboardv2ray/Proxy-sorter)
 - [Surfboardv2ray/TGParse](https://github.com/Surfboardv2ray/TGParse)
 - [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed)
 - [teknovpnhub/v2ray-subscription](https://github.com/teknovpnhub/v2ray-subscription)
+- [uthef/v2ray-lists](https://github.com/uthef/v2ray-lists)
 - [v2raynnodes/v2rayfree](https://github.com/v2raynnodes/v2rayfree)
+- [VPNforWindowsSub/configs](https://github.com/VPNforWindowsSub/configs)
 - [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd)
 - [wuqb2i4f/xray-config-toolkit](https://github.com/wuqb2i4f/xray-config-toolkit)
+- [yafeisun/v2raynode](https://github.com/yafeisun/v2raynode)
 - [YawStar/Proxy-Hunter](https://github.com/YawStar/Proxy-Hunter)
 - [yitong2333/proxy-minging](https://github.com/yitong2333/proxy-minging)
 - [youfoundamin/V2rayCollector](https://github.com/youfoundamin/V2rayCollector)
+- [Z-ikko/ZikkO-Vpn-configs](https://github.com/Z-ikko/ZikkO-Vpn-configs)
 - [zhuhaiuk/free-nodes](https://github.com/zhuhaiuk/free-nodes)
 - [1000ttank/free-vpn-clash-aggregator](https://github.com/1000ttank/free-vpn-clash-aggregator)
 - [3000S-HTTP/sNSub](https://github.com/3000S-HTTP/sNSub)
@@ -1299,6 +1360,7 @@ These lists are collected from the public repositories below. Huge thanks to all
 - [Zephyr236/freenode](https://github.com/Zephyr236/freenode)
 - [zhulinghuanyu/Node](https://github.com/zhulinghuanyu/Node)
 - [zhulinghuanyu/Subscribe](https://github.com/zhulinghuanyu/Subscribe)
+- [zueston/proxy-hub](https://github.com/zueston/proxy-hub)
 - [firefoxmmx2/v2rayshare_subcription](https://github.com/firefoxmmx2/v2rayshare_subcription)
 - [pie-with-jam/5ubscrpt10n-Reborn](https://github.com/pie-with-jam/5ubscrpt10n-Reborn)
 - [Ruk1ng001/freeSub](https://github.com/Ruk1ng001/freeSub)
@@ -1354,7 +1416,7 @@ This repository only aggregates links that are publicly available on the interne
 
 این مخزن مجموعه‌ای از **لینک‌های سابسکریپشن رایگان V2Ray** شامل **VLESS، VMess، Trojan، Shadowsocks، Hysteria2 و TUIC** و پروفایل‌های Clash و sing-box است که از ریپوهای عمومی گیت‌هاب جمع‌آوری شده. هر لینک هنگام به‌روزرسانی از نظر در دسترس بودن بررسی شده و نام سازنده در خود لینک مشخصه.
 
-**آخرین به‌روزرسانی: 2026/12/30**
+**آخرین به‌روزرسانی: 2026/12/31**
 
 ### طرز استفاده از لینک ساب (کانفیگ رایگان V2Ray)
 
