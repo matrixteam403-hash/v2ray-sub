@@ -80,4 +80,52 @@ class CleanerTests(unittest.TestCase):
         self.assertIn('keep/me', text)
         self.assertIn('other/repo', text)
 
+    def test_canon_preserves_branch_case(self):
+        self.assertNotEqual(clean.canon('https://raw.githubusercontent.com/a/b/Main/sub.txt'),
+                            clean.canon('https://raw.githubusercontent.com/a/b/main/sub.txt'))
+        self.assertEqual(clean.canon('https://raw.githubusercontent.com/A/B/main/sub.txt'),
+                         clean.canon('https://raw.githubusercontent.com/a/b/main/sub.txt'))
+    def test_canon_does_not_unquote_path(self):
+        self.assertNotEqual(clean.canon('https://raw.githubusercontent.com/a/b/main/a%2Bb.txt'),
+                            clean.canon('https://raw.githubusercontent.com/a/b/main/a+b.txt'))
+        self.assertNotEqual(clean.canon('https://raw.githubusercontent.com/a/b/main/a%2Fb.txt'),
+                            clean.canon('https://raw.githubusercontent.com/a/b/main/a/b.txt'))
+        self.assertEqual(clean.canon('https://example.com/a%2bb'),
+                         clean.canon('https://EXAMPLE.com/a%2Bb'))
+    def test_mixed_fences_in_counters_and_dates(self):
+        lines = ['**9 links.**\n', '~~~\n', '```\n', 'https://example.com/a\n', '~~~\n',
+                 '**9 free public links**\n', 'Last updated: 2020-01-01\n',
+                 '~~~\n', '```\n', 'Last updated: 2020-01-01\n', '~~~\n']
+        out, changed = clean.update_counts(lines)
+        text = ''.join(out)
+        self.assertIn('**1 links.**', text)
+        self.assertIn('**1 free public links**', text)
+        out, done = clean.bump_dates(out)
+        text = ''.join(out)
+        self.assertEqual(done, 1)
+        self.assertEqual(text.count('2020-01-01'), 1)
+        self.assertIn('```\nLast updated: 2020-01-01\n~~~', text)
+    def test_duplicate_credits_deduped_and_not_counted_twice(self):
+        lines = ['**9 open-source GitHub repositories**\n', 'Show all 9 source repositories\n',
+                 '## Sources and Credits\n', '- [A](https://github.com/a/b)\n',
+                 '- [a/b again](https://github.com/A/B)\n', '- [C](https://github.com/c/d)\n']
+        out, removed = clean.dedupe_credits(lines)
+        self.assertEqual(removed, 1)
+        out, changed = clean.update_repo_count(out)
+        text = ''.join(out)
+        self.assertIn('**2 open-source GitHub repositories**', text)
+        self.assertIn('Show all 2 source repositories', text)
+        # even without dedupe first, the count itself uses unique repositories
+        out2, _ = clean.update_repo_count(lines)
+        self.assertIn('**2 open-source GitHub repositories**', ''.join(out2))
+
+    def test_bump_dates_only_labelled_dates(self):
+        lines = ['**Original snapshot: 2026/11/30.** On 2026/12/29 the list was refreshed.\n',
+                 '**آخرین به‌روزرسانی: 2026/12/26**\n']
+        out, done = clean.bump_dates(lines)
+        self.assertEqual(done, 1)
+        self.assertIn('2026/11/30', out[0])
+        self.assertIn('2026/12/29', out[0])
+        self.assertNotIn('2026/12/26', out[1])
+
 if __name__ == '__main__': unittest.main()
