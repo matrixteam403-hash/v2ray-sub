@@ -1,37 +1,16 @@
 {
- "https://raw.githubusercontent.com/Kolandone/v2raycollector/main/config.txt": {
-  "count": 1,
-  "first": "2026-12-30",
-  "kind": "hard",
-  "last": "2026-12-30",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/Kolandone/v2raycollector/main/config_lite.txt": {
-  "count": 1,
-  "first": "2026-12-30",
-  "kind": "hard",
-  "last": "2026-12-30",
-  "reason": "empty"
- },
- "https://raw.githubusercontent.com/Kolandone/v2raycollector/main/vmess.txt": {
-  "count": 1,
-  "first": "2026-12-30",
-  "kind": "hard",
-  "last": "2026-12-30",
-  "reason": "empty"
- },
  "https://raw.githubusercontent.com/Kolandone/v2raycollector/refs/heads/main/ss.txt": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-30",
   "kind": "hard",
-  "last": "2026-12-30",
+  "last": "2026-12-31",
   "reason": "empty"
  },
  "https://raw.githubusercontent.com/Kolandone/v2raycollector/refs/heads/main/vless.txt": {
-  "count": 1,
+  "count": 2,
   "first": "2026-12-30",
   "kind": "hard",
-  "last": "2026-12-30",
+  "last": "2026-12-31",
   "reason": "empty"
  }
 }
