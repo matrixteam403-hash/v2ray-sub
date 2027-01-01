@@ -40,6 +40,11 @@ class SiteTests(unittest.TestCase):
         for tag in re.findall(r'<img\b[^>]*>', PAGE):
             self.assertIn('alt=', tag)
 
+    def test_skip_link_targets_main_landmark(self):
+        self.assertIn('class="skip-link" href="#main"', PAGE)
+        self.assertRegex(PAGE, r'<main[^>]*\bid="main"')
+        self.assertEqual(PAGE.count('id="main"'), 1)
+
 
 if __name__ == '__main__':
     unittest.main()
